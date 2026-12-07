@@ -83,7 +83,15 @@ Puntos de diseño:
 2. Commit de lo existente como baseline: `.science/` tal cual + `ProyectoFinal.pdf`. *(Con autorización del usuario — SETUP pide commits escopeteados.)*
    - Criterio de salida: `git status` limpio salvo artefactos ignorados.
 
-### Fase 1 — Proyecto uv con dos entornos: CPU (laptop) y GPU (izta) (~30 min)
+### Fase 1 — Proyecto uv con dos entornos: CPU (laptop) y GPU (izta) ✅ HECHO 2026-12-07
+
+**Pitfall descubierto e importante:** `uv run` (incluso con `--frozen`) re-sincroniza el
+entorno y — sin el `--extra` — revierte torch a la variante por defecto del lock (PyPI,
+build CUDA en Linux), cambiando silenciosamente el entorno CPU por uno GPU (~4 GB de-
+masiados y sin ser el patrón fijado). El patrón correcto en toda la Fase 4+ es:
+**sincronizar una vez** con `uv sync --frozen --extra <cpu|cu130>` y luego correr con
+`uv run --frozen --no-sync …`. Si se omite `--no-sync` tras sync con extra, el entorno
+se corrompe y hay que volver a syncar. Los READMEs de `proyecto/` usarán este patrón.
 
 **Revisión de `pyproject_ia_exp.toml`** (copia del pyproject del repo viejo, dejada como referencia): el mecanismo de dos entornos ya está bien resuelto y probado, y **se adopta tal cual**:
 
@@ -103,7 +111,7 @@ Ajustes al crear `pyproject.toml` (nombre nuevo, p. ej. `otomi-lora-normalizatio
 4. `uv lock` + `uv sync --frozen --extra cpu` en la laptop. *(`~/.cache/uv` tiene 31 GB: casi todo sale de cache; en `izta` se sincronizará `--extra cu130` en la Fase 5.)*
 5. Nota de versiones: el lock nuevo puede fijar versiones distintas a las de la corrida de nov (gen_meta: transformers 5.20.2; el venv viejo terminó en 5.24.1). No se requiere bitwise-idéntico — se re-corre todo con los scripts nuevos y `04_generate.py` escribe `gen_meta.json` con las versiones exactas de la corrida reportada.
 
-   Criterio de salida: `uv run --frozen python -c "import elotl, datasets, peft, trl, transformers, jiwer, torch, tqdm; print(torch.__version__, torch.cuda.is_available())"` → OK, `cuda False` en la laptop.
+   Criterio de salida: ✅ cumplido 2026-12-07 — con `uv sync --frozen --extra cpu` + `uv run --frozen --no-sync`: python 3.12.16 (fijado en `.python-version`, igual que el venv del estudio), torch 2.15.0+cpu / `cuda False`, y el FST elotl normalizando. Versiones del lock nuevo vs corrida de nov: elotl 0.1.1, peft 0.22.0, trl 1.19.0, jiwer 4.0.0, datasets 5.2.0 (idénticos); transformers 5.27.0 (la vieja: 5.20.2), altair 6.4.0. Nota: se creó `.python-version` (3.12) porque uv sin él elegía 3.14.
 
 ### Fase 2 — Datos (`fstvsicl` ya clonado; resta verificar y registrar)
 
@@ -139,8 +147,6 @@ Crear `proyecto/pipeline/` según la estructura de §1, porteadando los 5 script
 
 ### Fase 4 — Validación en CPU (laptop, ~1-2 h mayormente máquinas)
 
-En orden (todo `uv run --frozen`, cwd = `proyecto/pipeline/`):
-
 **Nomenclatura (cambio pedido):** se abandona el anglicismo *harness gate* por nombres descriptivos en español. Las verificaciones son tres "fidelidades" — un nombre para cada cosa que se valida:
 
 | Verificación | Qué prueba | Script |
@@ -149,7 +155,7 @@ En orden (todo `uv run --frozen`, cwd = `proyecto/pipeline/`):
 | **Fidelidad del evaluador** | nuestro scorer WER/CER reproduce la Tabla 3 publicada al puntuar los `clean_results` oficiales (±0.3 pp) | `check_evaluator.py` (port de `validate_harness.py`) |
 | **Fidelidad del maestro FST** | el FST elotl local, pasado por nuestro evaluador sobre los inputs de eval, reproduce la fila FST de la Tabla 3 | `05_score.py --check-teacher` |
 
-En orden (todo `uv run --frozen`, cwd = `proyecto/pipeline/`):
+En orden (todo `uv run --frozen --no-sync` tras `uv sync --frozen --extra cpu`, cwd = `proyecto/pipeline/`):
 
 1. **Fidelidad de los prompts**: `verify_prompts.py` → las 6 templates del notebook publicado deben coincidir byte a byte; las 4 del Apéndice C contra el PDF extraído en `.science/library/searches/.../*.txt`.
 2. **Fidelidad del evaluador**: `check_evaluator.py` → scorer propio sobre los `clean_results` publicados vs Tabla 3, tolerancia ±0.3 pp. *(CPU, jiwer — rápido.)*
