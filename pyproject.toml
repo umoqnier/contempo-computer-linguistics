@@ -1,0 +1,58 @@
+[project]
+name = "otomi-lora-normalization"
+version = "0.1.0"
+description = "PEFT (LoRA) de Qwen3.5-0.8B para normalizacion ortografica del otomi (proyecto final, Aproximaciones Contemporaneas a la Linguistica Computacional 2027-1)"
+readme = "README.md"
+requires-python = ">=3.12"
+# Solo los imports reales del pipeline (proyecto/pipeline/). Los paquetes de los
+# ejercicios del curso (evaluate, tensorflow, fasttext, marimo, etc.) se excluyeron
+# a proposito; ver PLAN.md Fase 1.
+dependencies = [
+    "altair>=6.3.0",
+    "datasets>=4.0.0",
+    "elotl>=0.1.1",
+    "jiwer>=4.0.0",
+    "numpy>=2.5.2",
+    "pandas>=3.0.5",
+    "peft>=0.22.0",
+    "torch>=2.13.0",
+    "torchvision>=0.28.0",
+    "tqdm>=4.67.0",
+    "transformers>=5.17.0",
+    "trl>=1.19.0",
+]
+
+[project.optional-dependencies]
+# PyTorch según acelerador (mismo mecanismo que el repo del curso, verificado allí):
+#   laptop arrakis (CPU):        uv sync --frozen --extra cpu
+#   desktop izta (RTX 3090):     uv sync --frozen --extra cu130
+# Sin ningún extra, la resolución universal usa PyPI: CUDA en Linux, CPU-only en
+# Windows/macOS.
+cpu = ["torch>=2.13.0", "torchvision>=0.28.0"]
+cu130 = ["torch>=2.13.0", "torchvision>=0.28.0"]
+
+[dependency-groups]
+# Render estático de las figuras altair (SVG/PNG) sin node.
+dev = [
+    "vl-convert-python>=1.9.0.post1",
+]
+
+[tool.uv]
+package = false
+conflicts = [[{ extra = "cpu" }, { extra = "cu130" }]]
+
+# torch/torchvision se toman del índice PyTorch correspondiente al extra activado;
+# sin extra, se toman de PyPI (comportamiento habitual).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "cpu" }, { index = "pytorch-cu130", extra = "cu130" }]
+torchvision = [{ index = "pytorch-cpu", extra = "cpu" }, { index = "pytorch-cu130", extra = "cu130" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

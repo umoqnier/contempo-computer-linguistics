@@ -1,0 +1,17 @@
+# Entorno uv
+.venv/
+
+# Datos: el clon fstvsicl (pinned) y data/ van fuera de git; el registro sí se commitea
+fstvsicl/
+data/*
+!data/index.md
+
+# Artefactos del pipeline (regenerables; los checksums sí se commitean)
+proyecto/pipeline/out/
+*.safetensors
+
+# Residuos
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
