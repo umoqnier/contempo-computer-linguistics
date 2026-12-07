@@ -28,7 +28,7 @@
 | 3 | Metodología detallada | 🟡 en READMEs de probes (en inglés, formato lab) | redactar sección en `MEMORIA.md` |
 | 4 | Descripción del corpus / dataset | 🟡 en SETUP + probe 01 | redactar sección (tsunkua.csv 4,923 filas; fstvsicl 191+10; exclusión) |
 | 5 | Herramientas, recursos lingüísticos, métricas | 🟡 implícita en scripts | redactar sección (elotl/FST, Qwen3.5-0.8B, peft/trl, jiwer WER/CER, Table 3) |
-| 6 | **Parte práctica: prototipo funcional / prueba de concepto / resultados** | 🟡 existe pero está enterrado en `_promotion_*/promoted/` con rutas acopladas al repo viejo | **nuevo: pipeline explícito y autocontenido `proyecto/`** que se pueda correr end-to-end y produzca los números de la memoria |
+| 6 | **Parte práctica: prototipo funcional / prueba de concepto / resultados** | 🟡 existe pero está enterrado en `_promotion_*/promoted/` con rutas acopladas al repo viejo | **nuevo: pipeline explícito y autocontenido `proyecto/` + notebook entregable `normalizador_otomi.ipynb` + modelo público en HF Hub** |
 
 ### Decisiones ya tomadas con el usuario
 
@@ -62,6 +62,7 @@ contempo-computer-linguistics/
 │       │                        #   (--check-teacher = fidelidad del maestro FST, sin modelo)
 │       ├── verify_prompts.py    # FIDELIDAD DE LOS PROMPTS: 10 templates vs notebook/Apéndice C
 │       ├── check_evaluator.py   # FIDELIDAD DEL EVALUADOR: scorer propio vs Tabla 3 (±0.3 pp)
+│       ├── publish_hub.py       # sube el adapter del mejor seed + model card a HF Hub
 │       ├── test_parse.py        # casos de parseo con los modos de fallo reales observados
 │       └── make_figures.py      # figuras altair (WER por dirección, modo)
 └── .science/                    # se conserva como registro del estudio (se commitea tal cual)
@@ -72,6 +73,8 @@ Puntos de diseño:
 - **Autocontenido**: los scripts ya no importan `protocol.py` por `sys.path` + `parents[4]` hacia `​.science/`; copian el protocolo a `otomi_protocol.py` con rutas relativas a la raíz del repo y comentarios explicativos. `​.science/` queda como evidencia histórica, no como dependencia.
 - **Parseo explícito**: hoy la limpieza vive en `protocol.clean_prediction()` sin ejemplos. En `otomi_protocol.py` se documenta como `parse_model_response(raw, target) -> str` con: contrato paso a paso (primera línea no vacía → quita prefijo `TARGET:` → descarta eco del stub `[Your prediction here]` → quita comillas), **los modos de fallo reales** documentados en probe 03 (emisión de ` Thinking Process:`, continuación de turno `user:`, prefijo `INALI:` off-spec, eco del stub) y un ejemplo crudo→parseado por caso. `test_parse.py` fija estos casos como ejecutables. `04_generate.py` escribe **dos columnas** (`output_raw`, `output_parsed`) para que la auditoría de parseo sea visible en los artefactos.
 - **Mismo protocolo científico**: templates verbatim, temperature 0.2 / top_p 0.9 / max_new_tokens 256, seeds 0/1/2, gold = columna del target en minúsculas, jiwer. Cualquier desviación se registra en la memoria.
+- **Modelo público en HF Hub**: el adaptador resultante (**el mejor seed**, criterio §5b, ~42 MB) se sube a **`ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b`** (somos miembros de la organización) con model card (task, 5 direcciones, cómo cargarlo con una línea, métricas, citas del paper fstvsicl y del curso). El notebook y la memoria referencian el repo; así la investigadora no necesita GPU ni reentrenar para usar el normalizador.
+- **Notebook entregable** (`proyecto/normalizador_otomi.ipynb`): pensado para que la investigadora ejecute y evalúe sin leer los scripts. Tres partes: (A) inferencia — carga base + adapter **desde HF Hub** y normaliza ejemplos mostrando lado a lado la salida cruda y la parseada (hace visible el parseo); (B) demo interactiva (frase propia → normalización, por dirección); (C) evaluación — muestra configurable (por omisión 25 frases/dirección para que corra en CPU en minutos; opción 191 completa para GPU) con la tabla WER/CER vs FST/ICL/piso renderizada, y una celda que corre `test_parse.py` para exhibir los modos de fallo del parseo. El notebook se commitea **con las salidas de una corrida de referencia** (ejecutado en la laptop, CPU) para que sea legible sin ejecutarlo. Kernel: el entorno del proyecto (`uv run --frozen --no-sync jupyter lab`, jupyterlab ya en dev).
 
 ---
 
@@ -179,25 +182,49 @@ En orden (todo `uv run --frozen --no-sync` tras `uv sync --frozen --extra cpu`, 
    - 40/40 archivos de predicción + `GENERATION COMPLETE`;
    - tabla final: los 5 WER de completion por debajo del piso (25.99/12.25/24.55/28.76/27.40) y — expected value — cerca de los del registro (4.46/3.51/5.10/4.67/4.72, sd ≤0.6; una re-corrida con versiones distintas puede mover ±~1 pp sin invalidar);
    - `sha256sum` de los 3 adapters → `adapters.sha256`.
-6. Colección: commitear `scores.tsv`, `scores_long.tsv`, `gen_meta.json`, `adapters.sha256`, `run.log`, figuras y el TSV de conteos de `parse_mode` (todos < 5 MB); adapters y `train_set.tsv` se quedan en `izta` (checksums commiteados). Vuelta a la laptop con `git pull`.
+6. Colección: commitear `scores.tsv`, `scores_long.tsv`, `gen_meta.json`, `adapters.sha256`, `run.log`, figuras y el TSV de conteos de `parse_mode` (todos < 5 MB); `train_set.tsv` se queda en `izta`. **Traer el adapter del mejor seed** (el publicado, según el criterio de 5b) a la laptop: `rsync` de `adapters/seed<S>/` (~42 MB, va a `proyecto/pipeline/out/adapters/published/`, gitignored) — necesaria para publicar y para desarrollar el notebook sin depender del Hub.
 
-### Fase 6 — MEMORIA.md y README (laptop, ~2 h)
+### Fase 5b — Publicar el normalizador en HF Hub (laptop, ~30 min + token del usuario)
 
-1. `MEMORIA.md` (español) con las 5 secciones de la rúbrica + resultados:
+Repo acordado: **`ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b`** (organización ElotlMX). Seed acordado: **el mejor seed, no seed 0 fijo**. Criterio pre-registrado (se aplica sobre las filas por-seed de `scores.tsv` tras la corrida de la Fase 5, y se escribe en la card y la memoria): *el seed con menor WER medio en modo completion sobre las 5 direcciones*; los 3 seeds quedan reportados igualmente en la memoria (la diferencia entre seeds es ≤0.6 pp según el registro, así que la elección es cosmética pero la regla se fija antes de mirar números para evitar cherry-picking). `publish_hub.py` recibe `--seed S` explícito; el notebook referencia el repo de HF, no el seed, así no cambia con la elección.
+
+**Token (verificado 2026-12-07): NO hay token configurado** en la laptop — sin `HF_TOKEN`/`HUGGING_FACE_HUB_TOKEN` en el shell ni en los perfiles, sin `~/.cache/huggingface/token`, y `whoami()` del entorno falla con `LocalTokenNotFoundError`. Pasos para el usuario:
+
+1. `uv run --frozen --no-sync hf auth login` (pega el token; queda en `~/.cache/huggingface/token`, fuera del repo).
+2. Si el token es **fine-grained**: asegurar en https://huggingface.co/settings/tokens que tiene permiso **Write sobre la organización ElotlMX** (los permisos por-org no vienen activados por omisión); un token legacy "Write" también sirve.
+3. El agente re-verifica con `whoami()` (identidad + ElotlMX en la lista de orgs) antes de `publish_hub.py`; la prueba definitiva de escritura es el propio create_repo/upload.
+
+Pasos del agente tras el login:
+
+1. `publish_hub.py --seed <mejor>`: `save_pretrained` → `adapter_config.json` + `adapter_model.safetensors` (42 MB) + **model card** `README.md` generada por el script con YAML: `base_model: unsloth/Qwen3.5-0.8B`, tags (`lora`, `text2text-generation`, `otomi`, `normalization`), snippet de carga en 3 líneas, tabla WER/CER por dirección (de `scores.tsv`, marcando el seed publicado y dando la media±sd de los 3), protocolo de inferencia (prompts zero-shot verbatim, temp 0.2) y limpieza de salida, citas (paper fstvsicl + curso + elotl).
+2. Verificación post-subida: en entorno limpio de la laptop, `PeftModel.from_pretrained(base_hub, "ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b")` con red y normalizar 2-3 frases — prueba de que la investigadora puede cargar el modelo sin nada local (si el repo se crea privado, probar con token; hacerse público antes del envío).
+3. Los otros 2 seeds: no se suben (quedan reconstruibles con el pipeline y sus checksums en `adapters.sha256`); la card lo dice explícitamente.
+
+   Criterio de salida: repo público cargable con una línea desde cero; la card reproduce los números de `scores.tsv`.
+
+### Fase 6 — Notebook entregable, MEMORIA.md y README (laptop, ~3-4 h)
+
+1. `proyecto/normalizador_otomi.ipynb` (el notebook para la investigadora; estructura detallada en §1):
+   - celda 1: kernel y entorno (`uv run --frozen --no-sync jupyter lab` en la raíz; el kernel del proyecto aparece solo);
+   - parte A: carga base+adapter **desde HF Hub** (`ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b`; device-aware; en CPU bf16 para caber en RAM ~2 GB; fallback a la ruta local `out/adapters/published/` si no hay red), normaliza 6-8 ejemplos de las 5 direcciones mostrando crudo → parseado → gold; explica el parseo en markdown al lado del código;
+   - parte B: celda interactiva (`ipywidgets.Text` + `Dropdown` de dirección) — la investigadora escribe, el normalizador responde, con la salida cruda desplegable;
+   - parte C: evaluación — widget `SampleSlider` (25 frases/dirección por omisión para CPU; 191 = corrida completa en GPU) que reusa `otomi_protocol.py` (los mismos imports que el pipeline: el notebook **no reimplementa nada**), tabla WER/CER vs FST/ICL/piso, conteos de `parse_mode`, y una celda que corre los casos de `test_parse.py`;
+   - se commitea **con salidas** de una corrida de referencia en la laptop (CPU, muestra 25) para lectura sin ejecución; mantener < ~5 MB (tablas y ≤2 figuras pequeñas).
+2. `MEMORIA.md` (español) con las 5 secciones de la rúbrica + resultados:
    1. Pregunta / objetivo;
    2. Justificación (lengua indígena ~1M hablantes, estándares ortográficos en competencia, costo de etiquetado, por qué PEFT sobre un SLM);
    3. Metodología: diagrama del pipeline, decisión B (etiquetas = salida FST), diseño mixto de 5 direcciones, hiperparámetros LoRA, protocolo de eval (prompts verbatim, temp 0.2, 3 seeds), **sección dedicada al parseo de la salida del modelo** con los modos de fallo y la tabla de conteos;
    4. Corpus: tsunkua.csv (elotl, 4,923 filas otomí), exclusión test+support, fstvsicl 191/10;
    5. Herramientas y métricas: elotl/FST, Qwen3.5-0.8B, peft/trl/transformers (versiones de `gen_meta.json`), jiwer WER/CER, baselines Table 3;
    - + Resultados: tabla LoRA vs FST vs mejor ICL vs piso, figuras, caveats honrados (leak 1/191 y su impacto −0.03 pp, memorización del maestro, outlier seed-1 chat, sampling temp 0.2).
-2. `proyecto/README.md`: comandos exactos laptop-CPU (smoke) e izta-GPU (completo), tiempos medidos, cómo regenerar cada artefacto.
-3. Exportar a PDF para Classroom (pandoc si está / markdown→PDF; verificar disponibilidad).
+3. `proyecto/README.md`: comandos exactos laptop-CPU (smoke + notebook) e izta-GPU (completo), tiempos medidos, cómo regenerar cada artefacto, enlace al repo de HF.
+4. Exportar la memoria a PDF para Classroom (pandoc si está / markdown→PDF; verificar disponibilidad). El notebook se envía como `.ipynb` (y opcionalmente exportado a HTML con `jupyter nbconvert`).
 
 ### Fase 7 — Cierre (laptop, ~30 min)
 
-1. Revisión final cruzada: cada número de `MEMORIA.md` trazable a un artefacto commiteado.
+1. Revisión final cruzada: cada número de `MEMORIA.md` trazable a un artefacto commiteado; ejecutar el notebook de arriba a abajo una última vez contra el repo de HF ya público (no la ruta local) — esa corrida con salidas es la commiteada.
 2. Commit final + tag (`proyecto-final/v1`) *(con autorización)*.
-3. Envío a Classroom (PDF + repo/zip) — lo hace el usuario.
+3. Envío a Classroom (PDF + notebook + repo/zip; el enlace al modelo en HF va en la memoria y el README) — lo hace el usuario.
 
 ---
 
@@ -210,9 +237,13 @@ En orden (todo `uv run --frozen --no-sync` tras `uv sync --frozen --extra cpu`, 
 | bf16 en CPU (smoke) no soportado/errático en algunas ops | smoke en fp32; la corrida GPU usa bf16 igual que el registro |
 | `izta` caído / sin Tailscale | todo el pipeline menos `03/04` se valida en CPU; `04` con `--limit` en CPU sirve de PoC de parseo si la GPU no alcanzara (lento pero demostrativo) |
 | Outlier de parseo estilo seed-1 (prefijo `INALI:` off-spec) en la corrida nueva | ya es medible y reportable: columna `parse_mode`; si aparece, se reporta como caveat (igual que el registro) |
+| RAM de la laptop con base 0.8B en fp32 (~3.5 GB) + kernel | notebook usa bf16 en CPU (~1.7 GB, torch lo soporta en inferencia); se mide y se anota en el README |
+| El Hub reescribe/rechaza el upload (xet, lfs) | `publish_hub.py` con `upload_large_folder` o `create_repo`+`upload_file` simples; 42 MB va por LFS xet sin problema; verificar con descarga limpia (paso 3 de 5b) |
 
 ## 4. Preguntas abiertas para el usuario
 
 1. ¿Autorizo el commit baseline de `​.science/` + `ProyectoFinal.pdf` (Fase 0) y el push para `izta` (Fase 5)? R= ya los commitie
 2. ¿3 seeds completos en `izta` (~5-6 h) o 1 seed basta para la entrega (~2 h + 1 h)? R= 3 seeds
 3. ¿La memoria en Markdown→PDF está bien, o la quieren en LaTeX desde el inicio?. R= Markdown
+4. ~~¿Nombre del repo y seeds a publicar?~~ R= `ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b`, el **mejor seed** por criterio pre-registrado (§5b), solo ese seed.
+5. ~~Descarga del base desde el Hub en el notebook~~ R= OK.
