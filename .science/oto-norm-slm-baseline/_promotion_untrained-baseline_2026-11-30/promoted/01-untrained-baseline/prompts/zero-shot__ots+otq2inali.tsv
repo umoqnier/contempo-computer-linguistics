@@ -1,0 +1,956 @@
+idx	input	prompt
+0	"-pasadores: ""ya nts'äza xi mra nts'u̱t'i mi t'e̱ni ko n'a ra t'e̱nga ts'u̱t'a bo̱kja mi tjutuabi ra ballesta""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -pasadores: ""ya nts'äza xi mra nts'u̱t'i mi t'e̱ni ko n'a ra t'e̱nga ts'u̱t'a bo̱kja mi tjutuabi ra ballesta"".
+
+INALI: [Your prediction here]"
+1	cantares mexicanos, biblioteca nacional de méxico, ya nt'ofo 1628 bis, folio 16 v.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: cantares mexicanos, biblioteca nacional de méxico, ya nt'ofo 1628 bis, folio 16 v.
+
+INALI: [Your prediction here]"
+2	"ebu̱ bi bo̱ni, bi meui nuni nonohualco, ja ra ngu ra b'ongui jabu̱ ra gabida ne ra malintzin ne ""ra jyadi"" (alvarado) ne ra sandoval."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ bi bo̱ni, bi meui nuni nonohualco, ja ra ngu ra b'ongui jabu̱ ra gabida ne ra malintzin ne ""ra jyadi"" (alvarado) ne ra sandoval.
+
+INALI: [Your prediction here]"
+3	gi jandi ra nt'ofo ra tjuju ra crónicas de la conquista	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: gi jandi ra nt'ofo ra tjuju ra crónicas de la conquista
+
+INALI: [Your prediction here]"
+4	guzmán. ja ya je̱m'i b'e̱tsa kje̱ya manteb'u̱ di ge nuua m'onda ne ya jyo, nu'a ra jmä ra 12-conejo (1530) ge xa jmä ge xibú bi yut'i ja ra culhuacan ya ndeznä, nda pablo xochiquetzin, motelchiuhtzin ne ra guzman.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: guzmán. ja ya je̱m'i b'e̱tsa kje̱ya manteb'u̱ di ge nuua m'onda ne ya jyo, nu'a ra jmä ra 12-conejo (1530) ge xa jmä ge xibú bi yut'i ja ra culhuacan ya ndeznä, nda pablo xochiquetzin, motelchiuhtzin ne ra guzman.
+
+INALI: [Your prediction here]"
+5	ja ga ñ'udiju̱ ra nt'ofo ya ñämfo̱ po ra ntjuts'i ra doctor garibay,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ja ga ñ'udiju̱ ra nt'ofo ya ñämfo̱ po ra ntjuts'i ra doctor garibay,
+
+INALI: [Your prediction here]"
+6	ja nu'a jyodi nubia tjutuabi ra san martin.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ja nu'a jyodi nubia tjutuabi ra san martin.
+
+INALI: [Your prediction here]"
+7	je̱mi unga mfädi ja ra t'u̱ka jnini jabu̱ b'u̱i ya kjä'i teni ra división ra arenas, 27 ra abril ra kje̱ya 1918, ra m'ets'a je̱m'i ra zapata, b'e̱tsi ja ra universidad nacional autónoma de méxico, expediente 29.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: je̱mi unga mfädi ja ra t'u̱ka jnini jabu̱ b'u̱i ya kjä'i teni ra división ra arenas, 27 ra abril ra kje̱ya 1918, ra m'ets'a je̱m'i ra zapata, b'e̱tsi ja ra universidad nacional autónoma de méxico, expediente 29.
+
+INALI: [Your prediction here]"
+8	"m'e̱fa ja ra jñuti bri tjätuabi na ra jñe xki tagiri mo̱te, neje bri kjom'a ra xu̱tja ko n'a ra t'axa dutu mra tjujuu ra ""campanillante""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: m'e̱fa ja ra jñuti bri tjätuabi na ra jñe xki tagiri mo̱te, neje bri kjom'a ra xu̱tja ko n'a ra t'axa dutu mra tjujuu ra ""campanillante"".
+
+INALI: [Your prediction here]"
+9	ma dada'ije gra ts'u̱tui, di ne gi pädi ge ma me̱t'o instä tjogije nuna tjogi gatjo ya mapa xki r'ani, bi kjuat'i ko ngeke nu̱'u ri b'e̱go, ri me̱fi ya ñämfo̱, ra nge'a makjuäni ra hernando cortés ra ndä gabida,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ma dada'ije gra ts'u̱tui, di ne gi pädi ge ma me̱t'o instä tjogije nuna tjogi gatjo ya mapa xki r'ani, bi kjuat'i ko ngeke nu̱'u ri b'e̱go, ri me̱fi ya ñämfo̱, ra nge'a makjuäni ra hernando cortés ra ndä gabida,
+
+INALI: [Your prediction here]"
+10	mi b'u̱i ya mu̱dimejai mi ñä ra ndeznä ne jabu̱ ra jnini dige'a gatjo ra nxiki m'onda ngu r'a ya yaqui b'u̱i nuni sonora ne ya maya ri ñ'eje nuni yucatán ra nge bi guat'i ja ra tujni bi nkja nuua m'onda fädi ko ra tjuju ra revolución mexicana ya kje̱ya 1910-1919.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi b'u̱i ya mu̱dimejai mi ñä ra ndeznä ne jabu̱ ra jnini dige'a gatjo ra nxiki m'onda ngu r'a ya yaqui b'u̱i nuni sonora ne ya maya ri ñ'eje nuni yucatán ra nge bi guat'i ja ra tujni bi nkja nuua m'onda fädi ko ra tjuju ra revolución mexicana ya kje̱ya 1910-1919.
+
+INALI: [Your prediction here]"
+11	mi fo̱tuabi ya ts'u̱tnibo̱kja mi tjutuabi ya jñämfo̱ ra pasadores neje ya bo̱zna ko ya nzafi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi fo̱tuabi ya ts'u̱tnibo̱kja mi tjutuabi ya jñämfo̱ ra pasadores neje ya bo̱zna ko ya nzafi.
+
+INALI: [Your prediction here]"
+12	n'a nt'udi di ge'a nuya ntjoki bri t'o̱t'e ja ya jñä ya ndeznä ra ngätsi ra ntjebe nkje̱ya ra r'e̱t'a ma gu̱to (s. xix), r'a ya jnini ngu ra xicontepec (villa juárez) nuna jyodi koji nuni puebla.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: n'a nt'udi di ge'a nuya ntjoki bri t'o̱t'e ja ya jñä ya ndeznä ra ngätsi ra ntjebe nkje̱ya ra r'e̱t'a ma gu̱to (s. xix), r'a ya jnini ngu ra xicontepec (villa juárez) nuna jyodi koji nuni puebla.
+
+INALI: [Your prediction here]"
+13	"n'a ra t'axa dutu mi pe̱tsi ya k'oi ra ixki, nuna mra tjuju jñämfo̱ ""campaneante resonador""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: n'a ra t'axa dutu mi pe̱tsi ya k'oi ra ixki, nuna mra tjuju jñämfo̱ ""campaneante resonador"".
+
+INALI: [Your prediction here]"
+14	ne ri mpe̱fi ja ra dängan gu nt'udi ra tjuju ra facultad de estudios superiores, acatlán, unam,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne ri mpe̱fi ja ra dängan gu nt'udi ra tjuju ra facultad de estudios superiores, acatlán, unam,
+
+INALI: [Your prediction here]"
+15	ntjandi gatjo nu'a ra munts'i ra tjuju jñämfo̱ ra globalización ge 'a po̱ts'e dega nest'iji, nuna y'o̱te to̱m'i da nkja ra ntjo̱mäte.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ntjandi gatjo nu'a ra munts'i ra tjuju jñämfo̱ ra globalización ge 'a po̱ts'e dega nest'iji, nuna y'o̱te to̱m'i da nkja ra ntjo̱mäte.
+
+INALI: [Your prediction here]"
+16	nu'a ma r'a ya kjä'i mi pädi nuña b'e̱fi bri b'e̱pabi xa jyoki yojo ya mpe̱fi mi fädi ko ra tjuju ra amosqueador ko ya xi ya ts'ints'u̱ xi sta jotjo, gi jutsuabi made dige'a n'a ra zänä dega k'astabokja	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nu'a ma r'a ya kjä'i mi pädi nuña b'e̱fi bri b'e̱pabi xa jyoki yojo ya mpe̱fi mi fädi ko ra tjuju ra amosqueador ko ya xi ya ts'ints'u̱ xi sta jotjo, gi jutsuabi made dige'a n'a ra zänä dega k'astabokja
+
+INALI: [Your prediction here]"
+17	"nu'a ra munts'a kjä'i bi te̱ni bi zipabi man'a ya b'ede, mi t'ena ge ya kjä'i xki b'u̱i nubu̱ inbi pe̱tsi ra ts'e̱di nu'a mi mä pe m'e̱fa bi kjapi bi nxaxni ya tsu̱tui ne n'a ra diputado mi pe̱tsi ra mfeni xki kot'i mra tjuju ra josé maría lozano, bi y'onga ra jmä pa mar'a ya ñ'oui bi nxanxi: ""ri mo̱te ra tjits'i mi udi ra emiliano zapata, neje bri fädi ngu ra atila nuna bri nkju̱tsi [...] nu'a bi fädi ngu mi je̱gi ya b'e̱go ne'a bi mä da uni da nkja pa gatjo, ingi kjot'i [...]"	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nu'a ra munts'a kjä'i bi te̱ni bi zipabi man'a ya b'ede, mi t'ena ge ya kjä'i xki b'u̱i nubu̱ inbi pe̱tsi ra ts'e̱di nu'a mi mä pe m'e̱fa bi kjapi bi nxaxni ya tsu̱tui ne n'a ra diputado mi pe̱tsi ra mfeni xki kot'i mra tjuju ra josé maría lozano, bi y'onga ra jmä pa mar'a ya ñ'oui bi nxanxi: ""ri mo̱te ra tjits'i mi udi ra emiliano zapata, neje bri fädi ngu ra atila nuna bri nkju̱tsi [...] nu'a bi fädi ngu mi je̱gi ya b'e̱go ne'a bi mä da uni da nkja pa gatjo, ingi kjot'i [...]
+
+INALI: [Your prediction here]"
+18	nu'u̱ to'o ñä ra ndenzä ja r'e̱t'a ma r'at'o ya estados.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nu'u̱ to'o ñä ra ndenzä ja r'e̱t'a ma r'at'o ya estados.
+
+INALI: [Your prediction here]"
+19	nub'u̱ ri m'e̱jni ne ri b'e̱go ya ñämfo̱ bi kjuat'i ko ngekagije ne bi tso̱jo̱ ra gabida ra tjuju ra hernán cortés, maske indi pädije ge gatjo da za da o̱t'e ne xi ra nzunda maría trinidad,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nub'u̱ ri m'e̱jni ne ri b'e̱go ya ñämfo̱ bi kjuat'i ko ngekagije ne bi tso̱jo̱ ra gabida ra tjuju ra hernán cortés, maske indi pädije ge gatjo da za da o̱t'e ne xi ra nzunda maría trinidad,
+
+INALI: [Your prediction here]"
+20	nubia, unga mfädi ja ra ñäjñu kjamädi ra universidad autónoma del estado de hidalgo.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nubia, unga mfädi ja ra ñäjñu kjamädi ra universidad autónoma del estado de hidalgo.
+
+INALI: [Your prediction here]"
+21	nugi, ra miguel hernández ge di pe̱tsi ma ngu nuni chiyauhtzinco, ko ra t'ek'ei di udi ko nge'i, nuna m'e̱jnant'ofo di joki go tso̱n'i ko nge'i, ma t'ek'ei bo̱najmu'i nda doctor alonso ruiz, ra nk'ojnate ge gi b'ui nuua ja ra jnini ra quamochtitla.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nugi, ra miguel hernández ge di pe̱tsi ma ngu nuni chiyauhtzinco, ko ra t'ek'ei di udi ko nge'i, nuna m'e̱jnant'ofo di joki go tso̱n'i ko nge'i, ma t'ek'ei bo̱najmu'i nda doctor alonso ruiz, ra nk'ojnate ge gi b'ui nuua ja ra jnini ra quamochtitla.
+
+INALI: [Your prediction here]"
+22	nuna je̱m'i bri t'unga mfädi ko ra t'u̱ka ntjint'ant'ofo po ra marcelo díaz salas ne ra luis reyes garcía ja: tialtocan, revista de fuentes para el conocimiento de las culturas indígenas de méxico, vol. vi, 1970, b'ede ra 3, pp. 193-212.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna je̱m'i bri t'unga mfädi ko ra t'u̱ka ntjint'ant'ofo po ra marcelo díaz salas ne ra luis reyes garcía ja: tialtocan, revista de fuentes para el conocimiento de las culturas indígenas de méxico, vol. vi, 1970, b'ede ra 3, pp. 193-212.
+
+INALI: [Your prediction here]"
+23	"nuna jñäpi juts'i ja n'a ra je̱m'i fädi ra derecho canonigo ko ra tjuju jñämfo̱ ngu ra ""solicitación al administrar el sacramento de la confesión""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna jñäpi juts'i ja n'a ra je̱m'i fädi ra derecho canonigo ko ra tjuju jñämfo̱ ngu ra ""solicitación al administrar el sacramento de la confesión"".
+
+INALI: [Your prediction here]"
+24	nuna m'e̱jna nt'ofo b'e̱tsi ja ra archivo histórico nacional, madrid, documento 165. bi unga mfädi ja ra nt'ofo ya zubi po ra y'ofo ra tjuju ra arthur j. o. anderson et al.: byond the codices: the nahua view of colonial mexico, berkeley, university of california press, 1976, pp. 181-187.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna m'e̱jna nt'ofo b'e̱tsi ja ra archivo histórico nacional, madrid, documento 165. bi unga mfädi ja ra nt'ofo ya zubi po ra y'ofo ra tjuju ra arthur j. o. anderson et al.: byond the codices: the nahua view of colonial mexico, berkeley, university of california press, 1976, pp. 181-187.
+
+INALI: [Your prediction here]"
+25	nuna nt'ofo b'e̱tsi ja ra archivo general de indias, sevilla, audiencia de méxico 168, bi unga dra fädi po ra miguel león-portilla ja cultura en peligro, méxico, alianza editorial mexicana, 1976, pp. 102-103.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna nt'ofo b'e̱tsi ja ra archivo general de indias, sevilla, audiencia de méxico 168, bi unga dra fädi po ra miguel león-portilla ja cultura en peligro, méxico, alianza editorial mexicana, 1976, pp. 102-103.
+
+INALI: [Your prediction here]"
+26	nuna pika je̱m'i kja te mä b'e̱tsi ja ra archivo general de la nación, nuua m'onda ne kja ja ra nduntji ya jnini, njabu̱ ngu ya nzaya nuni manjyati ne mar'a ya jnini, o̱t'e gi o̱de ra jñä ra mu̱dimejai.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna pika je̱m'i kja te mä b'e̱tsi ja ra archivo general de la nación, nuua m'onda ne kja ja ra nduntji ya jnini, njabu̱ ngu ya nzaya nuni manjyati ne mar'a ya jnini, o̱t'e gi o̱de ra jñä ra mu̱dimejai.
+
+INALI: [Your prediction here]"
+27	nuua t'unga yojo ya jmä, kuän'ajmä ya ndeznä ne tjuts'i ja n'a ra k'oi mä mäkjuäni ri ntje̱ui n'a ya dänga ra tju̱ajmä manteb'u̱, nuua pede nu'a gatjo ya ts'otjogi bi y'o̱t'a dega fete ra alvarado.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuua t'unga yojo ya jmä, kuän'ajmä ya ndeznä ne tjuts'i ja n'a ra k'oi mä mäkjuäni ri ntje̱ui n'a ya dänga ra tju̱ajmä manteb'u̱, nuua pede nu'a gatjo ya ts'otjogi bi y'o̱t'a dega fete ra alvarado.
+
+INALI: [Your prediction here]"
+28	nuua ya mu̱di noya ra motolinia, ja ra mu̱di nkoji bi t'o̱t'e ko ra tjuju ra tratado tercero ra dänga b´ede ya mu̱dimejai nuua r´ayo manjyati:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuua ya mu̱di noya ra motolinia, ja ra mu̱di nkoji bi t'o̱t'e ko ra tjuju ra tratado tercero ra dänga b´ede ya mu̱dimejai nuua r´ayo manjyati:
+
+INALI: [Your prediction here]"
+29	"pa da t'unga mfädi gatjo nu'u̱ bi nkja, n'a di ge'u̱ ko ngu fe̱ti nu'a makjuäni mi joki mi tjutsuabi ya jnei ne ya b'ida. b'u̱i man'a ra mfädi da t'o̱t'a ra nt'udi, nu'a ra tjuju ""fe̱ta nu'a makjuäni bi nja nub'u̱ ra tsokat'o̱tamfeni (teatro de la conquista)""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pa da t'unga mfädi gatjo nu'u̱ bi nkja, n'a di ge'u̱ ko ngu fe̱ti nu'a makjuäni mi joki mi tjutsuabi ya jnei ne ya b'ida. b'u̱i man'a ra mfädi da t'o̱t'a ra nt'udi, nu'a ra tjuju ""fe̱ta nu'a makjuäni bi nja nub'u̱ ra tsokat'o̱tamfeni (teatro de la conquista)"".
+
+INALI: [Your prediction here]"
+30	ra europa -mra nxika jai manteb'u̱, mi pe̱tsa n'a ra nxika b'ede-	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra europa -mra nxika jai manteb'u̱, mi pe̱tsa n'a ra nxika b'ede-
+
+INALI: [Your prediction here]"
+31	ra fernando ramírez mä ge nuna jyodi ri nge̱pu̱ jabu̱ kja n'a ra nikja ra san fernando ne ra ermita dige'a ya mártires dige'a san hipólito,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra fernando ramírez mä ge nuna jyodi ri nge̱pu̱ jabu̱ kja n'a ra nikja ra san fernando ne ra ermita dige'a ya mártires dige'a san hipólito,
+
+INALI: [Your prediction here]"
+32	"ra fernando de alva ixtlilxóchitl, fernando de, xiii relación: ""ra ñ'eje ya ñämfo̱ ne ra fu̱di ra nkanfri ra evangelio""."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra fernando de alva ixtlilxóchitl, fernando de, xiii relación: ""ra ñ'eje ya ñämfo̱ ne ra fu̱di ra nkanfri ra evangelio"".
+
+INALI: [Your prediction here]"
+33	ra kuän'ajma ra n luz jiménez bi juts'i ra fernando horkasitas bi unga mfädi ne bi r'atsi nuña jmä), de porfirio díaz zapata, memoria nábuatl de milpa alta, méxico, unam,, instituto de investigaciones históricas, 1974, p. 105	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra kuän'ajma ra n luz jiménez bi juts'i ra fernando horkasitas bi unga mfädi ne bi r'atsi nuña jmä), de porfirio díaz zapata, memoria nábuatl de milpa alta, méxico, unam,, instituto de investigaciones históricas, 1974, p. 105
+
+INALI: [Your prediction here]"
+34	ra raymundo isidro alavez, bi b'u̱i'i nuni ra boxtha chico, san salvador, estado de hidalgo	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra raymundo isidro alavez, bi b'u̱i'i nuni ra boxtha chico, san salvador, estado de hidalgo
+
+INALI: [Your prediction here]"
+35	ra jmä ra fundación de santo tomás ajusco, archivo general de la nación, méxico, ramo de tierras vol. 2676, expediente. 4, archivo histórico de la biblioteca nacional de antropología, colección antigua, vol. 254, fojas 259 r.- 260 v.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra jmä ra fundación de santo tomás ajusco, archivo general de la nación, méxico, ramo de tierras vol. 2676, expediente. 4, archivo histórico de la biblioteca nacional de antropología, colección antigua, vol. 254, fojas 259 r.- 260 v.
+
+INALI: [Your prediction here]"
+36	ra makja mra tjuju ra toribio benavente, motolinia,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra makja mra tjuju ra toribio benavente, motolinia,
+
+INALI: [Your prediction here]"
+37	tlauhquechol: ra ts'ints'u̱ xa ntjeni pode ge'a ra flamenco o ra guacamaya, pode ge gatjo ra tje̱nga ts'ints'u̱ ne dänga.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: tlauhquechol: ra ts'ints'u̱ xa ntjeni pode ge'a ra flamenco o ra guacamaya, pode ge gatjo ra tje̱nga ts'ints'u̱ ne dänga.
+
+INALI: [Your prediction here]"
+38	xkri tso̱ngä ngostji, kja jejni ya 'ñu; nä'ä rí ma nxamädo, ja nä'ä rí ma mäbo̱za. antes de	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xkri tso̱ngä ngostji, kja jejni ya 'ñu; nä'ä rí ma nxamädo, ja nä'ä rí ma mäbo̱za. antes de
+
+INALI: [Your prediction here]"
+39	ya b'e̱go ne ya b'e̱tri di ge'a nu'a ra dänga ndä ra ndada ra tjuju ra esteban de guzmán ra nzaya di gekua m'onda, ra ndada ra hernando pimentel, ra ndada ra antonio cortés, ra ndada xuua (juan) nuna ra mecoyoacan, ra ndada pedro motecuhzoma, me ma r'a ya kuänmi (firmas).	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya b'e̱go ne ya b'e̱tri di ge'a nu'a ra dänga ndä ra ndada ra tjuju ra esteban de guzmán ra nzaya di gekua m'onda, ra ndada ra hernando pimentel, ra ndada ra antonio cortés, ra ndada xuua (juan) nuna ra mecoyoacan, ra ndada pedro motecuhzoma, me ma r'a ya kuänmi (firmas).
+
+INALI: [Your prediction here]"
+40	ya kuän' ajmä xa tjogi manteb'u̱e ge xa tjäst'i nu'a gatjo ra ntjandi to'o bi b'e̱di ge xa pu̱ngajñä nuna jmä getbu̱ n'ate ya jñäki ge ñä ya nso̱jo̱ jñäki ne xa y'oni nuna nt'ofo neje ja ra jñäki yazi xada kjä'i , ge'a nuna jñäki fadi ja ra jñämfo ko ra tjuju ra sistema braile.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya kuän' ajmä xa tjogi manteb'u̱e ge xa tjäst'i nu'a gatjo ra ntjandi to'o bi b'e̱di ge xa pu̱ngajñä nuna jmä getbu̱ n'ate ya jñäki ge ñä ya nso̱jo̱ jñäki ne xa y'oni nuna nt'ofo neje ja ra jñäki yazi xada kjä'i , ge'a nuna jñäki fadi ja ra jñämfo ko ra tjuju ra sistema braile.
+
+INALI: [Your prediction here]"
+41	ya r'atsanoya ra sahagán, ndoxkjua k'oi florentino, lib. xii, caps. xxix-xli (versión de ángel ma. garibay k.).	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya r'atsanoya ra sahagán, ndoxkjua k'oi florentino, lib. xii, caps. xxix-xli (versión de ángel ma. garibay k.).
+
+INALI: [Your prediction here]"
+42	despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi já té bimáju̱ k'a ra charroya'wi	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi já té bimáju̱ k'a ra charroya'wi
+
+INALI: [Your prediction here]"
+43	despwés ya xo bimu̱fí pe xo diario diario bu̱ nchúi mitsu̱ k'a ra charro mi'óbí k'a ra mikwála	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: despwés ya xo bimu̱fí pe xo diario diario bu̱ nchúi mitsu̱ k'a ra charro mi'óbí k'a ra mikwála
+
+INALI: [Your prediction here]"
+44	goparejájé primero 'á k'a ra parte ánk'ú dínant'í	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: goparejájé primero 'á k'a ra parte ánk'ú dínant'í
+
+INALI: [Your prediction here]"
+45	i asta fecha pues ignoro mucho pero másk'ŭ mäkjámá más ndímáignorajéwi	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: i asta fecha pues ignoro mucho pero másk'ŭ mäkjámá más ndímáignorajéwi
+
+INALI: [Your prediction here]"
+46	indu̱odiagí bastante	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: indu̱odiagí bastante
+
+INALI: [Your prediction here]"
+47	inga se̱je̱ ra nntjandi ra manjyati ne ra portuguesa neje ra francesa, inglesa, alemana e italiana,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: inga se̱je̱ ra nntjandi ra manjyati ne ra portuguesa neje ra francesa, inglesa, alemana e italiana,
+
+INALI: [Your prediction here]"
+48	k'a mädämé para ke mantenigíjé dígotjó mäbäjtsí pues ni modo dísufréjé	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: k'a mädämé para ke mantenigíjé dígotjó mäbäjtsí pues ni modo dísufréjé
+
+INALI: [Your prediction here]"
+49	kómá'u̱té ya fuente níjí	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: kómá'u̱té ya fuente níjí
+
+INALI: [Your prediction here]"
+50	ne bi unbabi nduntji ya baba, bi enbabi ge mi ne da ñäui ra ndä (emperador) mi b'u̱i nuni manjyati, ne da jäni ra dänga ts'ofo ra evangelio,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne bi unbabi nduntji ya baba, bi enbabi ge mi ne da ñäui ra ndä (emperador) mi b'u̱i nuni manjyati, ne da jäni ra dänga ts'ofo ra evangelio,
+
+INALI: [Your prediction here]"
+51	normalmente gójo	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: normalmente gójo
+
+INALI: [Your prediction here]"
+52	panteón ga dó	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: panteón ga dó
+
+INALI: [Your prediction here]"
+53	pero de sesenta pantsítjá pa gotjók'ŭ kompletamente xatjó ndímáfădijé	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pero de sesenta pantsítjá pa gotjók'ŭ kompletamente xatjó ndímáfădijé
+
+INALI: [Your prediction here]"
+54	pero eso sí binújgí mängŭjé kada ná	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pero eso sí binújgí mängŭjé kada ná
+
+INALI: [Your prediction here]"
+55	"po nuya kja'i to'o mi pede ge fädi ko ra tjuju ya ""cronistas de las indias”"	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: po nuya kja'i to'o mi pede ge fädi ko ra tjuju ya ""cronistas de las indias”
+
+INALI: [Your prediction here]"
+56	pues este kábádá balewa este mínimo siento sinkwenta	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pues este kábádá balewa este mínimo siento sinkwenta
+
+INALI: [Your prediction here]"
+57	pues nimodo bisufré k'a más ante mäabwelitajé komo mbu̱i enkajoso ra ntsoya	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pues nimodo bisufré k'a más ante mäabwelitajé komo mbu̱i enkajoso ra ntsoya
+
+INALI: [Your prediction here]"
+58	ra nku̱t'i ra juajni ne ya ñ'udi ntjutsi ra agustin yáñez 2da. edición. biblioteca del estudiante universitario, unam, 1950.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nku̱t'i ra juajni ne ya ñ'udi ntjutsi ra agustin yáñez 2da. edición. biblioteca del estudiante universitario, unam, 1950.
+
+INALI: [Your prediction here]"
+59	solamente ya riko alkansabi	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: solamente ya riko alkansabi
+
+INALI: [Your prediction here]"
+60	xi ra tí na ta komedór 'á itsí na ta alimento k'a ra ndăni	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xi ra tí na ta komedór 'á itsí na ta alimento k'a ra ndăni
+
+INALI: [Your prediction here]"
+61	xo mitajá ra ntsoya mitá sínko pesos ra béjña dos sinkwenta	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xo mitajá ra ntsoya mitá sínko pesos ra béjña dos sinkwenta
+
+INALI: [Your prediction here]"
+62	xo takja mä sesenta wik'a takja mä sesenta bitajkíjéya'wik'a	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xo takja mä sesenta wik'a takja mä sesenta bitajkíjéya'wik'a
+
+INALI: [Your prediction here]"
+63	á panteón ga dó níjí	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: á panteón ga dó níjí
+
+INALI: [Your prediction here]"
+64	ñúdigejña dabadijíya' razo''ya' mientra más dandu̱jté	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ñúdigejña dabadijíya' razo''ya' mientra más dandu̱jté
+
+INALI: [Your prediction here]"
+65	-nu'u̱ dige'u̱ b'u̱i nuni maxey (tolimán ne amealco), dige'u̱ temoaya nuni ra ra jyodi estado de méxico ne mar'a ya jyodi nuni puebla ne veracruz	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -nu'u̱ dige'u̱ b'u̱i nuni maxey (tolimán ne amealco), dige'u̱ temoaya nuni ra ra jyodi estado de méxico ne mar'a ya jyodi nuni puebla ne veracruz
+
+INALI: [Your prediction here]"
+66	ne mätajekitjo di kja getbu̱, ra jñäpi ra joel martinez hernández ne ra jotjo tjuajmä ra natalio hernández xocoyotzin, nuya yojo ya xajnate ri ñ'eje ya y'u̱ dige'u̱ ya ndeznä.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne mätajekitjo di kja getbu̱, ra jñäpi ra joel martinez hernández ne ra jotjo tjuajmä ra natalio hernández xocoyotzin, nuya yojo ya xajnate ri ñ'eje ya y'u̱ dige'u̱ ya ndeznä.
+
+INALI: [Your prediction here]"
+67	"-n'ate pa n'a ra zänä de ra r'e̱t'a ma jñäto ""zänä"" mi zo̱ta ya munts'i ya n'ate ya pa ge mi joki ra xihuitl o ""ra m'ede ra kje̱ya"""	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -n'ate pa n'a ra zänä de ra r'e̱t'a ma jñäto ""zänä"" mi zo̱ta ya munts'i ya n'ate ya pa ge mi joki ra xihuitl o ""ra m'ede ra kje̱ya""
+
+INALI: [Your prediction here]"
+68	bi ma di gepu̱ jam''u̱ ra ngo pa da ts'itje ya it'adeje (Tlahuano) ba po̱ni nubu̱ tlapechhuan. mra ngo ra izcalli.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi ma di gepu̱ jam''u̱ ra ngo pa da ts'itje ya it'adeje (Tlahuano) ba po̱ni nubu̱ tlapechhuan. mra ngo ra izcalli.
+
+INALI: [Your prediction here]"
+69	bi mu̱di da jyoka ya t'u̱kats'u̱fabo̱kja. ge'a ra ntujni bi nkja nuni Coyohuehuetzin ne ma gojo ba nkja.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi mu̱di da jyoka ya t'u̱kats'u̱fabo̱kja. ge'a ra ntujni bi nkja nuni Coyohuehuetzin ne ma gojo ba nkja.
+
+INALI: [Your prediction here]"
+70	bri tjo ra cuauhnochtli, ra gabida tlacatecco, ra cuapan, ra gabida huitznáhuac, ra makja Amantlan, ne ra makja tlacopan.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bri tjo ra cuauhnochtli, ra gabida tlacatecco, ra cuapan, ra gabida huitznáhuac, ra makja Amantlan, ne ra makja tlacopan.
+
+INALI: [Your prediction here]"
+71	bri ts'u̱tuabi ja ra y'u̱ga n'a ra nto̱de dega t'u̱ka joga do dega chalchihuite: made mi juts'i n'a ra tsant'i dega k'astabokja.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bri ts'u̱tuabi ja ra y'u̱ga n'a ra nto̱de dega t'u̱ka joga do dega chalchihuite: made mi juts'i n'a ra tsant'i dega k'astabokja.
+
+INALI: [Your prediction here]"
+72	Castañeda, ra t'u ra Aquiyahualcatecuhtli, m ra ndä nuni tlaxcala.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: Castañeda, ra t'u ra Aquiyahualcatecuhtli, m ra ndä nuni tlaxcala.
+
+INALI: [Your prediction here]"
+73	Coaíhuitl mra gabida ndeznä nuya mapa digeá ra t'o̱t'ats' okamfeni.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: Coaíhuitl mra gabida ndeznä nuya mapa digeá ra t'o̱t'ats' okamfeni.
+
+INALI: [Your prediction here]"
+74	di gepu̱ ba koi pa nuni ra Xochimilco. nubu̱ ba tu ya kjä'i ya metlatelolco	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: di gepu̱ ba koi pa nuni ra Xochimilco. nubu̱ ba tu ya kjä'i ya metlatelolco
+
+INALI: [Your prediction here]"
+75	ebu̱ ba eje man'aki ba te̱nga ra t'o̱jo̱ ra tjuju ra Citlaltépec. Tlacopan, nubia ba o̱t'ra b'u̱i ja ra ndo̱m'ijmu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ ba eje man'aki ba te̱nga ra t'o̱jo̱ ra tjuju ra Citlaltépec. Tlacopan, nubia ba o̱t'ra b'u̱i ja ra ndo̱m'ijmu.
+
+INALI: [Your prediction here]"
+76	ebu̱ bi dädi ra Cihuacóatl:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ bi dädi ra Cihuacóatl:
+
+INALI: [Your prediction here]"
+77	ebu̱ bi ñä ra Cuauhtémoc bi xipabi ra Cihuacóatl:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ bi ñä ra Cuauhtémoc bi xipabi ra Cihuacóatl:
+
+INALI: [Your prediction here]"
+78	gojo n'ate ya pa ne ebu̱ bi yopa bo̱ni pa di mani ra Huaxtepec, ra Cuauhnahuac (Cuernavaca).	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: gojo n'ate ya pa ne ebu̱ bi yopa bo̱ni pa di mani ra Huaxtepec, ra Cuauhnahuac (Cuernavaca).
+
+INALI: [Your prediction here]"
+79	gue dá nhuat'i mbo kja ra ximjai,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: gue dá nhuat'i mbo kja ra ximjai,
+
+INALI: [Your prediction here]"
+80	i nte ra nge'a, ya jmä juts'i ja ra ndäxkjua k'oi ra códice ra ramírez uni nuna b'e̱de mä makjuäni ngu mä ra ntje̱ka b'ede ne ra ndädi nu'a ra nänä mra tjuju ra yacotzin, ra nänä ra ixtlilxóchitl,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: i nte ra nge'a, ya jmä juts'i ja ra ndäxkjua k'oi ra códice ra ramírez uni nuna b'e̱de mä makjuäni ngu mä ra ntje̱ka b'ede ne ra ndädi nu'a ra nänä mra tjuju ra yacotzin, ra nänä ra ixtlilxóchitl,
+
+INALI: [Your prediction here]"
+81	inda jyo ko ra ndäxjua ixtlilxóchtil, ra dada ra Nezahualcóyotl ni ko ra fernando de alva ixtlilxóchitl.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: inda jyo ko ra ndäxjua ixtlilxóchtil, ra dada ra Nezahualcóyotl ni ko ra fernando de alva ixtlilxóchitl.
+
+INALI: [Your prediction here]"
+82	k o ya bu̱' bai, ko ya makahuai,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: k o ya bu̱' bai, ko ya makahuai,
+
+INALI: [Your prediction here]"
+83	mi fudi da t'axka ra xudi ba ts'i, bri tját'a ja n'a ra za mi b'ai ja ra ngu ra Ahuizotzin nuni ra Acatliyacapan.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi fudi da t'axka ra xudi ba ts'i, bri tját'a ja n'a ra za mi b'ai ja ra ngu ra Ahuizotzin nuni ra Acatliyacapan.
+
+INALI: [Your prediction here]"
+84	mi gu̱t'a ra ñ'u̱ n'a ra makja ge'a mra b'e̱fi mi zu nu'a ra mäka jai mra tjuju ra Yohualichan.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi gu̱t'a ra ñ'u̱ n'a ra makja ge'a mra b'e̱fi mi zu nu'a ra mäka jai mra tjuju ra Yohualichan.
+
+INALI: [Your prediction here]"
+85	mi y'o y'oua, mi tuts'i ya bu̱'bai dega za, ne r'a mi jä dega bo̱ja ne ya mahuai.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi y'o y'oua, mi tuts'i ya bu̱'bai dega za, ne r'a mi jä dega bo̱ja ne ya mahuai.
+
+INALI: [Your prediction here]"
+86	mra ngu ra Aztautzin ge'a mi kja getbu̱ nuni ra Amáxac.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mra ngu ra Aztautzin ge'a mi kja getbu̱ nuni ra Amáxac.
+
+INALI: [Your prediction here]"
+87	n'a ra jyo ne man'a bi xokuabi ra debi. ra Cuauhtemoctzin bri xokuabi ra debi ge'a se̱je̱.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: n'a ra jyo ne man'a bi xokuabi ra debi. ra Cuauhtemoctzin bri xokuabi ra debi ge'a se̱je̱.
+
+INALI: [Your prediction here]"
+88	ne m'e̱fa bi ma xki jäki ya je dega magabi, ñätsi bi ntsaya ra mahuai ne ra bu̱'bai, bri nkjonda ya bo̱najmu nuni Acachinanco.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne m'e̱fa bi ma xki jäki ya je dega magabi, ñätsi bi ntsaya ra mahuai ne ra bu̱'bai, bri nkjonda ya bo̱najmu nuni Acachinanco.
+
+INALI: [Your prediction here]"
+89	ne nkjabu̱ bri t'ot'e neje ko mar'a ya bo̱najmu mi pe̱tsi ra t'u̱ka tsu̱tui ja ya t'u̱ka jnini, nuyu̱ to'o mi b'e̱pi da t'o̱t'e ngu nuni Xalapan, Tlaxcalan, Tehuantepec, Oaxaca neje mar'a ya bo̱najmu mar'a ya t'u̱ka jnini jabu̱ bi guat'i ya nduste, ya dumantjuju dega k'astaboja, ge ya tjuju ya kristiano [...]	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne nkjabu̱ bri t'ot'e neje ko mar'a ya bo̱najmu mi pe̱tsi ra t'u̱ka tsu̱tui ja ya t'u̱ka jnini, nuyu̱ to'o mi b'e̱pi da t'o̱t'e ngu nuni Xalapan, Tlaxcalan, Tehuantepec, Oaxaca neje mar'a ya bo̱najmu mar'a ya t'u̱ka jnini jabu̱ bi guat'i ya nduste, ya dumantjuju dega k'astaboja, ge ya tjuju ya kristiano [...]
+
+INALI: [Your prediction here]"
+90	ne nu'a ri däme, pu̱ ñ'a'i, nugi ga ma ga tsogi'i nuni Cuetlachcoapan [n'a ra jnini nuni puebla],	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne nu'a ri däme, pu̱ ñ'a'i, nugi ga ma ga tsogi'i nuni Cuetlachcoapan [n'a ra jnini nuni puebla],
+
+INALI: [Your prediction here]"
+91	ne nu'u̱ bi mani dra ts'okat'o̱t'amfeni nuni Michoacán, Xalisco, Culhuacan ne nuni neje Pánuco, ne nuni Oaxaca, Tehuantepec ne Guatemala, ne nuua ra r'ayo majyati, nub'u̱ bri t'o̱t'a ra mabagi pa dra uadi dra t'o̱t'a nu'a ra ts'okat'o̱t'amfeni inda tsogije se̱je̱.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne nu'u̱ bi mani dra ts'okat'o̱t'amfeni nuni Michoacán, Xalisco, Culhuacan ne nuni neje Pánuco, ne nuni Oaxaca, Tehuantepec ne Guatemala, ne nuua ra r'ayo majyati, nub'u̱ bri t'o̱t'a ra mabagi pa dra uadi dra t'o̱t'a nu'a ra ts'okat'o̱t'amfeni inda tsogije se̱je̱.
+
+INALI: [Your prediction here]"
+92	nejege'a ra ngätsi. mi jä ya mpe̱fi dega mabagi,ya nkjom'a te ne ya fu̱nbo̱kja, inte ma mahuai mi jä ni ge'a ya bu'bai.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nejege'a ra ngätsi. mi jä ya mpe̱fi dega mabagi,ya nkjom'a te ne ya fu̱nbo̱kja, inte ma mahuai mi jä ni ge'a ya bu'bai.
+
+INALI: [Your prediction here]"
+93	njabu̱ bi bo̱nga dega xui. mra ngo nub'u̱ ra Tecuílhuitl bi bo̱nga: nub'u̱ bi kja ya du ja ra r'ani ra deje ya u̱erna.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: njabu̱ bi bo̱nga dega xui. mra ngo nub'u̱ ra Tecuílhuitl bi bo̱nga: nub'u̱ bi kja ya du ja ra r'ani ra deje ya u̱erna.
+
+INALI: [Your prediction here]"
+94	nub'u̱ bi tjandi ra Tzihuacpopoca, bi t'ena:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nub'u̱ bi tjandi ra Tzihuacpopoca, bi t'ena:
+
+INALI: [Your prediction here]"
+95	nub'u̱ ya ñämfo̱ bi handi ge xa ñ'ehe nubu̱ da tsu̱di, ge mi tekuabi ra nest'ihi, m'estho bi munts'i bi mihi ya mahuai.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nub'u̱ ya ñämfo̱ bi handi ge xa ñ'ehe nubu̱ da tsu̱di, ge mi tekuabi ra nest'ihi, m'estho bi munts'i bi mihi ya mahuai.
+
+INALI: [Your prediction here]"
+96	nuna jä'i inbi tsa bi thädi majuäni nu'a ra nt'ani. ingra nge'a nuya pa bi hneki n'a ra hyoya jä'i ra macehual (hombre de pueblo),	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna jä'i inbi tsa bi thädi majuäni nu'a ra nt'ani. ingra nge'a nuya pa bi hneki n'a ra hyoya jä'i ra macehual (hombre de pueblo),
+
+INALI: [Your prediction here]"
+97	nuna nte̱nga b'ede ha bri hat'i ra Tzihuacpopocatzin, bi o̱t'e da thogi ge'a ra ts'e̱y'e̱hmu. inbi bo̱nga nuna nt'o̱t'e bi tsu̱dihu̱ ko ma r'a ya b'e̱hni. ma ra ya ñ'ete inbi hopi da ju̱ man'aki ra ñ'u nuya ts'okate. pe nuya inbi hoki ra b'ai.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna nte̱nga b'ede ha bri hat'i ra Tzihuacpopocatzin, bi o̱t'e da thogi ge'a ra ts'e̱y'e̱hmu. inbi bo̱nga nuna nt'o̱t'e bi tsu̱dihu̱ ko ma r'a ya b'e̱hni. ma ra ya ñ'ete inbi hopi da ju̱ man'aki ra ñ'u nuya ts'okate. pe nuya inbi hoki ra b'ai.
+
+INALI: [Your prediction here]"
+98	nuua di udihe ra hñäpi bi nto̱t'e bi nja ra agosto ra je̱ya 1595, n'a ra jä'i mra thuhu ra miguel hernández, ra me Chiyauhtzinco,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuua di udihe ra hñäpi bi nto̱t'e bi nja ra agosto ra je̱ya 1595, n'a ra jä'i mra thuhu ra miguel hernández, ra me Chiyauhtzinco,
+
+INALI: [Your prediction here]"
+99	nuya bo̱nahmu ya mem'onda ñätsi bi ñäui ra Cihuacóatl Tlacotzin m'estho bi thädi:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuya bo̱nahmu ya mem'onda ñätsi bi ñäui ra Cihuacóatl Tlacotzin m'estho bi thädi:
+
+INALI: [Your prediction here]"
+100	ra Tlacatécatl mra me Cuauhtitlan ne ra bktri ra mbot'a ngu bri japi ya tsat'yo bi zi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra Tlacatécatl mra me Cuauhtitlan ne ra bktri ra mbot'a ngu bri japi ya tsat'yo bi zi.
+
+INALI: [Your prediction here]"
+101	ra doy'e̱ pahni xki njom'i ko ya chalchihuite.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra doy'e̱ pahni xki njom'i ko ya chalchihuite.
+
+INALI: [Your prediction here]"
+102	ra mu̱di ra Cuauhtémoc, ra hmu ra bondo, ra nyoho ra Tlacotzin, ra Cihuacóatl ra nhñu ra oquiztzin, ra bo̱nahmu ha ra nini ra Azcapotzalco Mexicapan, ra ngoho ra panitzin, ra bo̱nahmu nuni ra Ecatepec,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra mu̱di ra Cuauhtémoc, ra hmu ra bondo, ra nyoho ra Tlacotzin, ra Cihuacóatl ra nhñu ra oquiztzin, ra bo̱nahmu ha ra nini ra Azcapotzalco Mexicapan, ra ngoho ra panitzin, ra bo̱nahmu nuni ra Ecatepec,
+
+INALI: [Your prediction here]"
+103	ra mu̱di ra pa mi o̱t'e ra ngo ra mäkime ra u, ra thuhu ra Huixtocihuatl	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra mu̱di ra pa mi o̱t'e ra ngo ra mäkime ra u, ra thuhu ra Huixtocihuatl
+
+INALI: [Your prediction here]"
+104	ra nge'a bi mu̱ni ko ra mahuai ha ra xu̱tha nu'a to'o bi umbabi ra ji.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nge'a bi mu̱ni ko ra mahuai ha ra xu̱tha nu'a to'o bi umbabi ra ji.
+
+INALI: [Your prediction here]"
+105	ra nyoho, bi tho ra ndä ra Nauhtla, mra thuhu ra Cohualpopocatzin.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nyoho, bi tho ra ndä ra Nauhtla, mra thuhu ra Cohualpopocatzin.
+
+INALI: [Your prediction here]"
+106	unga ya ngue̱nda te ra ts'omu̱i mi bu̱'i ne mi japi da ntso̱m'i nuya macehualtin, njabu̱ mi thutuabi ya jä'i mi b'u̱i te ma za	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: unga ya ngue̱nda te ra ts'omu̱i mi bu̱'i ne mi japi da ntso̱m'i nuya macehualtin, njabu̱ mi thutuabi ya jä'i mi b'u̱i te ma za
+
+INALI: [Your prediction here]"
+107	xib'u̱ bri fádi ge nuya he mi ja nuni ra cuauhchichilco, ha Xaltocan; ge mi pttsi ya ndá.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xib'u̱ bri fádi ge nuya he mi ja nuni ra cuauhchichilco, ha Xaltocan; ge mi pttsi ya ndá.
+
+INALI: [Your prediction here]"
+108	xki mbo̱ni nubu̱ ra hyodi ra Cuehuecatitlan,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xki mbo̱ni nubu̱ ra hyodi ra Cuehuecatitlan,
+
+INALI: [Your prediction here]"
+109	xki thete ra Ixtlilxóchitl ne ra ku ra Cohuanacotzin ko ya he dega dänga ndä bi mu̱di da häni ra hoga ts'ofo ya evangelio,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xki thete ra Ixtlilxóchitl ne ra ku ra Cohuanacotzin ko ya he dega dänga ndä bi mu̱di da häni ra hoga ts'ofo ya evangelio,
+
+INALI: [Your prediction here]"
+110	ya dänga ñu̱ni nsafi, ya nsafi, ya mahuai, hangu nu'u̱ gatho xki tagi mbo ha ra hñe.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya dänga ñu̱ni nsafi, ya nsafi, ya mahuai, hangu nu'u̱ gatho xki tagi mbo ha ra hñe.
+
+INALI: [Your prediction here]"
+111	bi o̱tuabi nu'a ra makja xki nk'ohni mra thuhu ra alonso ruiz, ge mi y'o nuni huamuxtitan (Huamuxtitlan) nuni ra hyodi guerrero.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi o̱tuabi nu'a ra makja xki nk'ohni mra thuhu ra alonso ruiz, ge mi y'o nuni huamuxtitan (Huamuxtitlan) nuni ra hyodi guerrero.
+
+INALI: [Your prediction here]"
+112	di pädi xahño nuna b'e̱fi nehe yoho to'o di pädi da mpe̱fi da y'este nuya hoga do mahye̱gi ya xito, mra thuhu ra ambetz'ihuay.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: di pädi xahño nuna b'e̱fi nehe yoho to'o di pädi da mpe̱fi da y'este nuya hoga do mahye̱gi ya xito, mra thuhu ra ambetz'ihuay.
+
+INALI: [Your prediction here]"
+113	dra thoki ra nto̱de, ra ketzal dra b'e̱ nuni Coyohuacan.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: dra thoki ra nto̱de, ra ketzal dra b'e̱ nuni Coyohuacan.
+
+INALI: [Your prediction here]"
+114	e mi r'ani dega xui ra Cihuacóatl g'ea mi zoni ne mı mafi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: e mi r'ani dega xui ra Cihuacóatl g'ea mi zoni ne mı mafi.
+
+INALI: [Your prediction here]"
+115	ebu̱ bi gäi habu̱ mi to̱ge ebu̱ bi yopa ma ha ra hnini ra Cuetaxtlan,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ bi gäi habu̱ mi to̱ge ebu̱ bi yopa ma ha ra hnini ra Cuetaxtlan,
+
+INALI: [Your prediction here]"
+116	ge'a ra mu̱di ra thuhu ra Hernando, ra nge'a njabu̱ mra thuhu ra takjä ra Cortés nehe njabu̱ mra thuhu ra ndä católico ne ra ku ra Cohuanacotzin bi thutuabi ra Pedro po ra Pedro Alvarado ra nge'a ra takjä,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ge'a ra mu̱di ra thuhu ra Hernando, ra nge'a njabu̱ mra thuhu ra takjä ra Cortés nehe njabu̱ mra thuhu ra ndä católico ne ra ku ra Cohuanacotzin bi thutuabi ra Pedro po ra Pedro Alvarado ra nge'a ra takjä,
+
+INALI: [Your prediction here]"
+117	ma n'a mi b'ai nuni teotletso, habu̱ ra ñ'u̱ pa manjuäntho pa da zo̱ni nuni ra peñón (Tepetzinco).	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ma n'a mi b'ai nuni teotletso, habu̱ ra ñ'u̱ pa manjuäntho pa da zo̱ni nuni ra peñón (Tepetzinco).
+
+INALI: [Your prediction here]"
+118	"mi tso̱ho̱ getbu̱ ra fu̱nga t'o̱ho̱, habu̱ mi thutuabi ""tajón ra nxu̱ni, njabu̱ bi hutuabi ya ndeznä ya b'e̱hnanoya bi pe̱hni ra ts'e̱y'e̱hmu, mi gu̱t'a ra ñ'u ra Tzihuacpopocatzin, bi bo̱nga ha ra ñ'u."	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi tso̱ho̱ getbu̱ ra fu̱nga t'o̱ho̱, habu̱ mi thutuabi ""tajón ra nxu̱ni, njabu̱ bi hutuabi ya ndeznä ya b'e̱hnanoya bi pe̱hni ra ts'e̱y'e̱hmu, mi gu̱t'a ra ñ'u ra Tzihuacpopocatzin, bi bo̱nga ha ra ñ'u.
+
+INALI: [Your prediction here]"
+119	mra ku ra Cacamatzin mra bo̱nahmu nuni Tetzcoco mri ñ'oui va jä'i mi y'o mpaha.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mra ku ra Cacamatzin mra bo̱nahmu nuni Tetzcoco mri ñ'oui va jä'i mi y'o mpaha.
+
+INALI: [Your prediction here]"
+120	n'a ra nto̱de dega chalchihuite, xi m'et'e dega ze̱ka do, nehe mi pe̱tsi n'a ra tsant'i de ga k'astaboja.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: n'a ra nto̱de dega chalchihuite, xi m'et'e dega ze̱ka do, nehe mi pe̱tsi n'a ra tsant'i de ga k'astaboja.
+
+INALI: [Your prediction here]"
+121	ne ndunthi ya ambetz'ihuay ne mar'a hoga do mi pe̱tsi ra mu'ui:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne ndunthi ya ambetz'ihuay ne mar'a hoga do mi pe̱tsi ra mu'ui:
+
+INALI: [Your prediction here]"
+122	nehe n'a ya the̱sthi dega mboťahuaido.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nehe n'a ya the̱sthi dega mboťahuaido.
+
+INALI: [Your prediction here]"
+123	nuna bi o̱t'a ra ntso̱m'i ra nge'a nehe nuya ya b'e̱datsi bi tsini ko ra Cortés ne ra Cohuanacotzin ne ra ixtlilxóchitl xki nsofo pa ra ixtlilxóchitl da gu̱ka ya jä'i ge mi zu ya hyodi, njabu̱ mi pe̱hna ajuä da t'o̱t'e.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna bi o̱t'a ra ntso̱m'i ra nge'a nehe nuya ya b'e̱datsi bi tsini ko ra Cortés ne ra Cohuanacotzin ne ra ixtlilxóchitl xki nsofo pa ra ixtlilxóchitl da gu̱ka ya jä'i ge mi zu ya hyodi, njabu̱ mi pe̱hna ajuä da t'o̱t'e.
+
+INALI: [Your prediction here]"
+124	nuna nt'o̱t'e bi nthandi xa nts'ogi njabu̱ bri thutuabi, bi ena ge mra nzu̱te ko ma m'u̱hai ra nzu̱te ne mi thutsuabi ko ya mpe̱bi dega mabagì, habu̱ hmä ge n'a di ge'u̱ bi y'e̱nga n'a ra do, ko nge'a bi hyo, nu'u̱ mar'a ya b'e̱go ge mä ge nu'u̱ se̱he̱ ya ñämfo̱ bi hyo bi mu̱tu'a n'a ra mahuai ha ri ngati bi mu̱tuabi n'a ra nzu̱ni.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna nt'o̱t'e bi nthandi xa nts'ogi njabu̱ bri thutuabi, bi ena ge mra nzu̱te ko ma m'u̱hai ra nzu̱te ne mi thutsuabi ko ya mpe̱bi dega mabagì, habu̱ hmä ge n'a di ge'u̱ bi y'e̱nga n'a ra do, ko nge'a bi hyo, nu'u̱ mar'a ya b'e̱go ge mä ge nu'u̱ se̱he̱ ya ñämfo̱ bi hyo bi mu̱tu'a n'a ra mahuai ha ri ngati bi mu̱tuabi n'a ra nzu̱ni.
+
+INALI: [Your prediction here]"
+125	ra Cuauhtémoc, Tlacotzin, ra Cihuacóatl, Oquiztzin, Panitzin, Motelhuihtzin; nuna bi sofo ra Cortés nuni Coyoacan, nu'u̱ to'o mi pädi yoho ya hñäki ngu'a ra jerónimo aguilar ra malintzin.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra Cuauhtémoc, Tlacotzin, ra Cihuacóatl, Oquiztzin, Panitzin, Motelhuihtzin; nuna bi sofo ra Cortés nuni Coyoacan, nu'u̱ to'o mi pädi yoho ya hñäki ngu'a ra jerónimo aguilar ra malintzin.
+
+INALI: [Your prediction here]"
+126	t'ena ge ya macehual [ya jä'i b'u̱i ha ra hyoya]	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: t'ena ge ya macehual [ya jä'i b'u̱i ha ra hyoya]
+
+INALI: [Your prediction here]"
+127	"xki thokuabi nuya hotho ts'ints'u̱ mra thuhu ra ""tlauhquecho"" ne “tzinitzcan zacuan"","	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xki thokuabi nuya hotho ts'ints'u̱ mra thuhu ra ""tlauhquecho"" ne “tzinitzcan zacuan"",
+
+INALI: [Your prediction here]"
+128	-¿te be'a gi mä nu'i Cihuacóatl?	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -¿te be'a gi mä nu'i Cihuacóatl?
+
+INALI: [Your prediction here]"
+129	bi k'ahni ko ya dänga ñuni nzafi ne bi thetse ko ya makahuai nuya otomi geb'u̱ bi japi bi b'e̱di, bi mä nuyu̱:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi k'ahni ko ya dänga ñuni nzafi ne bi thetse ko ya makahuai nuya otomi geb'u̱ bi japi bi b'e̱di, bi mä nuyu̱:
+
+INALI: [Your prediction here]"
+130	da thuts'i ya njot'ihñä ( )	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: da thuts'i ya njot'ihñä ( )
+
+INALI: [Your prediction here]"
+131	da umbabihe te da zi, da japabihe ndunthi ma zu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: da umbabihe te da zi, da japabihe ndunthi ma zu.
+
+INALI: [Your prediction here]"
+132	ebu̱ bi mä nuna b'e̱fi xa thoki xahño bi johya ra ts'e̱y'e̱hmu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ebu̱ bi mä nuna b'e̱fi xa thoki xahño bi johya ra ts'e̱y'e̱hmu.
+
+INALI: [Your prediction here]"
+133	"fernando alva ixtlilxóchitl, xiii njändahmä ""ra ñ'ehe ya ñämfo̱ ne ra mu̱di ra hoga ts'ofo ra evangelio."""	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: fernando alva ixtlilxóchitl, xiii njändahmä ""ra ñ'ehe ya ñämfo̱ ne ra mu̱di ra hoga ts'ofo ra evangelio.""
+
+INALI: [Your prediction here]"
+134	ga juatihu̱ nu'a huts'i njani, ya ts'ojä'i, ra carranza, ge xa o̱t'a ya ts'okuate pa gekagihu̱; ga o̱t'e da nja ra ts'e̱di ma munts' ne njabu̱ ga tsu̱dihu̱ da nja nu'a ra hoga tsu̱tui, da nja ra hai, ra hñegi ne ra hoga ts'u̱tui;	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ga juatihu̱ nu'a huts'i njani, ya ts'ojä'i, ra carranza, ge xa o̱t'a ya ts'okuate pa gekagihu̱; ga o̱t'e da nja ra ts'e̱di ma munts' ne njabu̱ ga tsu̱dihu̱ da nja nu'a ra hoga tsu̱tui, da nja ra hai, ra hñegi ne ra hoga ts'u̱tui;
+
+INALI: [Your prediction here]"
+135	gatho ya hyoyajä'i mi b'u̱i ha ra hnini bi handi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: gatho ya hyoyajä'i mi b'u̱i ha ra hnini bi handi.
+
+INALI: [Your prediction here]"
+136	ha bi häni ra ñ'udi, ma jä'ihu̱ bi ent'i gatho mahye̱gi nuya nzu̱te	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ha bi häni ra ñ'udi, ma jä'ihu̱ bi ent'i gatho mahye̱gi nuya nzu̱te
+
+INALI: [Your prediction here]"
+137	ha n'aa nza̱tho xudi ra pale berto, bi bo̱ni nda hyonga te nda nzimxidi ngetho nda zi ya hme hyaxtho mi u̱xa ya u, ua ngu mi nzäi mi nkahui yá hme nuya txuju̱ xa hogi ha nuya 'bomuha̱i nts'ät'i, nt'o̱kuä;	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ha n'aa nza̱tho xudi ra pale berto, bi bo̱ni nda hyonga te nda nzimxidi ngetho nda zi ya hme hyaxtho mi u̱xa ya u, ua ngu mi nzäi mi nkahui yá hme nuya txuju̱ xa hogi ha nuya 'bomuha̱i nts'ät'i, nt'o̱kuä;
+
+INALI: [Your prediction here]"
+138	ha nubia di ndäki, di ndändiñähmu, di ma ga ts'u̱tsa'i ri y'e, ga ndäne'i ra nge'a nu'a'i ma makjahe, ra bartolomé lópez, nub'u̱ mi njuäni ma b'e̱hña inbi njuäni ha nubu̱ mi xaxi pa da o̱t'a ya tso̱mfen	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ha nubia di ndäki, di ndändiñähmu, di ma ga ts'u̱tsa'i ri y'e, ga ndäne'i ra nge'a nu'a'i ma makjahe, ra bartolomé lópez, nub'u̱ mi njuäni ma b'e̱hña inbi njuäni ha nubu̱ mi xaxi pa da o̱t'a ya tso̱mfen
+
+INALI: [Your prediction here]"
+139	ha ya t'u̱ka ze̱ki thuts'i n'a tu̱kitho nuna thogi ge bi huxa ra fernando alva ixtlilxóchitl, nu'a b'e̱tsi ra xiiii njondahmä.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ha ya t'u̱ka ze̱ki thuts'i n'a tu̱kitho nuna thogi ge bi huxa ra fernando alva ixtlilxóchitl, nu'a b'e̱tsi ra xiiii njondahmä.
+
+INALI: [Your prediction here]"
+140	habu̱ ga ju̱he nuyu̱ (ya tenochcas) te gi honihu̱?	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: habu̱ ga ju̱he nuyu̱ (ya tenochcas) te gi honihu̱?
+
+INALI: [Your prediction here]"
+141	ham'u̱ gatho ya juän'ahmä ge nuua xa ze̱ti ri ñ'ehe dige'a ya noya ya mu̱dimehai ha ra hñä ya ndeznä, nuna thuhu ri uni inga se̱he̱ ra n'atsanoya pa da fädi ra hñämfo̱, ingi ri me̱udi dige'a ra hmä fu̱oti dige'a nuna ra hñäki ra netzahualcoyotl. ne ra cuauhtémoc.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ham'u̱ gatho ya juän'ahmä ge nuua xa ze̱ti ri ñ'ehe dige'a ya noya ya mu̱dimehai ha ra hñä ya ndeznä, nuna thuhu ri uni inga se̱he̱ ra n'atsanoya pa da fädi ra hñämfo̱, ingi ri me̱udi dige'a ra hmä fu̱oti dige'a nuna ra hñäki ra netzahualcoyotl. ne ra cuauhtémoc.
+
+INALI: [Your prediction here]"
+142	mi hneki ngu ma jä'ihu̱ ngabu̱ mri hneki.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi hneki ngu ma jä'ihu̱ ngabu̱ mri hneki.
+
+INALI: [Your prediction here]"
+143	ndunthi bri johya, bri thuxpabi gatho nu'a mi o̱t'abi ra b'edi, ko nge'u̱ bi m'u̱i ne mi t'umbabi ya t'ixu:	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ndunthi bri johya, bri thuxpabi gatho nu'a mi o̱t'abi ra b'edi, ko nge'u̱ bi m'u̱i ne mi t'umbabi ya t'ixu:
+
+INALI: [Your prediction here]"
+144	ngu mra me̱ti, nu'a r'a hyodi, habu mi y'o, n'a ngu n'a mi johya mi mfe̱m'a xinxi xi mi johya ya ndäte, mi thede n'a ngu n'a mi hñu̱fi ne mi fe̱m'a ya xinxi: xi mi b'u̱i mpaha.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ngu mra me̱ti, nu'a r'a hyodi, habu mi y'o, n'a ngu n'a mi johya mi mfe̱m'a xinxi xi mi johya ya ndäte, mi thede n'a ngu n'a mi hñu̱fi ne mi fe̱m'a ya xinxi: xi mi b'u̱i mpaha.
+
+INALI: [Your prediction here]"
+145	njabu̱ ri ñ'ehe ya je̱ya inda m'e̱di, inda mpumfri, ga nzäi ga pe̱tsi nugagihu̱ ha ma mfenihu̱, ga pe̱tsi nugagihu̱, ra bätsi dige'u̱, ya b'e̱to, ya ntsaniku, ya mbänga b'e̱to ne to'o dra ñ'epu̱, to'o mahye̱gigihu̱, ma jihu̱, ya ku̱hu̱.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: njabu̱ ri ñ'ehe ya je̱ya inda m'e̱di, inda mpumfri, ga nzäi ga pe̱tsi nugagihu̱ ha ma mfenihu̱, ga pe̱tsi nugagihu̱, ra bätsi dige'u̱, ya b'e̱to, ya ntsaniku, ya mbänga b'e̱to ne to'o dra ñ'epu̱, to'o mahye̱gigihu̱, ma jihu̱, ya ku̱hu̱.
+
+INALI: [Your prediction here]"
+146	nu xä oth'u̱, ma gä ñ'jähu̱	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nu xä oth'u̱, ma gä ñ'jähu̱
+
+INALI: [Your prediction here]"
+147	nuga̱ xi di ne'i, hindi pädi hanja...	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuga̱ xi di ne'i, hindi pädi hanja...
+
+INALI: [Your prediction here]"
+148	num'u̱ di johyahu̱, nkuehu̱, nts'o̱mihu̱, tsuhu ne pa da t'o̱xkähu̱ di hohñu̱ nu ya nt'u̱i xi di 'yoohu̱ (¡!). nuya da nt'ot'i ko ra dänt'ot'í	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: num'u̱ di johyahu̱, nkuehu̱, nts'o̱mihu̱, tsuhu ne pa da t'o̱xkähu̱ di hohñu̱ nu ya nt'u̱i xi di 'yoohu̱ (¡!). nuya da nt'ot'i ko ra dänt'ot'í
+
+INALI: [Your prediction here]"
+149	nuna bi johya ha ra mabagi,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuna bi johya ha ra mabagi,
+
+INALI: [Your prediction here]"
+150	nuya hñu o gohoya pa bi b'u̱i nubu̱ bi xitsuabi ra jäpadehe ndunthi ya jä'i, ngu xa t'ena.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuya hñu o gohoya pa bi b'u̱i nubu̱ bi xitsuabi ra jäpadehe ndunthi ya jä'i, ngu xa t'ena.
+
+INALI: [Your prediction here]"
+151	nuya tsat'io mi b'et'o, mi gu̱t'a ra ñ'u, mi teni, ya xiñu mi ju̱ts'i pa mañä, xi mi pähä gatho mi handi mi nest'ihi: mi tu̱ta ya jihni	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nuya tsat'io mi b'et'o, mi gu̱t'a ra ñ'u, mi teni, ya xiñu mi ju̱ts'i pa mañä, xi mi pähä gatho mi handi mi nest'ihi: mi tu̱ta ya jihni
+
+INALI: [Your prediction here]"
+152	pe, nu'i ndada nu'i ma t'ek'ei ra makja, nub'u̱ nu'i ingi zugagihe, ¿hanja, nuua, ra hyo di ge'a, ga tsogi nubu̱ [nu'a ma b'e̱hña]?	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pe, nu'i ndada nu'i ma t'ek'ei ra makja, nub'u̱ nu'i ingi zugagihe, ¿hanja, nuua, ra hyo di ge'a, ga tsogi nubu̱ [nu'a ma b'e̱hña]?
+
+INALI: [Your prediction here]"
+153	r'a ya jä'i mi b'u̱i ha ra ngumi ja nunu ha ra hnini ri manjuäntho pa da tsoni nubu̱ ra amáxac,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: r'a ya jä'i mi b'u̱i ha ra ngumi ja nunu ha ra hnini ri manjuäntho pa da tsoni nubu̱ ra amáxac,
+
+INALI: [Your prediction here]"
+154	ra nge'a di o̱t'a nuna noya ra ts'u̱tui ne gatho to'o da guat'a ha ma hyohe, nu'u̱ to'o da ne, da me̱tsi n'a ra hoga m'u̱i ne da m'u̱i manjuänthä. ha nubu̱ xa mabu̱ ma noya ge di pe̱tsi ra tsa, dega hoga jä'i ne dega hogat'o̱t'antuhni	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nge'a di o̱t'a nuna noya ra ts'u̱tui ne gatho to'o da guat'a ha ma hyohe, nu'u̱ to'o da ne, da me̱tsi n'a ra hoga m'u̱i ne da m'u̱i manjuänthä. ha nubu̱ xa mabu̱ ma noya ge di pe̱tsi ra tsa, dega hoga jä'i ne dega hogat'o̱t'antuhni
+
+INALI: [Your prediction here]"
+155	ra ngehna nuna pa bi ma n'a ra ñ'u manjuäntho.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra ngehna nuna pa bi ma n'a ra ñ'u manjuäntho.
+
+INALI: [Your prediction here]"
+156	ra nhñu ne ra ngästsi ra b'ist'ofo di huts'ihu̱ ha nuna ze̱ki b'ist'ofo, ri ñ'ehe ra vii njondahmä ra chimalpain,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nhñu ne ra ngästsi ra b'ist'ofo di huts'ihu̱ ha nuna ze̱ki b'ist'ofo, ri ñ'ehe ra vii njondahmä ra chimalpain,
+
+INALI: [Your prediction here]"
+157	ra nthädi ra cuitlahuacatzin bi ena ge ina da o̱t'e nuya bi b'e̱pabi ya nso̱ho̱jä'i,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nthädi ra cuitlahuacatzin bi ena ge ina da o̱t'e nuya bi b'e̱pabi ya nso̱ho̱jä'i,
+
+INALI: [Your prediction here]"
+158	ra nyoho nu'a mi zu ra tepoztlan; ra nhñu ra me tizatlan, ra njoho mi ñ'ehe nuni huehuetlan ne ra nku̱ta mra dänga mictlan.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ra nyoho nu'a mi zu ra tepoztlan; ra nhñu ra me tizatlan, ra njoho mi ñ'ehe nuni huehuetlan ne ra nku̱ta mra dänga mictlan.
+
+INALI: [Your prediction here]"
+159	ri ñ'udi xahño nubia hanja beni ya metlaxcala bi do̱m'i mpaha nuya nso̱ho̱ jä'i.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ri ñ'udi xahño nubia hanja beni ya metlaxcala bi do̱m'i mpaha nuya nso̱ho̱ jä'i.
+
+INALI: [Your prediction here]"
+160	t'ena ge inbi unga mfädi pa gatho ya jä'i mi ñ'oui, ge nuna ndada ra marqués da ñ'ehe dra hmu ha ma haihe, da ja me̱ti nu'a di pe̱tsihe nehe dra jakagihe ga mpe̱fihe ra hai ge bi umbabi o bi hänbabi ya hoga hai ya n'añ'o hnini.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: t'ena ge inbi unga mfädi pa gatho ya jä'i mi ñ'oui, ge nuna ndada ra marqués da ñ'ehe dra hmu ha ma haihe, da ja me̱ti nu'a di pe̱tsihe nehe dra jakagihe ga mpe̱fihe ra hai ge bi umbabi o bi hänbabi ya hoga hai ya n'añ'o hnini.
+
+INALI: [Your prediction here]"
+161	xi mi taxki ra ñ'u, imbi tsa da r'anga n'a, ho̱nse̱he̱ mi taxka n'a ha ra bo̱hai. ya y'ofadi mi ju̱t'atho.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xi mi taxki ra ñ'u, imbi tsa da r'anga n'a, ho̱nse̱he̱ mi taxka n'a ha ra bo̱hai. ya y'ofadi mi ju̱t'atho.
+
+INALI: [Your prediction here]"
+162	ya dänga mfu̱nga bo̱jä bi ntho, bi kot'i ko ya mahjuai, mi zu̱m'i nehe ko ya t'e̱nga ts'u̱t'abo̱ja.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya dänga mfu̱nga bo̱jä bi ntho, bi kot'i ko ya mahjuai, mi zu̱m'i nehe ko ya t'e̱nga ts'u̱t'abo̱ja.
+
+INALI: [Your prediction here]"
+163	ya r'atsanoya ra sahagún mi mä hanja mi yopa tsini. ya ndeznä bi nkohi inda ñ'udi. mi hatatho pa bi mu̱di ra ntuhni	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya r'atsanoya ra sahagún mi mä hanja mi yopa tsini. ya ndeznä bi nkohi inda ñ'udi. mi hatatho pa bi mu̱di ra ntuhni
+
+INALI: [Your prediction here]"
+164	ya zi b'e̱hña mi ägi ha ya b'a ne ha ya ngo̱de, nuya ñ'o̱ho̱ mbo ha ya ne, ha ya njom'ahudi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya zi b'e̱hña mi ägi ha ya b'a ne ha ya ngo̱de, nuya ñ'o̱ho̱ mbo ha ya ne, ha ya njom'ahudi.
+
+INALI: [Your prediction here]"
+165	bi boxro xi 'be̱ts'ina, bido'u̱ ro 'yu̱ni 'na, xi bi bo̱x ro hjua 'na, bido'u̱ ro ts'ii 'na, xi bo̱xro ts'äre 'na. ge'bu̱ go min pu̱n doja 'na.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi boxro xi 'be̱ts'ina, bido'u̱ ro 'yu̱ni 'na, xi bi bo̱x ro hjua 'na, bido'u̱ ro ts'ii 'na, xi bo̱xro ts'äre 'na. ge'bu̱ go min pu̱n doja 'na.
+
+INALI: [Your prediction here]"
+166	bi ma manjuäntho habu̱ mi b'u̱i ra ts'e̱y'e̱hmu bi xipabi;	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi ma manjuäntho habu̱ mi b'u̱i ra ts'e̱y'e̱hmu bi xipabi;
+
+INALI: [Your prediction here]"
+167	bri juahni po nuya dra hmu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bri juahni po nuya dra hmu.
+
+INALI: [Your prediction here]"
+168	di to̱m'ihe ra ñ'ethi pa nugagihe, n'a ra pa ngu ma n'a ra pa thogi nekagihe di huadihe ra nge'a indi tse̱tihe nuna b'u̱i t'o̱t'e ko ngekagihe man'año ya ntho, t'e̱nts'igihe thi ma haihe ma me̱tihe, ju̱kagihe ga mpe̱fihe ndunthi, b'e̱kagihe ga jut'ihe xdunthi ya boja, n'a ngu n'a ra pa nuna njut'i di o̱t'ehe man'a te ma thaihe di tuhe.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: di to̱m'ihe ra ñ'ethi pa nugagihe, n'a ra pa ngu ma n'a ra pa thogi nekagihe di huadihe ra nge'a indi tse̱tihe nuna b'u̱i t'o̱t'e ko ngekagihe man'año ya ntho, t'e̱nts'igihe thi ma haihe ma me̱tihe, ju̱kagihe ga mpe̱fihe ndunthi, b'e̱kagihe ga jut'ihe xdunthi ya boja, n'a ngu n'a ra pa nuna njut'i di o̱t'ehe man'a te ma thaihe di tuhe.
+
+INALI: [Your prediction here]"
+169	gatho nuna hai ha nuna r'ayo ximhai njabu̱ bi thutuabi nuya nso̱ho̱jä'i inbi tsa bi thutuabi man'a ra thuhu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: gatho nuna hai ha nuna r'ayo ximhai njabu̱ bi thutuabi nuya nso̱ho̱jä'i inbi tsa bi thutuabi man'a ra thuhu.
+
+INALI: [Your prediction here]"
+170	ha mi tso nde, bi mu̱di bi nja n'a ra hneki ngu njagihu̱ dega jä'i, bi t'ot'e ra b'ai ngu dega jä'i,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ha mi tso nde, bi mu̱di bi nja n'a ra hneki ngu njagihu̱ dega jä'i, bi t'ot'e ra b'ai ngu dega jä'i,
+
+INALI: [Your prediction here]"
+171	ma bo̱nahmu'ihe: nuna b'e̱fi ga tsokagihe sta juatihe gatho: gi nuti nuua, xa hño bo̱nahmu.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ma bo̱nahmu'ihe: nuna b'e̱fi ga tsokagihe sta juatihe gatho: gi nuti nuua, xa hño bo̱nahmu.
+
+INALI: [Your prediction here]"
+172	mi mä dega ts'e̱dira hñä tso̱pu da ts'o̱ho̱bu nuya nzo̱ho̱jä'i ga handihu̱ te ma ts'e̱di pe̱tsi, ra nge'a ma ajuä ra quetzalcohuatl b'u̱i nuua ko ngekagihu̱,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: mi mä dega ts'e̱dira hñä tso̱pu da ts'o̱ho̱bu nuya nzo̱ho̱jä'i ga handihu̱ te ma ts'e̱di pe̱tsi, ra nge'a ma ajuä ra quetzalcohuatl b'u̱i nuua ko ngekagihu̱,
+
+INALI: [Your prediction here]"
+173	ne ya nt'u̱i, hanja di thuts'i ya nt'ofo, njap'u̱ nehe mä 'ra ya mpeu̱i da fats'i di nt'ot'i ra hñähñu	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ne ya nt'u̱i, hanja di thuts'i ya nt'ofo, njap'u̱ nehe mä 'ra ya mpeu̱i da fats'i di nt'ot'i ra hñähñu
+
+INALI: [Your prediction here]"
+174	nub'u̱ nu'i ingi japi da bo̱nga nu'a ra makja ha nu'a ra hnini, ¿hanja ra yotui, ga tso̱gi nubu̱ ma b'e̱hña? o̱t'a r'ato ya je̱ya bi mu̱di [ra makja ra bartolomé lópez]	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nub'u̱ nu'i ingi japi da bo̱nga nu'a ra makja ha nu'a ra hnini, ¿hanja ra yotui, ga tso̱gi nubu̱ ma b'e̱hña? o̱t'a r'ato ya je̱ya bi mu̱di [ra makja ra bartolomé lópez]
+
+INALI: [Your prediction here]"
+175	pa ga b'u̱i mpaha ne ga o̱t'e n'a ra njondahmä gatho nu'a ga handi.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: pa ga b'u̱i mpaha ne ga o̱t'e n'a ra njondahmä gatho nu'a ga handi.
+
+INALI: [Your prediction here]"
+176	r'a nuna mi nthandi ngu nu'a ma thänjuahu̱ (ychtlilmatli), xi mra nts'o, mi kuet'e ha ya ngo̱,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: r'a nuna mi nthandi ngu nu'a ma thänjuahu̱ (ychtlilmatli), xi mra nts'o, mi kuet'e ha ya ngo̱,
+
+INALI: [Your prediction here]"
+177	xa zägi mpaha, nub'u̱ xa njabu̱ xa japabi ma zu ne inte xa t'o̱tuabi nub'u̱ inda japi xa po̱ho̱ bi ya kue̱ ra nge'a ya jä'i xi mra no̱t'e ne mra hyotejä'i,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: xa zägi mpaha, nub'u̱ xa njabu̱ xa japabi ma zu ne inte xa t'o̱tuabi nub'u̱ inda japi xa po̱ho̱ bi ya kue̱ ra nge'a ya jä'i xi mra no̱t'e ne mra hyotejä'i,
+
+INALI: [Your prediction here]"
+178	y'o, ri ma ne gi xipabihu̱ ya metlaxcala ge ma r'a ya me̱ti jä'i ne ri ajuähu̱, ge nu'a ga mä ge xa ehe nuua ma haihu̱, ge di umbabihe ma nthädihe.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: y'o, ri ma ne gi xipabihu̱ ya metlaxcala ge ma r'a ya me̱ti jä'i ne ri ajuähu̱, ge nu'a ga mä ge xa ehe nuua ma haihu̱, ge di umbabihe ma nthädihe.
+
+INALI: [Your prediction here]"
+179	¿te da o̱t'e ma jä'ihu̱ sta b'e̱dihu̱?	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ¿te da o̱t'e ma jä'ihu̱ sta b'e̱dihu̱?
+
+INALI: [Your prediction here]"
+180	-da ts'iua:... ri ñ'ehe ge'a ma njueih'u̱. da o̱t'ehe ya ñ'o̱te ko ya he̱m'i, ya ñ'o̱t'ehe ko ya ntuts'i. da o̱ts'e̱ ra b'e̱na noya.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -da ts'iua:... ri ñ'ehe ge'a ma njueih'u̱. da o̱t'ehe ya ñ'o̱te ko ya he̱m'i, ya ñ'o̱t'ehe ko ya ntuts'i. da o̱ts'e̱ ra b'e̱na noya.
+
+INALI: [Your prediction here]"
+181	-dom'i ma ajuähu̱ ge inda yu̱t'a ha ma nguhu̱ nuhu̱ to'o e̱nts'i pa thi ne da hokuabi ra honanhyo nub'u̱ sta ne da hyoki ya inda za.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -dom'i ma ajuähu̱ ge inda yu̱t'a ha ma nguhu̱ nuhu̱ to'o e̱nts'i pa thi ne da hokuabi ra honanhyo nub'u̱ sta ne da hyoki ya inda za.
+
+INALI: [Your prediction here]"
+182	-o̱t'a ra mäte gi o̱dehu̱, ja gi b'ai nuuahu̱. mont'a ya ngo ajuä; ri juat'i ra ngo ga tsunda ma ajuähe.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -o̱t'a ra mäte gi o̱dehu̱, ja gi b'ai nuuahu̱. mont'a ya ngo ajuä; ri juat'i ra ngo ga tsunda ma ajuähe.
+
+INALI: [Your prediction here]"
+183	-xa hño, di b'u̱ihe njamädihe.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -xa hño, di b'u̱ihe njamädihe.
+
+INALI: [Your prediction here]"
+184	-¿nguande njabu̱ ga mäu gra juähu̱?	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -¿nguande njabu̱ ga mäu gra juähu̱?
+
+INALI: [Your prediction here]"
+185	-ñ'emabagi, ya gabida, ya jä'ihu̱ gi pädi ra ntuni ra mem'onda ba ehehu̱ ga te̱nihu̱ma nzu̱tehu̱. ko ya mätsa mi te̱he̱, ko ya bu̱'bai ko ngatho ra ts'e̱di mi te̱he̱ ra ñ'u.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: -ñ'emabagi, ya gabida, ya jä'ihu̱ gi pädi ra ntuni ra mem'onda ba ehehu̱ ga te̱nihu̱ma nzu̱tehu̱. ko ya mätsa mi te̱he̱, ko ya bu̱'bai ko ngatho ra ts'e̱di mi te̱he̱ ra ñ'u.
+
+INALI: [Your prediction here]"
+186	bi tse̱ti nuna ngot'i ra m'onda, ngu pede ra dänga b'ede, ya k'oi ne ya njändahmä, ngu nu'a ra hmä ra alonso axayaca, goho n'ate ma pa bi nzo̱t'e nuna pa.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi tse̱ti nuna ngot'i ra m'onda, ngu pede ra dänga b'ede, ya k'oi ne ya njändahmä, ngu nu'a ra hmä ra alonso axayaca, goho n'ate ma pa bi nzo̱t'e nuna pa.
+
+INALI: [Your prediction here]"
+187	into y'o manjuäntho, into pa ri nektho.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: into y'o manjuäntho, into pa ri nektho.
+
+INALI: [Your prediction here]"
+188	nub'u̱ ndi umbabihe ma njut'ihe xki nzäi ndi da'ihe, mi adi n'a tu̱ki nehe nub'u̱ ndi unihe ya k'astaboja mi häni made n'a tu̱ki [...]	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: nub'u̱ ndi umbabihe ma njut'ihe xki nzäi ndi da'ihe, mi adi n'a tu̱ki nehe nub'u̱ ndi unihe ya k'astaboja mi häni made n'a tu̱ki [...]
+
+INALI: [Your prediction here]"
+189	ya miñ'o ko ngehna hmä ri johya,	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: ya miñ'o ko ngehna hmä ri johya,
+
+INALI: [Your prediction here]"
+190	bi tso̱hso̱ ra ngo ma ajuähu̱: nubia da fu̱di da guadi ra r'e̱t'a ra pa.	"predict the INALI orthographic standardization for the following sentence. The sentence originates from either the OTS (State of Mexico Otomi) or OTQ (Queretaro Otomi) standards, but its source is unspecified. Return only the standardized sentence without any explanation.
+
+Sentence: bi tso̱hso̱ ra ngo ma ajuähu̱: nubia da fu̱di da guadi ra r'e̱t'a ra pa.
+
+INALI: [Your prediction here]"

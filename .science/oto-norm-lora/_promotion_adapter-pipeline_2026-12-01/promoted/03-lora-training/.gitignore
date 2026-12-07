@@ -1,0 +1,9 @@
+# Heavy/regeneratable outputs that stay with the workflow on izta (SETUP: run
+# outputs stay with their workflow; adapters are ~20 MB, above the 5 MB git
+# threshold — checksums are committed, blobs are not).
+train_set.tsv
+adapters/
+predictions/
+run.log
+gen.log
+*.err

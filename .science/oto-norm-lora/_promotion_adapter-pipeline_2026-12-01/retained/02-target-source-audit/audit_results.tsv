@@ -1,0 +1,4 @@
+criterion	decision	js_fst_to_gold	js_native_to_gold	n_native_rows	target_norm	word_conflict_rate	fst_per1k_ 	fst_per1k_'	fst_per1k_a	fst_per1k_c	fst_per1k_h	fst_per1k_j	fst_per1k_r	fst_per1k_s	fst_per1k_t	fst_per1k_u	fst_per1k_á	fst_per1k_í	fst_per1k_ó	fst_per1k_̱	nat_per1k_ 	nat_per1k_'	nat_per1k_a	nat_per1k_c	nat_per1k_h	nat_per1k_j	nat_per1k_r	nat_per1k_s	nat_per1k_t	nat_per1k_u	nat_per1k_á	nat_per1k_í	nat_per1k_ó	nat_per1k_̱
+js_native<js_fst AND conflict<0.02	B	0.01236	0.12207	1443	ots	0.2627	175.55		106.35		1.27	45.38				42.29	5.16	5.32	3.4		137.8		83.54		53.21	0.0				21.66	31.79	35.89	21.78	
+js_native<js_fst AND conflict<0.02	B	0.01105	0.00811	3204	inali	0.0317	176.9		107.17	1.28				21.21	49.27	42.62	5.2	5.36			183.99		111.46	6.68				14.88	44.39	46.2	0.89	0.41		
+js_native<js_fst AND conflict<0.02	B (no native candidate)	0.01354		0	otq			41.45	107.17	0.0			27.5	21.21	50.55	42.62				32.67														

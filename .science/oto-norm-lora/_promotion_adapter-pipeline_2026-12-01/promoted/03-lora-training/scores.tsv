@@ -1,0 +1,41 @@
+mode	system	direction	n_seeds	wer_mean	wer_sd	cer_mean	cer_sd	fst_wer	fst_cer	best_icl_model	best_icl_wer	best_icl_cer	floor_wer	floor_cer	beats_floor
+completion	base	ots→inali	1	100.0	0.0	96.63	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	
+completion	base	ots+otq→inali	1	100.0	0.0	96.63	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	
+completion	base	ots→otq	1	100.0	0.0	96.64	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	
+completion	base	inali→ots	1	100.0	0.0	96.87	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	
+completion	base	otq→ots	1	100.0	0.0	96.87	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	
+completion	seed0	ots→inali	1	4.68	0.0	0.96	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+completion	seed0	ots+otq→inali	1	3.62	0.0	0.73	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+completion	seed0	ots→otq	1	5.21	0.0	1.36	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+completion	seed0	inali→ots	1	4.68	0.0	1.13	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+completion	seed0	otq→ots	1	4.75	0.0	1.15	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true
+completion	seed1	ots→inali	1	4.92	0.0	0.95	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+completion	seed1	ots+otq→inali	1	3.62	0.0	0.67	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+completion	seed1	ots→otq	1	5.74	0.0	1.34	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+completion	seed1	inali→ots	1	4.7	0.0	1.11	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+completion	seed1	otq→ots	1	4.75	0.0	1.14	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true
+completion	seed2	ots→inali	1	3.78	0.0	0.74	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+completion	seed2	ots+otq→inali	1	3.3	0.0	0.61	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+completion	seed2	ots→otq	1	4.36	0.0	1.1	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+completion	seed2	inali→ots	1	4.63	0.0	1.09	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+completion	seed2	otq→ots	1	4.65	0.0	1.1	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true
+chat	base	ots→inali	1	42.43	0.0	28.64	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	
+chat	base	ots+otq→inali	1	49.25	0.0	40.93	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	
+chat	base	ots→otq	1	94.82	0.0	90.87	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	
+chat	base	inali→ots	1	84.02	0.0	72.6	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	
+chat	base	otq→ots	1	87.85	0.0	76.24	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	
+chat	seed0	ots→inali	1	4.56	0.0	0.9	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+chat	seed0	ots+otq→inali	1	3.64	0.0	0.75	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+chat	seed0	ots→otq	1	5.21	0.0	1.35	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+chat	seed0	inali→ots	1	4.77	0.0	1.15	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+chat	seed0	otq→ots	1	5.3	0.0	1.52	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true
+chat	seed1	ots→inali	1	4.94	0.0	0.97	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+chat	seed1	ots+otq→inali	1	3.62	0.0	0.67	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+chat	seed1	ots→otq	1	5.86	0.0	1.36	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+chat	seed1	inali→ots	1	9.02	0.0	6.75	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+chat	seed1	otq→ots	1	5.23	0.0	1.48	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true
+chat	seed2	ots→inali	1	3.71	0.0	0.73	0.0	20.27	5.31	gpt-4o	11.35	2.68	25.99	8.87	true
+chat	seed2	ots+otq→inali	1	3.28	0.0	0.61	0.0	10.78	3.37	gpt-4o	6.15	1.36	12.25	3.7	true
+chat	seed2	ots→otq	1	4.36	0.0	1.09	0.0	20.97	5.69	gpt-4o	11.79	2.68	24.55	7.39	true
+chat	seed2	inali→ots	1	4.7	0.0	1.11	0.0	6.08	2.56	gpt-4o	14.3	3.42	28.76	10.16	true
+chat	seed2	otq→ots	1	4.75	0.0	1.12	0.0	6.08	2.56	llama3.1-70b	14.39	3.35	27.4	10.05	true

@@ -1,0 +1,561 @@
+    FSTs vs ICL: Generalisation in LLMs for an under-resourced language
+
+    Ximena Gutierrez-Vasques                         Mikel Segura                       Victor Mijangos
+            CEIICH                                Facultad de Ciencias                 Facultad de Ciencias
+        UNAM, Mexico                                UNAM, Mexico                         UNAM, Mexico
+                 xim@unam.mx                  mikelsegura@ciencias.unam.mx          vmijangosc@ciencias.unam.mx
+
+
+
+
+                          Abstract                              unclear whether their impressive generalization ca-
+                                                                pabilities can be replicated in all type of scenarios.
+        The effectiveness of LLMs remains uncertain
+                                                                This raises critical questions about the extent to
+        in scenarios where pre-trained models have lim-
+        ited prior knowledge of a language. In this
+                                                                which in-context learning and other recent innova-
+        work, we examine LLMs’ generalization in                tions can bridge the gap in multilingual coverage.
+        under-resourced settings through the task of               In this work, we examine the generalization of
+        orthographic normalization across Otomi lan-            LLMs in under-resourced settings through the task
+        guage variants. We develop two approaches:              of orthographic normalization across Otomi lan-
+        a rule-based method using a finite-state trans-         guage variants. We develop two approaches: a
+        ducer (FST) and an in-context learning (ICL)            rule-based method using a finite-state transducer
+        method that provides the model with string
+                                                                (FST) and an ICL approach that provides the model
+        transduction examples. We compare the per-
+        formance of FSTs and the neural approach in             with string transduction examples. We focus on
+        low-resource scenarios, providing insights into         the scenarios that are particularly difficult for a
+        their potential and limitations. Our results show       transducer-based approach.
+        that while FSTs outperform LLMs in zero-shot               In-context learning. A paradigm where LLMs
+        settings, ICL enables LLMs to surpass FSTs,             learn to perform tasks by recognizing patterns from
+        stressing the importance of combining linguis-          a few provided examples (demonstrations). Un-
+        tic expertise with machine learning in current
+                                                                like supervised learning, it requires no parameter
+        approaches for low-resource scenarios.1
+                                                                updates or separate training stage. ICL enables
+1       Introduction                                            models to make predictions by drawing analogies
+                                                                from the given context (Brown et al., 2020). It can
+Large Language Models (LLMs) have been widely                   be considered a form of generalization, but it has
+adopted to tackle many traditional NLP tasks. Part              nuances compared to traditional machine learning
+of their success is attributed to their extensive pre-          (ML).
+training, which enables them to generalize well                    Although the mechanisms that underlie and influ-
+across different domains and diverse linguistic                 ence this type of learning are not fully understood
+structures. The rapid advancement of the field has              (Dong et al., 2024), it has proven successful in
+led to techniques like in-context learning (ICL),               several domains. ICL can be applied in domains
+which have further showcased the impressive gen-                with minimal training data, requiring only a few
+eralization capabilities of LLMs, allowing them                 examples. For example, multilingual tasks involv-
+to adapt to new tasks and domains with minimal                  ing under-resourced languages such as machine
+training data, often requiring only a few examples.             translation and interlinear glossing (Coleman et al.,
+   However, the effectiveness of these approaches               2024; Clarke et al., 2024; Ginn et al., 2024; Aycock
+remains uncertain in scenarios where pretrained                 et al., 2025).
+models have limited prior knowledge of a language.                 Orthographic normalization This is the pro-
+This is particularly relevant for under-resourced               cess of converting written text into a standardized
+languages, where training data is scarce or highly              form within a language. For many dominant lan-
+non-homogeneous. The performance of LLMs in                     guages with long-established writing conventions,
+these situations is not yet well understood, and it is          this task is either well-solved or of limited concern.
+    1
+    Code and data available at https://github.com/              However, for numerous other languages, partic-
+MCL-Lab-mx/fstvsicl                                             ularly those lacking a long tradition of standard-
+                                                            15998
+                  Findings of the Association for Computational Linguistics: EMNLP 2025, pages 15998–16006
+                              November 4-9, 2025 ©2025 Association for Computational Linguistics
+ Norm      Description                                 Ref
+                                                                       ing a specified source norm. These rule-based nor-
+ INALI     Norm by the National In-               (Inali, 2014)
+           stitute of Indigenous Lan-                                  malizers have been integrated into an open reposi-
+           guages of Mexico                                            tory3 and a Python toolkit (Gutierrez-Vasques et al.,
+ OTS       Standard used in some               (De la Vega, 2017)
+           texts from variants in the                                  2025), allowing easy use.
+           State of Mexico                                                Neural approaches (LLMs). If we already have
+ OTQ       Standard proposed mainly (Hekking and de Jesús, 1989)
+           for Querétaro variants.
+                                                                       rules for converting text across orthographic norms,
+ Norm                           Example sentence                       costly neural network-based methods may be un-
+ INALI     [...]bijúgígó escuela pero ndichichithóhó                   necessary. However, transducers have limitations,
+ OTQ       [...]bijúgígó escuela pero nditxitxithóhó
+ OTS       [...]bikjúgígó escuela pero ndichichitjójó                  they lack flexibility and struggle to adapt to speak-
+                                                                       ers’ linguistic realities. We identify two key chal-
+           Table 1: Otomi orthographic standards                       lenges where this approach falls short:
+
+                                                                        • Code-switching: Texts often include words
+ization due to sociopolitical factors, normalization
+                                                                          from other languages, mainly Spanish and
+remains a significant challenge. These languages
+                                                                          Nahuatl (e.g., escuela and pero in Table 1).
+often exhibit high internal diversity, making the
+                                                                          Since FSTs apply rules that were specific for
+task even more complex.
+                                                                          Otomi, handling these cases is challenging.
+   Otomi is a group of languages spoken in central
+                                                                          Additionally, language identification tools for
+Mexico (see Appendix A for geographical distribu-
+                                                                          many indigenous languages are limited.
+tion) that are part of the Oto-Manguean language
+family. There are around nine dialectal variants                        • Ambiguity: Instances where the same input can
+(Lewis, 2009; INALI, 2008). Otomi is an endan-                            be mapped to multiple outputs. A transduc-
+gered language group (around 300,000 speakers)                            tion rule may be favored over others, sometimes
+that faces a scarcity of NLP tools and digital re-                        leading to incorrect mappings. In Otomi, we
+sources, plus there is orthographic variability, with                     observed that the same grapheme can be tran-
+several standards in use by the speakers.                                 scribed to different phonemes based on the or-
+   Automatically converting text across the differ-                       thographic norm of the source text. This phono-
+ent standards is a crucial upstream task for develop-                     logical ambiguity can lead to errors, which can
+ing more advanced language technologies. In low-                          propagate to the target norm realization.
+resource settings, common approaches for building
+normalizers include designing FSTs based on lin-                       With these challenges in mind, we tried to lever-
+guistic expertise (Johny et al., 2021; O’neil et al.,                  age the generalization and adaptability of neural
+2023) and applying neural models like seq2seq                          approaches to tackle these complex cases. Specifi-
+(Lusetti et al., 2018; Lutgen et al., 2025).                           cally, we focus on using LLMs with ICL.
+
+2       Data and Methods                                               2.2   Few shot examples and test set
+
+2.1 Orthographic norms                                                 To compare FSTs and neural approaches, we fo-
+                                                                       cus on two main settings: (a) OTS→INALI : OTS as
+This study focuses on the most common standards                        the source norm and INALI as the target, and (b)
+that can be found in Otomi written documents (Ta-                       OTS+OTQ→INALI : sentences in OTS or OTQ with
+ble 1).                                                                INALI as the target4 . The target norm is INALI as
+   Rule-based normalizer. We developed finite-                         converting to this institutional standard is a com-
+state transducers (FST) to convert text between                        mon use case among speakers. It was therefore
+different Otomi orthographic standards (norms),                        important to test how well computational methods
+using a two-step process: first, mapping source text                   handle this normalization.
+to a phonetic alphabet (IPA), and then generating                        To build the test datasets, we selected sentences5
+the target orthography. The transduction rules were                    covering code-switching, ambiguity, and typical
+informed by a linguist’s expertise and existing doc-
+                                                                           3
+umentation (Hernández-Green, 2016). The system                               https://github.com/ElotlMX/py-elotl/tree/
+                                                                       master/elotl/otomi
+was implemented using the HFST toolkit2 . The                              4
+                                                                             We omitted the OTQ→INALI case since both standards
+FSTs converts text across standards without requir-                    are similar. Instead, we created a more challenging setup
+                                                                           5
+                                                                             Our dataset comes from a small Otomi corpus that com-
+    2
+        https://github.com/hfst/hfst/wiki                              piles various sources and dialects: tsunkua.elotl.mx/
+
+                                                                    15999
+                          OTS→INALI   OTS+OTQ→INALI         always presented in the same order. See Appendix
+ # sentences (test)          191           191
+ # sentences (few-shot)       10            10              C for prompts and details about the models.
+
+ Table 2: Datasets size for each normalization setting      3    Findings and Interpretation
+                                                            To compare model performance, we measure the
+transformations across written standards. The ini-          error rate between predicted orthographic normal-
+tial transduction for obtaining the different normal-       izations and gold standards using Word Error Rate
+izations of the test sentences was performed using          (WER) and Character Error Rate (CER), the lat-
+FSTs, followed by manual correction of errors. The          ter being particularly useful for morphologically
+test set contains 191 sentences, i.e., 4200 tokens. It      rich languages (James et al., 2024). The overall re-
+is important to note that this dataset was specifically     sults are shown in Figure 1, with detailed error-rate
+designed to include challenging cases. Although             values reported in Table 3.
+it is not huge, it focuses on difficult instances that         Both settings, OTS→INALI and OTS+OTQ→INALI,
+we believe provide a meaningful evaluation of the           exhibit a similar trend: the rule-based FST ap-
+different approaches.                                       proach outperforms state-of-the-art LLMs in or-
+    Additionally, we manually selected 10 represen-         thographic normalization of Otomi text when they
+tative sentences as ICL demonstrations (Table 2).           are prompted in a zero-shot setting. This is notable
+The selection was linguistically informed: we first         since FSTs are computationally lightweight com-
+applied a heuristic to filter sentences that cover the      pared to the extensive resources (data and infras-
+most common transduction changes across differ-             tructure) required for training large neural models.
+ent norms. From this set, we prioritized those with         Despite their robustness across many tasks, these
+code-switching and ambiguity.                               LLMs struggle to generalize to orthographic varia-
+    Although our main focus is transduction to INALI,       tions in an under-resourced language like Otomi
+we also evaluated other directions using the same              Surprisingly, providing neural models with few-
+set of sentences converted across all norms.                shot examples drastically improves their perfor-
+    The heuristic used to select these 10 examples          mance. Models like GPT-4o show some of the
+(or demonstrations) is detailed in Appendix B.              worst performances in a zero-shot setting. Still,
+                                                            with just 10 examples provided, the error rate de-
+2.3 LLMs                                                    creases, outperforming FSTs and becoming the
+For the ICL neural approaches, we used the follow-          best model for orthographic normalization. See
+ing base models: GPT-3.5 Turbo, GPT-4o, LLaMA               for example, GPT-4o_zero (WER: 31.5% CER: 10.1%) vs.
+3.1, and LLaMA 3.3.                                         GPT-4o_few (WER: 11.2% CER: 2.6% ) in OTS→INALI .
+   Zero-shot setting: We prompt the system to                  The plots show a clear trend: LLMs make more
+generate normalized test sentences without prior            errors than FSTs but surpass them in a few-shot
+examples. For OTS→INALI , we explicitly specify             setting, highlighting the effectiveness of ICL. Inter-
+the source and target norms. For OTS+OTQ→INALI ,            estingly, the most recent models perform worst in
+we do not specify the source norm, only that input          zero-shot, contrary to expectations given their so-
+sentences may come from either norm and should              phistication. We conjecture that they may prioritize
+be transduced into INALI .                                  specialized reasoning capabilities over multilingual
+   Few-shot setting: We provide models with 10-             flexibility. However, their ICL capability remains
+shot examples of orthographic transductions. For            remarkable. Further exploration is needed.
+OTS→INALI we show 10 examples and specify that                 Despite expectations, the OTS+OTQ→INALI set-
+test sentences are in OTS , requiring INALI ortho-          ting yielded lower error rates, suggesting it was
+graphic normalization. For OTS+OTQ→INALI , ex-              easier. We anticipated greater difficulty since neu-
+amples include transductions across INALI, OTS,             ral models lacked source orthography information
+and OTQ. During testing, the source norm is un-             at test time. A possible reason is that OTQ and IN-
+specified (either OTS or OTQ ), and the model must          ALI are similar, with few character transformations,
+generate the INALI normalization.                           making sentences in this norm relatively easy to
+   In all settings, we state the language and alert the     normalize, even without source orthography infor-
+system that there might be cases of code-switching          mation at test time.
+and challenging transductions. The examples were               When INALI is not the target norm, ICL still
+                                                         16000
+Figure 1: Performance of models for Otomi orthographic normalization. The Y-axis presents WER and CER, and
+the X-axis orders the models from the lowest to highest CER
+
+
+helps, but LLMs don’t consistently outperform the
+FST. In particular, LLMs struggle when the target is
+OTS. We conjecture this is likely due to the greater
+availability of digital data in INALI (a norm that rep-
+resents an institutional effort to unify standards),
+whereas OTS is among the least represented norms
+online, limiting the effectiveness of pretrained mod-
+els to generate text when OTS is the target.
+   Some studies suggest LLMs’ sensitivity to input
+and target probabilities may affect their emergent
+capabilities, especially in rare languages and text
+sequences (McCoy et al., 2024).
+
+3.1 Error analysis
+We know that FSTs make mistakes when trying to
+normalize cases of code-switching and rule ambi-
+guities since our approach has limited strategies to
+deal with that. But what errors are neural models
+most prone to? We analyzed test sentences with
+the highest CER and WER to answer this.
+   A key finding is that both zero-shot and few-
+shot neural models handle code-switching well,
+easily recognizing non-Otomi words and avoiding
+unnecessary transformations. This good handling
+performed by LLMs is expected for dominant lan-           Figure 2: CER and WER distributions for test sen-
+guages like Spanish and English but also extends          tences under Few-shot and FST in OTS→INALI and
+to proper names, place names, and loanwords of            INALI→OTS normalization tasks.
+Nahuatl, an under-resourced language.
+   Errors in the few-shot setting mainly stemmed
+from failing to infer transduction rules (especially
+the ambiguous ones) and mixing up norms when
+                                                     16001
+                    OTS→INALI        OTS+OTQ→INALI         OTS →OTQ         INALI→OTS         OTQ→OTS
+                  WER    CER         WER    CER         WER     CER       WER     CER      WER    CER
+ LLaMA 3.3_zero   30.62%  9.09%      25.65%   7.44%     30.11%   8.70%    32.67% 9.76%     29.85% 8.33%
+ LLaMA 3.3_few    15.53%  3.74%       8.49%   2.10%     15.24%   3.79%    15.50% 3.75%     15.14% 3.63%
+ LLaMA 3.1_zero   29.82%  8.85%      20.40%   5.29%     24.49%   6.03%    28.91% 7.79%     25.65% 6.35%
+ LLaMA 3.1_few    14.56%  3.51%       8.65%   2.16%     14.39%   3.35%    14.49% 3.37%     14.39% 3.35%
+ GPT-4o_zero      31.58% 10.17%      23.36%   7.11%     31.68% 10.71%     28.42% 7.87%     27.82% 7.69%
+ GPT-4o_few       11.35% 2.68%        6.15%   1.36%     11.79% 2.68%      14.30% 3.42%     15.50% 3.73%
+ GPT-3.5_zero     24.86%  6.48%      13.93%   3.28%     25.22%   6.44%    24.71% 6.07%     25.31% 6.29%
+ GPT-3.5_few      14.34%  3.45%       7.06%   1.61%     14.85%   3.65%    16.25% 3.77%     16.30% 3.78%
+ FST              20.27%  5.31%      10.78%   3.37%     20.97%   5.69%     6.08% 2.56%      6.08% 2.56%
+
+               Table 3: Detailed WERs and CERs for each orthographic normalization direction
+
+
+trying to generate the target norm. In zero-shot,       formed this measure. See Appendix D for details.
+additional errors introduced noise, e.g., difficulty
+in handling the graphemes that correspond to vow-       4   Conclusions
+els and tones of Otomi, the systems often modi-         We explored the generalization limits of LLMs in
+fied them or added accent marks even though this        an orthographic normalization task, which included
+was not required for the normalization (e.g., ä→aa,     building a rule-based system for converting Otomi
+o→o, umbabihe →ūmbábihé), and hypercorrec-             text across norms and compared its performance
+tions that treated Otomi words as Spanish.              against the neural approaches.
+   When changing the normalization direction               The test set was designed to assess the models
+where the target is not INALI, even with ICL, the       capacity to normalize cases that are difficult for a
+LLMs’ few-shot settings struggle to correctly cap-      rule-based approach, i.e., code-switching and am-
+ture some orthographic changes. For example, in         biguous orthographic rules.
+the OTS→OTQ direction, the grapheme tj was erro-           One of the main takeaways is that when working
+neously replaced by ts (e.g., tjuts’i→tsuts’i instead   in a limited resource scenario, one can leverage
+of thuts’i). A particularly challenging case was the    knowledge of the language to build an FST, and
+representation of tx in OTQ, which corresponds to       this can be more effective than simply doing zero-
+ch in INALI and OTS. This convention, unique to         shot prompting with sophisticated LLMs. How-
+OTQ, often caused LLMs to preserve the ch form          ever, once you have a FST you can use it to gener-
+(e.g., nchúi→nchúi instead of ntxúi). Conversely,       ate demonstrations of orthographic transductions
+false positives also appeared, such as normalizing      across orthographic norms and use them to im-
+tjo to txo when the expected form was tho.              prove a neural model. Our results showed that
+   Overall, FSTs make fewer errors when INALI is        LLMs surpass FSTs with just 10 examples in few-
+not the target norm, particularly when OTS is the       shot settings, they were particularly good in code-
+target. This is probably because the transduction       switching cases. However, we found that when the
+rules handle those specific cases more efficiently.     target orthography has very limited digital represen-
+However, when the target is INALI, FSTs tend to         tation, even with ICL, LLMs struggle to produce
+produce significantly more errors than LLMs (see        normalized text with fewer errors than the FST.
+Figure 2).                                                 In summary, this highlights the potential of ICL
+   Original sentences vs gold standard: As a san-       to generalize from limited data, reducing the re-
+ity check, we calculated error rates (WER, CER)         liance on extensive labeled datasets while reaf-
+between the source text and its INALI-standardized      firming the value of linguistically informed data.
+form (gold standard). These rates are typically         This could be promising for many practical ap-
+high due to differences in written forms and should     plications, including developing technologies for
+decrease when a normalization tool is applied.          under-resourced languages.
+However, our case is unique since many test
+                                                        Limitations
+sentences contain code-switching, where several
+words should remain unchanged. This results in          In this work, we examine the limits of LLMs’ gen-
+lower-than-expected error rates, making it unsuit-      eralization through an orthographic normalization
+able as a baseline. Still, few-shot models outper-      task using ICL approaches. While our conclusions
+                                                   16002
+are based on experimental results, a more compre-           based machine translation for low/no-resource lan-
+hensive understanding of these limits may require           guages. In Proceedings of the 4th Workshop on Nat-
+                                                            ural Language Processing for Indigenous Languages
+testing across additional languages and tasks.
+                                                            of the Americas (AmericasNLP 2024), pages 67–87,
+   Although we cover the main orthographic norms            Mexico City, Mexico. Association for Computational
+used for this language, we excluded some lesser-            Linguistics.
+used variants and phonological transcriptions.
+                                                        Lázaro Margarita De la Vega. 2017. Aprendiendo otomí
+Phonological transcriptions were used for build-          (hñähñu). Ciudad de México, Comisión Nacional
+ing the FSTs but not for the LLM approach.                para el Desarrollo de los Pueblos Indígenas.
+   Finally, while we demonstrated that combin-
+                                                        Qingxiu Dong, Lei Li, Damai Dai, Ce Zheng, Jingyuan
+ing LLMs with ICL and linguistic knowledge is             Ma, Rui Li, Heming Xia, Jingjing Xu, Zhiyong Wu,
+a promising approach for orthographic normaliza-          Baobao Chang, Xu Sun, Lei Li, and Zhifang Sui.
+tion in under-resourced languages, practical con-         2024. A survey on in-context learning. In Proceed-
+siderations remain. The cost-benefit of using large       ings of the 2024 Conference on Empirical Methods
+                                                          in Natural Language Processing, pages 1107–1128,
+models for relatively simple tasks should be evalu-       Miami, Florida, USA. Association for Computational
+ated, especially regarding accessibility for speakers     Linguistics.
+and researchers working with these languages. Ad-
+ditionally, concerns about data handling in commer-     Michael Ginn, Mans Hulden, and Alexis Palmer. 2024.
+                                                          Can we teach language models to gloss endangered
+cial systems must be addressed to ensure ethical          languages? In Findings of the Association for Com-
+and practical deployment.                                 putational Linguistics: EMNLP 2024, pages 5861–
+                                                          5876.
+Acknowledgments
+                                                        Ximena Gutierrez-Vasques, Robert Pugh, Victor Mijan-
+This work was supported by the projects PA-               gos, Diego Barriga Martínez, Paul Aguilar, Mikel Se-
+                                                          gura, Paola Innes, Javier Santillan, Cynthia Montaño,
+PIIT TA100924 (Investigación de sesgos inductivos         and Francis Tyers. 2025. Py-elotl: A python NLP
+en aprendizaje profundo y sus aplicaciones) and           package for the languages of Mexico. In Proceed-
+TA100725 (Fortaleciendo la diversidad en las tec-         ings of the Fifth Workshop on NLP for Indigenous
+nologías del lenguaje: procesamiento automático           Languages of the Americas (AmericasNLP), pages
+                                                          38–47, Albuquerque, New Mexico. Association for
+de las lenguas en México) at UNAM, Mexico. We
+                                                          Computational Linguistics.
+thank the reviewers for their valuable feedback and
+Robert Pugh for the insightful discussions.             Ewald Hekking and Severiano Andrés de Jesús. 1989.
+                                                          Diccionario español-otomí de Santiago Mexquititlán,
+                                                          volume 22. Universidad Autónoma de Querétaro.
+References                                              Nestor Hernández-Green. 2016. Misteriosas figurillas
+Seth Aycock, David Stap, Di Wu, Christof Monz, and        de barro de san jerónimo acazulco. Tlalocan, 21:19–
+  Khalil Sima’an. 2025. Can llms really learn to          48.
+  translate a low-resource language from one grammar    INALI. 2008. Catálogo de las lenguas indígenas
+  book? ICLR 2025.                                        nacionales: Variantes ling uísticas de méxico con
+                                                          sus atodenominaciones y referencias geoestadísticas.
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie             https://www.inali.gob.mx/clin-inali/.
+  Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind
+  Neelakantan, Pranav Shyam, Girish Sastry, Amanda      Inali. 2014. Njaua nt’ot’i ra hñähñu. Norma de es-
+  Askell, et al. 2020. Language models are few-shot        critura de la lengua hñähñu (otomí) de los estados
+  learners. Advances in neural information processing      de Guanajuato, Hidalgo, Estado de México, Puebla,
+  systems, 33:1877–1901.                                  Querétaro, Tlaxcala, Michoacán y Veracruz. Insti-
+                                                           tuto Nacional de Lenguas Indígenas (inaLi), SEP,
+Christopher Clarke, Roland Daynauth, Jason Mars,           Mexico.
+  Charlene Wilkinson, and Hubert Devonish. 2024.
+  GuyLingo: The Republic of Guyana creole corpora.      Jesin James, Deepa P Gopinath, et al. 2024. Advocating
+  In Proceedings of the 2024 Conference of the North       character error rate for multilingual asr evaluation.
+  American Chapter of the Association for Computa-         arXiv preprint arXiv:2410.07400.
+  tional Linguistics: Human Language Technologies
+  (Volume 2: Short Papers), pages 792–798, Mexico       Cibu Johny, Lawrence Wolf-Sonkin, Alexander Gutkin,
+  City, Mexico. Association for Computational Lin-        and Brian Roark. 2021. Finite-state script normal-
+  guistics.                                               ization and processing utilities: The Nisaba Brahmic
+                                                          library. In Proceedings of the 16th Conference of
+Jared Coleman, Bhaskar Krishnamachari, Ruben Ros-         the European Chapter of the Association for Compu-
+   ales, and Khalil Iskarous. 2024. LLM-assisted rule     tational Linguistics: System Demonstrations, pages
+                                                    16003
+    14–23, Online. Association for Computational Lin-    ally ranked and selected sentences that were partic-
+    guistics.                                            ularly informative, e.g., those sentences containing
+M. Paul Lewis, editor. 2009. Ethnologue: Languages       multiple instances of the phenomenon.
+  of the World, sixteenth edition. SIL International,       Besides covering problematic cases, we also
+  Dallas, TX, USA.                                       wanted these examples to include the graphemes
+                                                         that can change across different orthographies.
+Massimo Lusetti, Tatyana Ruzsics, Anne Göhring, Tanja
+  Samardžić, and Elisabeth Stark. 2018. Encoder-        Therefore, we applied a second filter: we ranked
+  decoder methods for text normalization. In Proceed-    the previously selected sentences by the count of
+  ings of the Fifth Workshop on NLP for Similar Lan-     graphemes that may vary between norms, so we
+  guages, Varieties and Dialects (VarDial 2018), pages   can cover as many graphemes as possible.
+ 18–28, Santa Fe, New Mexico, USA. Association for
+  Computational Linguistics.                                Finally, we picked the top 10 sentences from the
+                                                         ranked candidates. This constitutes our few-shot
+Anne-Marie Lutgen, Alistair Plum, Christoph Purschke,    examples (support set or demonstrations).
+  and Barbara Plank. 2025. Neural text normalization
+  for Luxembourgish using real-life variation data. In   C    Models and prompts
+  Proceedings of the 12th Workshop on NLP for Similar
+  Languages, Varieties and Dialects, pages 115–127,      GPT-3.5 Turbo, GPT-4o, LLaMA 3.1, and LLaMA
+  Abu Dhabi, UAE. Association for Computational
+  Linguistics.                                           3.3 were used with default hyperparameters, setting
+                                                         a temperature of 0.2 via the API.
+R Thomas McCoy, Shunyu Yao, Dan Friedman,                   The LLaMA models were trained with 70B pa-
+  Mathew D Hardy, and Thomas L Griffiths. 2024.          rameters, while the exact parameter count for GPT
+  Embers of autoregression show how large language
+  models are shaped by the problem they are trained      models is not publicly available.
+  to solve. Proceedings of the National Academy of          Our choice of temperature was somewhat ar-
+  Sciences, 121(41):e2322420121.                         bitrary, following prior ICL studies on underrep-
+Alexandra O’neil, Daniel Swanson, Robert Pugh, Fran-
+                                                         resented languages that used this hyperparameter
+  cis Tyers, and Emmanuel Ngue Um. 2023. Compar-         —though not specifically for orthographic normal-
+  ing methods of orthographic conversion for bàsàá, a    ization (Ginn et al., 2024). We acknowledge that
+  language of Cameroon. In Proceedings of the Fourth     this methodological decision could be refined to en-
+  workshop on Resources for African Indigenous Lan-
+                                                         sure greater statistical robustness and reproducibil-
+  guages (RAIL 2023), pages 97–105, Dubrovnik,
+  Croatia. Association for Computational Linguistics.    ity.
+                                                            The choice of models was guided primarily by
+A     Map                                                their availability through an API, which was nec-
+                                                         essary for seamless integration into our experimen-
+                                                         tal pipeline. OpenAI and Meta are two leading
+                                                         providers offering robust APIs and hosting widely
+                                                         used large language models. We selected the most
+                                                         recent models available at that time.
+                                                             • Prompt for OTS→INALI (few-shot)
+
+                                                         Below are examples of orthographic conversions
+                                                             of strings from the OTS standard (State of
+                                                             Mexico Otomi) to the INALI standard for the
+                                                             Otomi language. Note that some loanwords
+                                                             retain their original orthography, and
+                                                             certain linguistic phenomena may affect the
+                                                             transformations.
+
+      Figure 3: Geographical distribution of Otomi       Examples:
+
+                                                         1. OTS: r’atsa noya ra sahagún: ndäxkjua k’oi
+                                                             florentino. jem’i xiii, xeni xiii (versión
+B     Selection of few-shot examples                         del náhuatl por ángel ma. garibay k.).
+                                                          INALI: r’atsa noya ra sahagún: ndäxjua k’oi
+Support set selection. First, we obtained sets of            florentino. hem’i xiii, xeni xiii (versión
+                                                             del náhuatl por ángel ma. garibay k.).
+sentences grouped by phenomena of interest (code-
+switching and ambiguity). For each set, we manu-         2. [...]
+
+                                                     16004
+                                                     predict the INALI orthographic standardization
+Task:                                                    for the following sentence. The sentence
+                                                         originates from either the OTS (State of
+Using these examples as a guide, predict the             Mexico Otomi) or OTQ (Queretaro Otomi)
+    INALI orthographic standardization for the           standards, but its source is unspecified.
+    following sentence. Return only the                  Return only the standardized sentence
+    standardized sentence without any                    without any explanation.
+    explanation.
+                                                     Sentence: ( test sentence )
+OTS: ( test sentence )
+                                                     INALI: [Your prediction here]
+INALI: [Your prediction here]
+                                                          • Prompt for OTQ→OTS (few-shot)
+   • Prompt for OTS+OTQ→INALI (few-shot)
+                                                     Below are examples of orthographic conversions
+Below are examples of orthographic conversions           of strings from the OTQ standard (Queretaro
+    of strings from the OTS standard (State of           Otomi) to the OTS standard (State of Mexico
+    Mexico Otomi) and the OTQ standard (Otomi of         Otomi) for the Otomi language. Note that
+     Queretaro) to the INALI standard for the            some loanwords retain their original
+    Otomi language. Note that some loanwords             orthography, and certain linguistic
+    retain their original orthography, and               phenomena may affect the transformations.
+    certain linguistic phenomena may affect the
+    transformations.                                 Examples:
+Examples:                                            1. OTQ: r’atsa noya ra sahagún: ndäxjua k’oi
+                                                         florentino. hem’i xiii, xeni xiii (versión
+1. OTS: r’atsa noya ra sahagún: ndäxkjua k’oi            del náhuatl por ángel ma. garibay k.).
+    florentino. jem’i xiii, xeni xiii (versión       OTS: r’atsa noya ra sahagún: ndäxkjua k’oi
+    del náhuatl por ángel ma. garibay k.).               florentino. jem’i xiii, xeni xiii (versión
+   OTQ: r’atsa noya ra sahagún: ndäxjua k’oi             del náhuatl por ángel ma. garibay k.).
+    florentino. hem’i xiii, xeni xiii (versión
+    del náhuatl por ángel ma. garibay k.).           2. [...]
+ INALI: r’atsa noya ra sahagún: ndäxjua k’oi
+    florentino. hem’i xiii, xeni xiii (versión       Task:
+    del náhuatl por ángel ma. garibay k.).
+                                                     Using these examples as a guide, predict the OTS
+2. [...]                                                  orthographic standardization for the
+                                                         following sentence. Return only the
+Task:                                                    standardized sentence without any
+                                                         explanation.
+Using these examples as a guide, predict the
+    INALI orthographic standardization for the       OTQ: ( test sentence )
+    following sentence. The sentence originates
+    from either the OTS or OTQ standards, but        OTS: [Your prediction here]
+    its source is unspecified. Return only the
+    standardized sentence without any
+    explanation.                                          • Prompt for INALI→OTS (few-shot)
+
+Sentence: ( test sentence )                          Below are examples of orthographic conversions
+                                                         of strings from the INALI standard to the
+INALI: [Your prediction here]                            OTS standard (State of Mexico Otomi) for the
+                                                          Otomi language. Note that some loanwords
+   • Prompt for OTS→INALI (zero-shot)                    retain their original orthography, and
+                                                         certain linguistic phenomena may affect the
+                                                         transformations.
+Predict the INALI orthographic standardization
+    for the following Otomi sentence written in
+                                                     Examples:
+    the OTS standard (State of Mexico Otomi) (
+    please return only the normalized sentences,
+                                                     1. INALI: r’atsa noya ra sahagún: ndäxjua k’oi
+     no explanations). Note that some loanwords
+                                                         florentino. hem’i xiii, xeni xiii (versión
+    retain their original orthography, and
+                                                         del náhuatl por ángel ma. garibay k.).
+    certain linguistic phenomena may affect the
+                                                     OTS: r’atsa noya ra sahagún: ndäxkjua k’oi
+    transformations.
+                                                         florentino. jem’i xiii, xeni xiii (versión
+                                                         del náhuatl por ángel ma. garibay k.).
+OTS: ( test sentence )
+                                                     2. [...]
+INALI: [Your prediction here]
+                                                     Task:
+   • Prompt for OTS+OTQ→INALI (zero-shot)
+
+                                                  16005
+Using these examples as a guide, predict the OTS
+     orthographic standardization for the           INALI: ( test sentence )
+    following sentence. Return only the
+    standardized sentence without any               OTS: [Your prediction here]
+    explanation.
+
+INALI: ( test sentence )                                 • Prompt for OTS→OTQ (zero-shot)
+
+OTS: [Your prediction here]                         Predict the OTQ orthographic standardization (
+                                                        Queretaro Otomi) for the following Otomi
+   • Prompt for OTS→OTQ (few-shot)                      sentence written in the OTS standard (State
+                                                        of Mexico Otomi) (please return only the
+                                                        normalized sentences, no explanations). Note
+Below are examples of orthographic conversions           that some loanwords retain their original
+    of strings from the OTS standard (State of          orthography, and certain linguistic
+    Mexico Otomi) to the OTQ standard (Queretaro        phenomena may affect the transformations.
+     Otomi) for the Otomi language. Note that
+    some loanwords retain their original            OTS: ( test sentence )
+    orthography, and certain linguistic
+    phenomena may affect the transformations.       OTQ: [Your prediction here]
+Examples:
+                                                    D     Original sentences vs gold standard
+1. OTS: r’atsa noya ra sahagún: ndäxkjua k’oi
+    florentino. jem’i xiii, xeni xiii (versión
+    del náhuatl por ángel ma. garibay k.).
+                                                    The following plots show the WER and CER for
+OTQ: r’atsa noya ra sahagún: ndäxjua k’oi           the different models. We have added a dotted line
+    florentino. hem’i xiii, xeni xiii (versión      that indicates the error rate when comparing the
+    del náhuatl por ángel ma. garibay k.).
+                                                    source text and its INALI standardized form (gold
+2. [...]                                            standard), i.e., how dissimilar the source and target
+                                                    sentence are when no normalizer has been applied.
+Task:
+
+Using these examples as a guide, predict the OTQ
+     orthographic standardization for the
+    following sentence. Return only the
+    standardized sentence without any
+    explanation.
+
+OTS: ( test sentence )
+
+OTQ: [Your prediction here]
+
+   • Prompt for OTQ→OTS (zero-shot)
+
+Predict the OTS orthographic standardization (
+    State of Mexico Otomi) for the following
+    Otomi sentence written in the OTQ standard (
+    Queretaro Otomi) (please return only the
+    normalized sentences, no explanations). Note
+     that some loanwords retain their original
+    orthography, and certain linguistic
+    phenomena may affect the transformations.
+
+OTQ: ( test sentence )
+
+OTS: [Your prediction here]
+
+   • Prompt for INALI→OTS (zero-shot)
+
+Predict the OTS orthographic standardization (
+    State of Mexico Otomi) for the following
+    Otomi sentence written in the INALI standard
+     (please return only the normalized
+    sentences, no explanations). Note that some
+    loanwords retain their original orthography,
+     and certain linguistic phenomena may affect
+     the transformations.
+
+                                                 16006
+

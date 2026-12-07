@@ -1,0 +1,3 @@
+# Regeneratable intermediate: the full pair table (4.2 MB). Regenerate with
+# build_and_audit_pairs.py; audit.tsv and sample_diffs.tsv carry the result.
+pairs.tsv

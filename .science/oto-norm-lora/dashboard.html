@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA fine-tuning for Otomí normalization: notebook</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem;
+        line-height: 1.5; color: #1c1c1c; background: #fafafa; }
+ h1 { border-bottom: 2px solid #444; padding-bottom: .3rem; }
+ h2 { margin-top: 2.2rem; border-bottom: 1px solid #bbb; padding-bottom: .2rem; }
+ .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+ .cols > div { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .2rem 1rem; }
+ table { border-collapse: collapse; margin: .6rem 0; }
+ th, td { border: 1px solid #bbb; padding: .25rem .5rem; text-align: left; font-size: .92rem; }
+ th { background: #eee; }
+ code { background: #eee; padding: 0 .25rem; border-radius: 3px; }
+ a { color: #0b5fa8; }
+ .inf { color: #a05a00; font-style: italic; }
+ .muted { color: #777; }
+ figure { margin: 1rem 0; } figure img { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>LoRA fine-tuning for Otomí normalization: notebook</h1>
+<div class="cols">
+  <div><h2>Question &amp; current direction</h2><strong>Question:</strong> Can LoRA fine-tuning of Qwen3.5-0.8B on FST-synthesized normalization pairs (test set excluded), trained on a single RTX 3090, match or beat the published FST and ICL baselines for Otomí orthographic normalization on the fstvsicl 191-sentence test set?
+    <h3>Current direction</h3><p>The study's main event has run and answers the question in the affirmative</p>
+<p>(reading agreed in the probe-03 discussion): one mixed-direction LoRA on the</p>
+<p>probe-01 decision-B pairs beats the untrained floor (3.5–6.2×), the published</p>
+<p>FST (4.67–5.10 vs 6.08–20.27) and every published ICL system on all five</p>
+<p>directions in completion mode, with chat mode matching it when sampled clean.</p>
+<p>Probe 02's failure map described the *teacher*; the student escaped it — the</p>
+<p>named INALI accent-hypercorrection ceiling did not bind (OTS→INALI 4.46 vs</p>
+<p>FST 20.27), and the follow-up receipts show why: the adapter fits the</p>
+<p>teacher's mapping exactly but smooths it at test time (matches the FST's own</p>
+<p>outputs on 6–48% only). The conditional conflict-filtered INALI mix idea is</p>
+<p>dormant (its trigger — probe 03 near the floor on INALI — did not fire). The</p>
+<p>mechanism check (probe 04) ran and its reading is agreed: the student</p>
+<p>selectively smooths the teacher's large systematic over-rewrites (the j↔h</p>
+<p>class lands on gold) while copying its small residuals, and the á/í defect</p>
+<p>probe 02 named never reaches the eval inputs.</p>
+<p><strong>Closed 2026-12-01.</strong> The answer is yes: LoRA on FST-synthesized pairs beats</p>
+<p>the floor, the published FST and best ICL on all five directions, and the</p>
+<p>mechanism is selective smoothing of the teacher's systematic over-rewrite</p>
+<p>(STUDY.md Outcome; probes 01–04). The sweep/4B/per-direction and</p>
+<p>parallel-corpus ideas remain open depth for any future re-opening.</p>
+<p><strong>Promotion cycle</strong> <a href="_promotion_adapter-pipeline_2026-12-01/README.md">_promotion_adapter-pipeline_2026-12-01</a></p>
+<p>(2026-12-01): the whole batch rolled. Probes 01 and 03 are promoted in place</p>
+<p>(<code>promoted/01-pair-synthesis/</code>, <code>promoted/03-lora-training/</code> — the pair recipe</p>
+<p>and the adapter pipeline; reuse from those homes via `uv run --frozen python</p>
+<p>&lt;script&gt;` with cwd = probe dir, rerun-verified byte-identical); probes 02 and</p>
+<p>04 are retained (<code>retained/…</code>). <code>probes/</code> holds only <code>.gitkeep</code>, ready for new</p>
+<p>questions. Generalizing the two promoted homes into a shared step waits for a</p>
+<p>second consumer.</p></div>
+  <div><h2>Starting direction (STUDY.md, frozen)</h2><h4>Starting hypothesis</h4>
+<p>Unknown for the trained model. Agent prior: PEFT recovers most of the gap to</p>
+<p>the untrained few-shot floor (WER 12.25–28.76) — oto-norm-slm-baseline probe 01</p>
+<p>showed the residual failures are format/echo failures, which training on the</p>
+<p>prompted format can fix. Matching the FST (6.08/2.56) on the OTS-target</p>
+<p>directions is plausible because the training labels ARE FST output; reaching</p>
+<p>the GPT-4o few-shot line (6.15/1.36) on the INALI-target directions is a reach</p>
+<p>under pure FST imitation — a known ceiling risk, not a surprise result.</p>
+<h4>System</h4>
+<p>Qwen3.5-0.8B via the unsloth mirror <code>unsloth/Qwen3.5-0.8B</code> from the HF hub</p>
+<p>store <code>/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface/hub</code></p>
+<p>on <code>izta</code> (the 0.8B weight blobs were evicted since probe 01; re-download</p>
+<p>expected and recorded). Training and inference run <strong>bare metal on <code>izta</code></strong> in</p>
+<p>the repo uv env with <code>peft</code> 0.22 + <code>trl</code> 1.19 — no unsloth container; unsloth</p>
+<p>is only the model source. Training pairs: Otomí sentences from the elotl 0.1.1</p>
+<p>corpus (<code>corpora/tsunkua.csv</code>, 4,923 rows), both sides produced by the py-elotl</p>
+<p>FST (source-norm form, target-norm form) — decision B, see Constraints.</p>
+<p>Exclusion: any sentence matching any cell of the paper's 191-sentence test set</p>
+<p>or 10-sentence support set is dropped (the exclusion set is part of the dataset</p>
+<p>definition). Evaluation reuses the <code>oto-norm-slm-baseline</code> promoted harness</p>
+<p>(protocols, prompts, scoring, target-norm gold), temperature 0.2, 3 seeds,</p>
+<p>mean±variance, five directions.</p>
+<h4>What an answer looks like</h4>
+<p>A per-direction WER/CER table for the LoRA model beside the FST row, the best</p>
+<p>published ICL row, and the untrained floor, with a stated beat/match/miss per</p>
+<p>direction. Minimum movement: every cell beats the untrained few-shot floor.</p>
+<p>Ambition: FST-level on OTS-target, GPT-4o-few-shot-level on INALI-target.</p></div>
+</div>
+<h2>Drift log</h2><ul>
+<li><a href="_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/README.md">01-pair-synthesis</a>: the FST-vs-native ceiling measurement, read against the published FST row, reopened the training-target recipe (decision B → per-norm A/B audit); the direction now waits on probe 02's verdict instead of assuming FST targets for every norm. Raised in the probe-01 discussion (user ask, 2026-11-30).</li>
+<li><a href="_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/README.md">02-target-source-audit</a>: the audit settles the reopened recipe back to option B (FST targets) for every norm, now by measurement under the pre-registered criterion; the direction returns to its starting point with the excursion recorded, and carries one new named lever (FST accent hypercorrection → conditional conflict-filtered INALI mix).</li>
+</ul>
+<h2>Map</h2><h4>Training data</h4>
+<p>The pairs the adapter learns from: which sentences survive exclusion, what the</p>
+<p>The FST makes of them, whether each direction has enough signal, and which text</p>
+<p>should supply the target spelling. Probe 01 established volume and quantified</p>
+<p>the FST-vs-native ceiling; probe 02 settled the recipe question by measurement</p>
+<p>— FST targets (B) win every norm, with the INALI decision hanging on the</p>
+<p>mixing-conflict clause rather than on style.</p>
+<ul>
+<li><strong><a href="_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/README.md">01 pair-synthesis</a></strong> · promoted · rev 0 · <code>oto-norm-lora/01-r0</code></li>
+<li><strong>asked:</strong> execute decision B — synthesize (FST→source, FST→target) pairs for all five directions from the elotl Otomí rows, drop every sentence that appears in the paper's test or support sets, and audit the result before any training: surviving counts per direction, share of pairs that actually change spelling, FST-vs-native agreement, example diffs.</li>
+<li><strong>expected:</strong> agent guess: ≈4.7k of 4,923 rows survive exclusion; OTS/OTQ-target sets mostly change surface, INALI-target sets built from Mezquital rows mostly do not; ≥1k usable non-identity pairs per direction.</li>
+<li><strong>found:</strong> method gate PASS 5/5 — non-identity pairs: OTS→INALI 3,802; OTS+OTQ→INALI 4,128 (distinct 8,494); OTS→OTQ 3,847; INALI→OTS 3,802; OTQ→OTS 3,847; 4,647 texts survive (199 matched the exclusion sets, 76 intra-corpus duplicates). Non-identity share 81.8–82.8% everywhere except the mixed direction (44.4%): its OTQ-source half is 93.0% identity — FST_OTQ ≈ FST_INALI. FST-vs-native sentence agreement: Mezquital vs FST_INALI 70.4% (2,255/3,204), Toluca/Edomex vs FST_OTS 25.8% (372/1,443). Diffs are systematic grapheme rewrites (j↔h, ts↔th, kj↔j class), matching py-elotl's documented behavior.</li>
+<li><strong>means:</strong> Decision B stands only where it must — every direction has enough real signal to train on, but the published FST row plus these agreement rates say the FST is a good teacher for OTS targets and a weak one for INALI targets, while the corpus's native Mezquital spelling is a plausible third candidate closer to gold INALI style. That asymmetry moves the recipe decision to a per-norm measurement (<a href="_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/README.md">probe 02</a>); the identity-pair policy (down-weight ×0.1, mixed-direction OTQ half first) survives either recipe and belongs to the training probe. The success bar follows the recipe: beat the untrained floor everywhere; FST parity as upside; the GPT-4o bar only if native targets land on the INALI directions.</li>
+<p>The discussion (2026-11-30) reopened decision B toward option A on the INALI side; the probe itself ran as asked and its unplanned agreement measurement became its consequential output.</p>
+<ul>
+<li><strong><a href="_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/README.md">02 target-source-audit</a></strong> · evidence · rev 0 · <code>oto-norm-lora/02-r0</code></li>
+<li><strong>asked:</strong> per target norm, decide FST targets vs corpus-native targets by measurement (option A reopening agreed in the probe-01 discussion): compare FST output and native spelling against test-set gold spelling style on character distributions, and measure the word-conflict rate of the mixed recipe; pre-registered criterion — adopt native iff native is closer to gold AND conflicts stay under 2%.</li>
+<li><strong>expected:</strong> evidence-based (published FST asymmetry + probe-01 agreement): A wins INALI-target directions, B wins OTS-target directions, OTQ stays all-B by construction (no native OTQ text exists).</li>
+<li><strong>found:</strong> criterion decides <strong>B for all three norms</strong>. JS-to-gold: FST 0.0111 vs native 0.0081 (INALI), FST 0.0124 vs native 0.122 (OTS), OTQ native has 0 rows. The INALI style condition favors native but the 3.17% word-conflict rate (&gt;2% bar) rejects the mix; OTS is decisive B — native Toluca writes 0.0 j per 1k (gold 41.9, FST 45.4), h at 53.2 (gold 7.0), accents at ~7× gold. Diagnostic detail: FST_INALI hypercorrects á/í (5.2/5.4 per 1k vs gold 2.3/1.75) — the one teacher defect named by the audit.</li>
+<li><strong>means:</strong> Decision B is chosen on evidence, not elimination: probe 03's data plan is unchanged (probe-01 pairs, identity ×0.1). The audit leaves a failure map for probe 03 — an INALI-target shortfall has a named suspect (accent hypercorrection) and a named remedy (conflict-filtered native mix, INALI only); an OTS-target shortfall cannot blame teacher style, because FST_OTS tracks gold j/h closely. Option A is closed unless probe 03 shows the INALI shortfall.</li>
+<p>The user accepted the criterion's verdict as recorded (it was fixed before</p>
+<p>running, so post-hoc bar-shopping would weaken it); probe 03 opens with B.</p>
+<h4>Adapter training</h4>
+<p>One mixed-direction LoRA on the decision-B pairs, then the five-direction</p>
+<p>table. Probe 03 answered the question (reading agreed); probe 04 ran the</p>
+<p>mechanism check on its outputs: the student selectively smooths the teacher's</p>
+<p>large systematic over-rewrites (the j↔h class) while copying its small</p>
+<p>residuals.</p>
+<ul>
+<li><strong><a href="_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/README.md">03 lora-training</a></strong> · promoted · rev 0 · <code>oto-norm-lora/03-r0</code></li>
+<li><strong>asked:</strong> the study's main event (agreed across rounds Q9/Q11/Q13): train ONE mixed-direction LoRA adapter (rank 16/alpha 32/LR 2e-4 defaults, sweep is a later idea) on the probe-01 decision-B pairs for all five directions, identity pairs down-weighted ×0.1 (deterministic 1-in-10 subsample), trained bare metal on <code>izta</code> in the uv env (<code>peft</code>/<code>trl</code>) from the shared-store <code>unsloth/Qwen3.5-0.8B</code> weights, 3 seeds. Training examples use the published <strong>zero-shot</strong> template as prompt (exact harness bytes — the training prompt is the eval prompt; ≤605 tokens) and " "+target as completion (space keeps the loss boundary on a token boundary). Then generate the 5 zero-shot directions (published prompt templates, temperature 0.2) in both completion and chat modes — plus the untrained base on the same prompts as a within-probe control — and score with the promoted harness. Completion mode is the trained model's native slot (prompt ends at the published <code>TARGET: [Your prediction here]</code> stub and the model completes it — training teaches exactly that continuation, which targets probe 01-parent's stub-echo failure directly); chat mode mirrors the untrained floor's protocol so the floor comparison stays same-protocol on both metrics. Success criterion: every direction's completion-mode WER beats the untrained few-shot floor (12.25–28.76), reported mean±sd over the 3 seeds; chat mode expected above completion (unseen container). Ambition line, not a criterion: FST-level (6.08/2.56) on OTS-target; INALI-target 10.78–20.27 with the accent hypercorrection expected as the limiter. Base weights reused from <code>/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface/hub</code> (no re-download; probe 03 corrects the "evicted" claim). Adapter checkpoints (~43 MB, above the 5 MB threshold) stay with the workflow on <code>izta</code> — committed to the probe folder's gitignored <code>adapters/</code>, SHA-256 checksums recorded in <code>adapters.sha256</code> — per SETUP's "run outputs stay with their workflow"; regenerable from the committed scripts.</li>
+<li><strong>expected:</strong> agent prior (STUDY.md) + probe 01-parent: LoRA recovers most of the gap from the floor (12.25–28.76) toward the FST band (6.08–20.27); OTS-target directions land near the FST's own level because the teacher tracks that gold closely (j rate 45.4 vs gold 41.9 per 1k); INALI-target directions land above the FST, limited by accent hypercorrection (á/í at ~2.3× gold rate); strict floor beat 5/5 in completion mode; chat mode 1–3 pp worse. All agent guesses except the named teacher defects.</li>
+<li><strong>found:</strong> criterion met 5/5 with room to spare — completion-mode WER (mean of seeds 0/1/2, sd ≤ 0.6): OTS→INALI <strong>4.46</strong>, mixed <strong>3.51</strong>, OTS→OTQ <strong>5.10</strong>, INALI→OTS <strong>4.67</strong>, OTQ→OTS <strong>4.72</strong> (CER 0.67–1.27). Floor beaten 3.5–6.2×; published FST beaten in all five (4.67 vs its best 6.08; its OTS→INALI 20.27 is worse than echoing the input, 18.90); best published ICL beaten in all five. Chat mode matches completion within 0.3 pp for seeds 0/2; seed 1's INALI→OTS chat run is an outlier (9.02) from 4/191 unprompted <code>INALI:</code>-label outputs the published cleaner can't strip. Base control: completion-mode WER 100 (raw stub is not the base's slot either — it emits chain-of-thought or re-echoes), chat mode reproduces the promoted floor (42–95 vs 45–101) — protocol confirmed. 20,262 examples, 3,801 steps × 3 seeds, ~76 min/seed on one 3090; adapters 10.8M params each, checksums in <code>adapters.sha256</code>; caveats on record (1/191 verbatim test-source overlap; temperature-0.2 single draws).</li>
+<li><strong>means:</strong> The study question answers yes: LoRA on FST-synthesized pairs doesn't just clear the floor, it outranks the teacher and every published system at 76 min × 3 of GPU and 42 MB of weights. The follow-up receipts (<code>leak_audit.txt</code>, <code>overfit_check.txt</code>) sharpen this: the adapter fits the teacher exactly (greedy replay reproduces 749/750 sampled training targets; loss ~3e-4, 100% token accuracy) yet at test time its outputs match the FST's own on only 6–48% per direction — a memorized-but-smoothed student, not a rule copier and not a parrot; the single train/eval leak (test row 140 via <code>tsunkua.csv:959</code>, whose raw text evades probe 01's raw-text exclusion by one character while its FST_inali/FST_otq outputs equal the row's INALI/OTQ cells) costs the adapter 0.03 pp WER, working against it. The probe-01/02 failure map bound the *teacher*, not the student: a distributional learner imitating the FST generalizes its rules more consistently than the FST's word-level round-trip applies them, and identity pairs teach where not to rewrite (loanwords) — where the rigid FST still pays (its OTS→INALI is worse than do-nothing). Probe 02's target-style-error ceiling doesn't transfer to the student; the named INALI limiter didn't bind, so the conditional conflict-filtered mix stays dormant. Single mixed-direction adapter and the completion/chat split both cost nothing. Remaining uncertainty: which mechanism carries the win (style-audit the adapter's own outputs vs gold), and whether closure is the right next step.</li>
+<ul>
+<li><strong><a href="_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/README.md">04 adapter-style-audit</a></strong> · evidence · rev 0 · <code>oto-norm-lora/04-r0</code></li>
+<li><strong>asked:</strong> agreed in the probe-03 discussion: locate the mechanism of probe 03's win by running probe 02's character-style audit on the adapter's own outputs (probe 03's predictions, 5 directions × 3 seeds) over the same 191 eval inputs — JS-to-gold and per-1k diagnostic-grapheme rates, FST (re-applied locally) vs adapter vs gold, with probe 02's named á/í defect tracked explicitly. Descriptive check, no pass/fail bar.</li>
+<li><strong>expected:</strong> agent guess from probe 03's reading: if smoothing carries the win, the adapter sits closer to gold than the FST in every direction and the named á/í hypercorrection is damped in its INALI-target outputs.</li>
+<li><strong>found:</strong> smoothing confirmed and <strong>selective</strong>: JS-to-gold 11–100× lower for the adapter in all five directions (OTS→INALI 0.00019 vs 0.02109); on the teacher's dominant INALI defect — the wholesale j↔h rewrite (FST j 41.8 vs gold 9.5 per 1k) — the student lands on gold (j ~10.6–12.9, h 36–39 vs gold 39.9), carrying the 4.46-vs-20.27 win. But on OTS targets it <strong>copies</strong> the teacher's small residuals (j 46.5 vs gold 41.9; h 2.3 vs gold 7.0) and wins anyway via smoothed c/s/t; and probe 02's named á/í defect does not manifest on the eval inputs at all (FST 2.31/1.73 vs gold 2.33/1.75) — the expectation's named mechanism is a no-op; the real defect class is j↔h.</li>
+<li><strong>means:</strong> The win is selective smoothing of the teacher's large systematic over-rewrite (learning *when not to apply* the j→h rule), not a uniform pull to gold: the student stays a faithful copy of the teacher on its minor deviations. Probe 02's failure map holds only for the defects large enough to be systematic; the á/í line was a corpus-slice artifact that never reached the eval inputs. (Reading agreed with the user 12-01; closes probe 03's open mechanism question and the study.)</li>
+</ul>
+<h2>Probe figures</h2><figure><img src="_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/figures/fst-vs-native-agreement.png" alt="fst-vs-native-agreement"><figcaption>fst-vs-native-agreement</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/figures/pairs-per-direction.png" alt="pairs-per-direction"><figcaption>pairs-per-direction</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/figures/mode-gap.png" alt="mode-gap"><figcaption>mode-gap</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/figures/wer-by-direction.png" alt="wer-by-direction"><figcaption>wer-by-direction</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/figures/js-to-gold-by-candidate.png" alt="js-to-gold-by-candidate"><figcaption>js-to-gold-by-candidate</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/figures/grapheme-rates.png" alt="grapheme-rates"><figcaption>grapheme-rates</figcaption></figure>
+<figure><img src="_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/figures/js-to-gold.png" alt="js-to-gold"><figcaption>js-to-gold</figcaption></figure>
+<h2>What could come next</h2><ul>
+<li>Conditional (from 02): if probe 03 lands near the untrained floor on INALI-target directions, run a conflict-filtered native mix for INALI targets only (native targets kept where native and FST agree, ~97% of words), not a wholesale option A.</li>
+<li>LoRA rank/alpha/learning-rate sweep once one trained line exists.</li>
+<li>Per-direction adapters if the mixed-direction model underperforms somewhere.</li>
+<li>Scale variant: Qwen3.5-4B (already in the <code>izta</code> hub store) once the 0.8B line exists.</li>
+<li>Desk-research: does a sentence-parallel multi-norm Otomí corpus exist outside the paper's own 201 (Bible/norm-commission material)? Would let a later probe replace FST targets and lift the ceiling.</li>
+</ul>
+<h2>Dead ends</h2><p>(none yet)</p>
+<p class="muted">Built by <code>dashboard.py</code> from <code>NOTEBOOK.md</code> and
+<code>STUDY.md</code>. Regenerate; do not edit.</p>
+</body>
+</html>

@@ -1,0 +1,956 @@
+idx	input	prompt
+0	"-pasadores: ""ya nts'äza xi mra nts'u̱t'i mi t'e̱ni ko n'a ra t'e̱nga ts'u̱t'a bo̱ja mi thutuabi ra ballesta""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -pasadores: ""ya nts'äza xi mra nts'u̱t'i mi t'e̱ni ko n'a ra t'e̱nga ts'u̱t'a bo̱ja mi thutuabi ra ballesta"".
+
+OTS: [Your prediction here]"
+1	cantares mexicanos, biblioteca nacional de méxico, ya nt'ofo 1628 bis, folio 16 v.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: cantares mexicanos, biblioteca nacional de méxico, ya nt'ofo 1628 bis, folio 16 v.
+
+OTS: [Your prediction here]"
+2	"ebu̱ bi bo̱ni, bi meui nuni nonohualco, ha ra ngu ra b'ongui habu̱ ra gabida ne ra malintzin ne ""ra hyadi"" (alvarado) ne ra sandoval."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ bi bo̱ni, bi meui nuni nonohualco, ha ra ngu ra b'ongui habu̱ ra gabida ne ra malintzin ne ""ra hyadi"" (alvarado) ne ra sandoval.
+
+OTS: [Your prediction here]"
+3	gi handi ra nt'ofo ra thuhu ra crónicas de la conquista	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: gi handi ra nt'ofo ra thuhu ra crónicas de la conquista
+
+OTS: [Your prediction here]"
+4	guzmán. ha ya he̱m'i b'e̱tsa je̱ya manteb'u̱ di ge nuua m'onda ne ya hyo, nu'a ra hmä ra 12-conejo (1530) ge xa hmä ge xibú bi yut'i ha ra culhuacan ya ndeznä, nda pablo xochiquetzin, motelchiuhtzin ne ra guzman.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: guzmán. ha ya he̱m'i b'e̱tsa je̱ya manteb'u̱ di ge nuua m'onda ne ya hyo, nu'a ra hmä ra 12-conejo (1530) ge xa hmä ge xibú bi yut'i ha ra culhuacan ya ndeznä, nda pablo xochiquetzin, motelchiuhtzin ne ra guzman.
+
+OTS: [Your prediction here]"
+5	ha ga ñ'udihu̱ ra nt'ofo ya ñämfo̱ po ra nthuts'i ra doctor garibay,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha ga ñ'udihu̱ ra nt'ofo ya ñämfo̱ po ra nthuts'i ra doctor garibay,
+
+OTS: [Your prediction here]"
+6	ha nu'a hyodi nubia thutuabi ra san martin.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha nu'a hyodi nubia thutuabi ra san martin.
+
+OTS: [Your prediction here]"
+7	he̱mi unga mfädi ha ra t'u̱ka hnini habu̱ b'u̱i ya jä'i teni ra división ra arenas, 27 ra abril ra je̱ya 1918, ra m'ets'a he̱m'i ra zapata, b'e̱tsi ha ra universidad nacional autónoma de méxico, expediente 29.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: he̱mi unga mfädi ha ra t'u̱ka hnini habu̱ b'u̱i ya jä'i teni ra división ra arenas, 27 ra abril ra je̱ya 1918, ra m'ets'a he̱m'i ra zapata, b'e̱tsi ha ra universidad nacional autónoma de méxico, expediente 29.
+
+OTS: [Your prediction here]"
+8	"m'e̱fa ha ra hñuti bri thätuabi na ra hñe xki tagiri mo̱te, nehe bri jom'a ra xu̱tha ko n'a ra t'axa dutu mra thuhuu ra ""campanillante""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: m'e̱fa ha ra hñuti bri thätuabi na ra hñe xki tagiri mo̱te, nehe bri jom'a ra xu̱tha ko n'a ra t'axa dutu mra thuhuu ra ""campanillante"".
+
+OTS: [Your prediction here]"
+9	ma dada'ihe gra ts'u̱tui, di ne gi pädi ge ma me̱t'o instä thogihe nuna thogi gatho ya mapa xki r'ani, bi juat'i ko ngeke nu̱'u ri b'e̱go, ri me̱fi ya ñämfo̱, ra nge'a majuäni ra hernando cortés ra ndä gabida,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ma dada'ihe gra ts'u̱tui, di ne gi pädi ge ma me̱t'o instä thogihe nuna thogi gatho ya mapa xki r'ani, bi juat'i ko ngeke nu̱'u ri b'e̱go, ri me̱fi ya ñämfo̱, ra nge'a majuäni ra hernando cortés ra ndä gabida,
+
+OTS: [Your prediction here]"
+10	mi b'u̱i ya mu̱dimehai mi ñä ra ndeznä ne habu̱ ra hnini dige'a gatho ra nxiki m'onda ngu r'a ya yaqui b'u̱i nuni sonora ne ya maya ri ñ'ehe nuni yucatán ra nge bi guat'i ha ra tuhni bi nja nuua m'onda fädi ko ra thuhu ra revolución mexicana ya je̱ya 1910-1919.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi b'u̱i ya mu̱dimehai mi ñä ra ndeznä ne habu̱ ra hnini dige'a gatho ra nxiki m'onda ngu r'a ya yaqui b'u̱i nuni sonora ne ya maya ri ñ'ehe nuni yucatán ra nge bi guat'i ha ra tuhni bi nja nuua m'onda fädi ko ra thuhu ra revolución mexicana ya je̱ya 1910-1919.
+
+OTS: [Your prediction here]"
+11	mi fo̱tuabi ya ts'u̱tnibo̱ja mi thutuabi ya hñämfo̱ ra pasadores nehe ya bo̱zna ko ya nzafi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi fo̱tuabi ya ts'u̱tnibo̱ja mi thutuabi ya hñämfo̱ ra pasadores nehe ya bo̱zna ko ya nzafi.
+
+OTS: [Your prediction here]"
+12	n'a nt'udi di ge'a nuya nthoki bri t'o̱t'e ha ya hñä ya ndeznä ra ngätsi ra nthebe nje̱ya ra r'e̱t'a ma gu̱to (s. xix), r'a ya hnini ngu ra xicontepec (villa juárez) nuna hyodi kohi nuni puebla.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: n'a nt'udi di ge'a nuya nthoki bri t'o̱t'e ha ya hñä ya ndeznä ra ngätsi ra nthebe nje̱ya ra r'e̱t'a ma gu̱to (s. xix), r'a ya hnini ngu ra xicontepec (villa juárez) nuna hyodi kohi nuni puebla.
+
+OTS: [Your prediction here]"
+13	"n'a ra t'axa dutu mi pe̱tsi ya k'oi ra ixki, nuna mra thuhu hñämfo̱ ""campaneante resonador""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: n'a ra t'axa dutu mi pe̱tsi ya k'oi ra ixki, nuna mra thuhu hñämfo̱ ""campaneante resonador"".
+
+OTS: [Your prediction here]"
+14	ne ri mpe̱fi ha ra dängan gu nt'udi ra thuhu ra facultad de estudios superiores, acatlán, unam,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne ri mpe̱fi ha ra dängan gu nt'udi ra thuhu ra facultad de estudios superiores, acatlán, unam,
+
+OTS: [Your prediction here]"
+15	nthandi gatho nu'a ra munts'i ra thuhu hñämfo̱ ra globalización ge 'a po̱ts'e dega nest'ihi, nuna y'o̱te to̱m'i da nja ra ntho̱mäte.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nthandi gatho nu'a ra munts'i ra thuhu hñämfo̱ ra globalización ge 'a po̱ts'e dega nest'ihi, nuna y'o̱te to̱m'i da nja ra ntho̱mäte.
+
+OTS: [Your prediction here]"
+16	nu'a ma r'a ya jä'i mi pädi nuña b'e̱fi bri b'e̱pabi xa hyoki yoho ya mpe̱fi mi fädi ko ra thuhu ra amosqueador ko ya xi ya ts'ints'u̱ xi sta hotho, gi hutsuabi made dige'a n'a ra zänä dega k'astaboja	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nu'a ma r'a ya jä'i mi pädi nuña b'e̱fi bri b'e̱pabi xa hyoki yoho ya mpe̱fi mi fädi ko ra thuhu ra amosqueador ko ya xi ya ts'ints'u̱ xi sta hotho, gi hutsuabi made dige'a n'a ra zänä dega k'astaboja
+
+OTS: [Your prediction here]"
+17	"nu'a ra munts'a jä'i bi te̱ni bi zipabi man'a ya b'ede, mi t'ena ge ya jä'i xki b'u̱i nubu̱ inbi pe̱tsi ra ts'e̱di nu'a mi mä pe m'e̱fa bi japi bi nxaxni ya tsu̱tui ne n'a ra diputado mi pe̱tsi ra mfeni xki kot'i mra thuhu ra josé maría lozano, bi y'onga ra hmä pa mar'a ya ñ'oui bi nxanxi: ""ri mo̱te ra thits'i mi udi ra emiliano zapata, nehe bri fädi ngu ra atila nuna bri nju̱tsi [...] nu'a bi fädi ngu mi he̱gi ya b'e̱go ne'a bi mä da uni da nja pa gatho, ingi jot'i [...]"	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nu'a ra munts'a jä'i bi te̱ni bi zipabi man'a ya b'ede, mi t'ena ge ya jä'i xki b'u̱i nubu̱ inbi pe̱tsi ra ts'e̱di nu'a mi mä pe m'e̱fa bi japi bi nxaxni ya tsu̱tui ne n'a ra diputado mi pe̱tsi ra mfeni xki kot'i mra thuhu ra josé maría lozano, bi y'onga ra hmä pa mar'a ya ñ'oui bi nxanxi: ""ri mo̱te ra thits'i mi udi ra emiliano zapata, nehe bri fädi ngu ra atila nuna bri nju̱tsi [...] nu'a bi fädi ngu mi he̱gi ya b'e̱go ne'a bi mä da uni da nja pa gatho, ingi jot'i [...]
+
+OTS: [Your prediction here]"
+18	nu'u̱ to'o ñä ra ndenzä ha r'e̱t'a ma r'at'o ya estados.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nu'u̱ to'o ñä ra ndenzä ha r'e̱t'a ma r'at'o ya estados.
+
+OTS: [Your prediction here]"
+19	nub'u̱ ri m'e̱hni ne ri b'e̱go ya ñämfo̱ bi juat'i ko ngekagihe ne bi tso̱ho̱ ra gabida ra thuhu ra hernán cortés, maske indi pädihe ge gatho da za da o̱t'e ne xi ra nzunda maría trinidad,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nub'u̱ ri m'e̱hni ne ri b'e̱go ya ñämfo̱ bi juat'i ko ngekagihe ne bi tso̱ho̱ ra gabida ra thuhu ra hernán cortés, maske indi pädihe ge gatho da za da o̱t'e ne xi ra nzunda maría trinidad,
+
+OTS: [Your prediction here]"
+20	nubia, unga mfädi ha ra ñähñu jamädi ra universidad autónoma del estado de hidalgo.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nubia, unga mfädi ha ra ñähñu jamädi ra universidad autónoma del estado de hidalgo.
+
+OTS: [Your prediction here]"
+21	nugi, ra miguel hernández ge di pe̱tsi ma ngu nuni chiyauhtzinco, ko ra t'ek'ei di udi ko nge'i, nuna m'e̱hnant'ofo di hoki go tso̱n'i ko nge'i, ma t'ek'ei bo̱nahmu'i nda doctor alonso ruiz, ra nk'ohnate ge gi b'ui nuua ha ra hnini ra quamochtitla.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nugi, ra miguel hernández ge di pe̱tsi ma ngu nuni chiyauhtzinco, ko ra t'ek'ei di udi ko nge'i, nuna m'e̱hnant'ofo di hoki go tso̱n'i ko nge'i, ma t'ek'ei bo̱nahmu'i nda doctor alonso ruiz, ra nk'ohnate ge gi b'ui nuua ha ra hnini ra quamochtitla.
+
+OTS: [Your prediction here]"
+22	nuna he̱m'i bri t'unga mfädi ko ra t'u̱ka nthint'ant'ofo po ra marcelo díaz salas ne ra luis reyes garcía ha: tialtocan, revista de fuentes para el conocimiento de las culturas indígenas de méxico, vol. vi, 1970, b'ede ra 3, pp. 193-212.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna he̱m'i bri t'unga mfädi ko ra t'u̱ka nthint'ant'ofo po ra marcelo díaz salas ne ra luis reyes garcía ha: tialtocan, revista de fuentes para el conocimiento de las culturas indígenas de méxico, vol. vi, 1970, b'ede ra 3, pp. 193-212.
+
+OTS: [Your prediction here]"
+23	"nuna hñäpi huts'i ha n'a ra he̱m'i fädi ra derecho canonigo ko ra thuhu hñämfo̱ ngu ra ""solicitación al administrar el sacramento de la confesión""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna hñäpi huts'i ha n'a ra he̱m'i fädi ra derecho canonigo ko ra thuhu hñämfo̱ ngu ra ""solicitación al administrar el sacramento de la confesión"".
+
+OTS: [Your prediction here]"
+24	nuna m'e̱hna nt'ofo b'e̱tsi ha ra archivo histórico nacional, madrid, documento 165. bi unga mfädi ha ra nt'ofo ya zubi po ra y'ofo ra thuhu ra arthur j. o. anderson et al.: byond the codices: the nahua view of colonial mexico, berkeley, university of california press, 1976, pp. 181-187.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna m'e̱hna nt'ofo b'e̱tsi ha ra archivo histórico nacional, madrid, documento 165. bi unga mfädi ha ra nt'ofo ya zubi po ra y'ofo ra thuhu ra arthur j. o. anderson et al.: byond the codices: the nahua view of colonial mexico, berkeley, university of california press, 1976, pp. 181-187.
+
+OTS: [Your prediction here]"
+25	nuna nt'ofo b'e̱tsi ha ra archivo general de indias, sevilla, audiencia de méxico 168, bi unga dra fädi po ra miguel león-portilla ha cultura en peligro, méxico, alianza editorial mexicana, 1976, pp. 102-103.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna nt'ofo b'e̱tsi ha ra archivo general de indias, sevilla, audiencia de méxico 168, bi unga dra fädi po ra miguel león-portilla ha cultura en peligro, méxico, alianza editorial mexicana, 1976, pp. 102-103.
+
+OTS: [Your prediction here]"
+26	nuna pika he̱m'i ja te mä b'e̱tsi ha ra archivo general de la nación, nuua m'onda ne ja ha ra ndunthi ya hnini, njabu̱ ngu ya nzaya nuni manhyati ne mar'a ya hnini, o̱t'e gi o̱de ra hñä ra mu̱dimehai.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna pika he̱m'i ja te mä b'e̱tsi ha ra archivo general de la nación, nuua m'onda ne ja ha ra ndunthi ya hnini, njabu̱ ngu ya nzaya nuni manhyati ne mar'a ya hnini, o̱t'e gi o̱de ra hñä ra mu̱dimehai.
+
+OTS: [Your prediction here]"
+27	nuua t'unga yoho ya hmä, kuän'ahmä ya ndeznä ne thuts'i ha n'a ra k'oi mä mäjuäni ri nthe̱ui n'a ya dänga ra thu̱ahmä manteb'u̱, nuua pede nu'a gatho ya ts'othogi bi y'o̱t'a dega fete ra alvarado.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuua t'unga yoho ya hmä, kuän'ahmä ya ndeznä ne thuts'i ha n'a ra k'oi mä mäjuäni ri nthe̱ui n'a ya dänga ra thu̱ahmä manteb'u̱, nuua pede nu'a gatho ya ts'othogi bi y'o̱t'a dega fete ra alvarado.
+
+OTS: [Your prediction here]"
+28	nuua ya mu̱di noya ra motolinia, ha ra mu̱di nkohi bi t'o̱t'e ko ra thuhu ra tratado tercero ra dänga b´ede ya mu̱dimehai nuua r´ayo manhyati:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuua ya mu̱di noya ra motolinia, ha ra mu̱di nkohi bi t'o̱t'e ko ra thuhu ra tratado tercero ra dänga b´ede ya mu̱dimehai nuua r´ayo manhyati:
+
+OTS: [Your prediction here]"
+29	"pa da t'unga mfädi gatho nu'u̱ bi nja, n'a di ge'u̱ ko ngu fe̱ti nu'a majuäni mi hoki mi thutsuabi ya hnei ne ya b'ida. b'u̱i man'a ra mfädi da t'o̱t'a ra nt'udi, nu'a ra thuhu ""fe̱ta nu'a majuäni bi nja nub'u̱ ra tsokat'o̱tamfeni (teatro de la conquista)""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pa da t'unga mfädi gatho nu'u̱ bi nja, n'a di ge'u̱ ko ngu fe̱ti nu'a majuäni mi hoki mi thutsuabi ya hnei ne ya b'ida. b'u̱i man'a ra mfädi da t'o̱t'a ra nt'udi, nu'a ra thuhu ""fe̱ta nu'a majuäni bi nja nub'u̱ ra tsokat'o̱tamfeni (teatro de la conquista)"".
+
+OTS: [Your prediction here]"
+30	ra europa -mra nxika hai manteb'u̱, mi pe̱tsa n'a ra nxika b'ede-	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra europa -mra nxika hai manteb'u̱, mi pe̱tsa n'a ra nxika b'ede-
+
+OTS: [Your prediction here]"
+31	ra fernando ramírez mä ge nuna hyodi ri nge̱pu̱ habu̱ ja n'a ra nija ra san fernando ne ra ermita dige'a ya mártires dige'a san hipólito,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra fernando ramírez mä ge nuna hyodi ri nge̱pu̱ habu̱ ja n'a ra nija ra san fernando ne ra ermita dige'a ya mártires dige'a san hipólito,
+
+OTS: [Your prediction here]"
+32	"ra fernando de alva ixtlilxóchitl, fernando de, xiii relación: ""ra ñ'ehe ya ñämfo̱ ne ra fu̱di ra nkanfri ra evangelio""."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra fernando de alva ixtlilxóchitl, fernando de, xiii relación: ""ra ñ'ehe ya ñämfo̱ ne ra fu̱di ra nkanfri ra evangelio"".
+
+OTS: [Your prediction here]"
+33	ra kuän'ahma ra n luz jiménez bi huts'i ra fernando horkasitas bi unga mfädi ne bi r'atsi nuña hmä), de porfirio díaz zapata, memoria nábuatl de milpa alta, méxico, unam,, instituto de investigaciones históricas, 1974, p. 105	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra kuän'ahma ra n luz jiménez bi huts'i ra fernando horkasitas bi unga mfädi ne bi r'atsi nuña hmä), de porfirio díaz zapata, memoria nábuatl de milpa alta, méxico, unam,, instituto de investigaciones históricas, 1974, p. 105
+
+OTS: [Your prediction here]"
+34	ra raymundo isidro alavez, bi b'u̱i'i nuni ra boxtha chico, san salvador, estado de hidalgo	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra raymundo isidro alavez, bi b'u̱i'i nuni ra boxtha chico, san salvador, estado de hidalgo
+
+OTS: [Your prediction here]"
+35	ra hmä ra fundación de santo tomás ajusco, archivo general de la nación, méxico, ramo de tierras vol. 2676, expediente. 4, archivo histórico de la biblioteca nacional de antropología, colección antigua, vol. 254, fojas 259 r.- 260 v.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra hmä ra fundación de santo tomás ajusco, archivo general de la nación, méxico, ramo de tierras vol. 2676, expediente. 4, archivo histórico de la biblioteca nacional de antropología, colección antigua, vol. 254, fojas 259 r.- 260 v.
+
+OTS: [Your prediction here]"
+36	ra makja mra thuhu ra toribio benavente, motolinia,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra makja mra thuhu ra toribio benavente, motolinia,
+
+OTS: [Your prediction here]"
+37	tlauhquechol: ra ts'ints'u̱ xa ntheni pode ge'a ra flamenco o ra guacamaya, pode ge gatho ra the̱nga ts'ints'u̱ ne dänga.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: tlauhquechol: ra ts'ints'u̱ xa ntheni pode ge'a ra flamenco o ra guacamaya, pode ge gatho ra the̱nga ts'ints'u̱ ne dänga.
+
+OTS: [Your prediction here]"
+38	xkri tso̱ngä ngosthi, ja hehni ya 'ñu; nä'ä rí ma nxamädo, ha nä'ä rí ma mäbo̱za. antes de	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xkri tso̱ngä ngosthi, ja hehni ya 'ñu; nä'ä rí ma nxamädo, ha nä'ä rí ma mäbo̱za. antes de
+
+OTS: [Your prediction here]"
+39	ya b'e̱go ne ya b'e̱tri di ge'a nu'a ra dänga ndä ra ndada ra thuhu ra esteban de guzmán ra nzaya di gekua m'onda, ra ndada ra hernando pimentel, ra ndada ra antonio cortés, ra ndada xuua (juan) nuna ra mecoyoacan, ra ndada pedro motecuhzoma, me ma r'a ya kuänmi (firmas).	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya b'e̱go ne ya b'e̱tri di ge'a nu'a ra dänga ndä ra ndada ra thuhu ra esteban de guzmán ra nzaya di gekua m'onda, ra ndada ra hernando pimentel, ra ndada ra antonio cortés, ra ndada xuua (juan) nuna ra mecoyoacan, ra ndada pedro motecuhzoma, me ma r'a ya kuänmi (firmas).
+
+OTS: [Your prediction here]"
+40	ya kuän' ahmä xa thogi manteb'u̱e ge xa thäst'i nu'a gatho ra nthandi to'o bi b'e̱di ge xa pu̱ngahñä nuna hmä getbu̱ n'ate ya hñäki ge ñä ya nso̱ho̱ hñäki ne xa y'oni nuna nt'ofo nehe ha ra hñäki yazi xada jä'i , ge'a nuna hñäki fadi ha ra hñämfo ko ra thuhu ra sistema braile.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya kuän' ahmä xa thogi manteb'u̱e ge xa thäst'i nu'a gatho ra nthandi to'o bi b'e̱di ge xa pu̱ngahñä nuna hmä getbu̱ n'ate ya hñäki ge ñä ya nso̱ho̱ hñäki ne xa y'oni nuna nt'ofo nehe ha ra hñäki yazi xada jä'i , ge'a nuna hñäki fadi ha ra hñämfo ko ra thuhu ra sistema braile.
+
+OTS: [Your prediction here]"
+41	ya r'atsanoya ra sahagán, ndoxjua k'oi florentino, lib. xii, caps. xxix-xli (versión de ángel ma. garibay k.).	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya r'atsanoya ra sahagán, ndoxjua k'oi florentino, lib. xii, caps. xxix-xli (versión de ángel ma. garibay k.).
+
+OTS: [Your prediction here]"
+42	despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi
+
+OTS: [Your prediction here]"
+43	despwés ya xo bimu̱fí pe xo diario diario bu̱ nchúi mitsu̱ k'a ra charro mi'óbí k'a ra mikwála	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: despwés ya xo bimu̱fí pe xo diario diario bu̱ nchúi mitsu̱ k'a ra charro mi'óbí k'a ra mikwála
+
+OTS: [Your prediction here]"
+44	gopareháhé primero 'á k'a ra parte ánk'ú dínant'í	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: gopareháhé primero 'á k'a ra parte ánk'ú dínant'í
+
+OTS: [Your prediction here]"
+45	i asta fecha pues ignoro mucho pero másk'ŭ mäjámá más ndímáignorahéwi	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: i asta fecha pues ignoro mucho pero másk'ŭ mäjámá más ndímáignorahéwi
+
+OTS: [Your prediction here]"
+46	indu̱odiagí bastante	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: indu̱odiagí bastante
+
+OTS: [Your prediction here]"
+47	inga se̱he̱ ra nnthandi ra manhyati ne ra portuguesa nehe ra francesa, inglesa, alemana e italiana,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: inga se̱he̱ ra nnthandi ra manhyati ne ra portuguesa nehe ra francesa, inglesa, alemana e italiana,
+
+OTS: [Your prediction here]"
+48	k'a mädämé para ke mantenigíhé dígothó mäbähtsí pues ni modo dísufréhé	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: k'a mädämé para ke mantenigíhé dígothó mäbähtsí pues ni modo dísufréhé
+
+OTS: [Your prediction here]"
+49	kómá'u̱té ya fuente níhí	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: kómá'u̱té ya fuente níhí
+
+OTS: [Your prediction here]"
+50	ne bi unbabi ndunthi ya baba, bi enbabi ge mi ne da ñäui ra ndä (emperador) mi b'u̱i nuni manhyati, ne da häni ra dänga ts'ofo ra evangelio,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne bi unbabi ndunthi ya baba, bi enbabi ge mi ne da ñäui ra ndä (emperador) mi b'u̱i nuni manhyati, ne da häni ra dänga ts'ofo ra evangelio,
+
+OTS: [Your prediction here]"
+51	normalmente góho	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: normalmente góho
+
+OTS: [Your prediction here]"
+52	panteón ga dó	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: panteón ga dó
+
+OTS: [Your prediction here]"
+53	pero de sesenta pantsíthá pa gothók'ŭ kompletamente xathó ndímáfădihé	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pero de sesenta pantsíthá pa gothók'ŭ kompletamente xathó ndímáfădihé
+
+OTS: [Your prediction here]"
+54	pero eso sí binúhgí mängŭhé kada ná	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pero eso sí binúhgí mängŭhé kada ná
+
+OTS: [Your prediction here]"
+55	"po nuya ja'i to'o mi pede ge fädi ko ra thuhu ya ""cronistas de las indias"""	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: po nuya ja'i to'o mi pede ge fädi ko ra thuhu ya ""cronistas de las indias""
+
+OTS: [Your prediction here]"
+56	pues este kábádá balewa este mínimo siento sinkwenta	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pues este kábádá balewa este mínimo siento sinkwenta
+
+OTS: [Your prediction here]"
+57	pues nimodo bisufré k'a más ante mäabwelitahé komo mbu̱i enkahoso ra ntsoya	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pues nimodo bisufré k'a más ante mäabwelitahé komo mbu̱i enkahoso ra ntsoya
+
+OTS: [Your prediction here]"
+58	ra nku̱t'i ra huahni ne ya ñ'udi nthutsi ra agustin yáñez 2da. edición. biblioteca del estudiante universitario, unam, 1950.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nku̱t'i ra huahni ne ya ñ'udi nthutsi ra agustin yáñez 2da. edición. biblioteca del estudiante universitario, unam, 1950.
+
+OTS: [Your prediction here]"
+59	solamente ya riko alkansabi	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: solamente ya riko alkansabi
+
+OTS: [Your prediction here]"
+60	xi ra tí na ta komedór 'á itsí na ta alimento k'a ra ndăni	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xi ra tí na ta komedór 'á itsí na ta alimento k'a ra ndăni
+
+OTS: [Your prediction here]"
+61	xo mitahá ra ntsoya mitá sínko pesos ra béhña dos sinkwenta	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xo mitahá ra ntsoya mitá sínko pesos ra béhña dos sinkwenta
+
+OTS: [Your prediction here]"
+62	xo taja mä sesenta wik'a taja mä sesenta bitahkíhéya'wik'a	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xo taja mä sesenta wik'a taja mä sesenta bitahkíhéya'wik'a
+
+OTS: [Your prediction here]"
+63	á panteón ga dó níhí	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: á panteón ga dó níhí
+
+OTS: [Your prediction here]"
+64	ñúdigehña dabadihíya' razo''ya' mientra más dandu̱hté	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ñúdigehña dabadihíya' razo''ya' mientra más dandu̱hté
+
+OTS: [Your prediction here]"
+65	-nu'u̱ dige'u̱ b'u̱i nuni maxey (tolimán ne amealco), dige'u̱ temoaya nuni ra ra hyodi estado de méxico ne mar'a ya hyodi nuni puebla ne veracruz	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -nu'u̱ dige'u̱ b'u̱i nuni maxey (tolimán ne amealco), dige'u̱ temoaya nuni ra ra hyodi estado de méxico ne mar'a ya hyodi nuni puebla ne veracruz
+
+OTS: [Your prediction here]"
+66	ne mätahekitho di ja getbu̱, ra hñäpi ra joel martinez hernández ne ra hotho thuahmä ra natalio hernández xocoyotzin, nuya yoho ya xahnate ri ñ'ehe ya y'u̱ dige'u̱ ya ndeznä.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne mätahekitho di ja getbu̱, ra hñäpi ra joel martinez hernández ne ra hotho thuahmä ra natalio hernández xocoyotzin, nuya yoho ya xahnate ri ñ'ehe ya y'u̱ dige'u̱ ya ndeznä.
+
+OTS: [Your prediction here]"
+67	"-n'ate pa n'a ra zänä de ra r'e̱t'a ma hñäto ""zänä"" mi zo̱ta ya munts'i ya n'ate ya pa ge mi hoki ra xihuitl o ""ra m'ede ra je̱ya"""	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -n'ate pa n'a ra zänä de ra r'e̱t'a ma hñäto ""zänä"" mi zo̱ta ya munts'i ya n'ate ya pa ge mi hoki ra xihuitl o ""ra m'ede ra je̱ya""
+
+OTS: [Your prediction here]"
+68	bi ma di gepu̱ ham''u̱ ra ngo pa da ts'ithe ya it'adehe (Tlahuano) ba po̱ni nubu̱ tlapechhuan. mra ngo ra Izcalli.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi ma di gepu̱ ham''u̱ ra ngo pa da ts'ithe ya it'adehe (Tlahuano) ba po̱ni nubu̱ tlapechhuan. mra ngo ra Izcalli.
+
+OTS: [Your prediction here]"
+69	bi mu̱di da hyoka ya t'u̱kats'u̱fabo̱ja. ge'a ra ntuhni bi nja nuni Coyohuehuetzin ne ma goho ba nja.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi mu̱di da hyoka ya t'u̱kats'u̱fabo̱ja. ge'a ra ntuhni bi nja nuni Coyohuehuetzin ne ma goho ba nja.
+
+OTS: [Your prediction here]"
+70	bri tho ra cuauhnochtli, ra gabida tlacatecco, ra cuapan, ra gabida huitznáhuac, ra makja Amantlan, ne ra makja tlacopan.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bri tho ra cuauhnochtli, ra gabida tlacatecco, ra cuapan, ra gabida huitznáhuac, ra makja Amantlan, ne ra makja tlacopan.
+
+OTS: [Your prediction here]"
+71	bri ts'u̱tuabi ha ra y'u̱ga n'a ra nto̱de dega t'u̱ka hoga do dega chalchihuite: made mi huts'i n'a ra tsant'i dega k'astaboja.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bri ts'u̱tuabi ha ra y'u̱ga n'a ra nto̱de dega t'u̱ka hoga do dega chalchihuite: made mi huts'i n'a ra tsant'i dega k'astaboja.
+
+OTS: [Your prediction here]"
+72	Castañeda, ra t'u ra Aquiyahualcatecuhtli, m ra ndä nuni tlaxcala.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: Castañeda, ra t'u ra Aquiyahualcatecuhtli, m ra ndä nuni tlaxcala.
+
+OTS: [Your prediction here]"
+73	Coaíhuitl mra gabida ndeznä nuya mapa digeá ra t'o̱t'ats' okamfeni.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: Coaíhuitl mra gabida ndeznä nuya mapa digeá ra t'o̱t'ats' okamfeni.
+
+OTS: [Your prediction here]"
+74	di gepu̱ ba koi pa nuni ra Xochimilco. nubu̱ ba tu ya jä'i ya metlatelolco	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: di gepu̱ ba koi pa nuni ra Xochimilco. nubu̱ ba tu ya jä'i ya metlatelolco
+
+OTS: [Your prediction here]"
+75	ebu̱ ba ehe man'aki ba te̱nga ra t'o̱ho̱ ra thuhu ra Citlaltépec. Tlacopan, nubia ba o̱t'ra b'u̱i ha ra ndo̱m'ihmu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ ba ehe man'aki ba te̱nga ra t'o̱ho̱ ra thuhu ra Citlaltépec. Tlacopan, nubia ba o̱t'ra b'u̱i ha ra ndo̱m'ihmu.
+
+OTS: [Your prediction here]"
+76	ebu̱ bi dädi ra Cihuacóatl:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ bi dädi ra Cihuacóatl:
+
+OTS: [Your prediction here]"
+77	ebu̱ bi ñä ra Cuauhtémoc bi xipabi ra Cihuacóatl:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ bi ñä ra Cuauhtémoc bi xipabi ra Cihuacóatl:
+
+OTS: [Your prediction here]"
+78	goho n'ate ya pa ne ebu̱ bi yopa bo̱ni pa di mani ra Huaxtepec, ra Cuauhnahuac (Cuernavaca).	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: goho n'ate ya pa ne ebu̱ bi yopa bo̱ni pa di mani ra Huaxtepec, ra Cuauhnahuac (Cuernavaca).
+
+OTS: [Your prediction here]"
+79	gue dá nhuat'i mbo ja ra ximhai,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: gue dá nhuat'i mbo ja ra ximhai,
+
+OTS: [Your prediction here]"
+80	i nte ra nge'a, ya hmä huts'i ha ra ndäxjua k'oi ra códice ra ramírez uni nuna b'e̱de mä majuäni ngu mä ra nthe̱ka b'ede ne ra ndädi nu'a ra nänä mra thuhu ra yacotzin, ra nänä ra ixtlilxóchitl,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: i nte ra nge'a, ya hmä huts'i ha ra ndäxjua k'oi ra códice ra ramírez uni nuna b'e̱de mä majuäni ngu mä ra nthe̱ka b'ede ne ra ndädi nu'a ra nänä mra thuhu ra yacotzin, ra nänä ra ixtlilxóchitl,
+
+OTS: [Your prediction here]"
+81	inda hyo ko ra ndäxjua ixtlilxóchtil, ra dada ra Nezahualcóyotl ni ko ra fernando de alva ixtlilxóchitl.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: inda hyo ko ra ndäxjua ixtlilxóchtil, ra dada ra Nezahualcóyotl ni ko ra fernando de alva ixtlilxóchitl.
+
+OTS: [Your prediction here]"
+82	k o ya bu̱' bai, ko ya makahuai,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: k o ya bu̱' bai, ko ya makahuai,
+
+OTS: [Your prediction here]"
+83	mi fudi da t'axka ra xudi ba ts'i, bri thát'a ha n'a ra za mi b'ai ha ra ngu ra Ahuizotzin nuni ra Acatliyacapan.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi fudi da t'axka ra xudi ba ts'i, bri thát'a ha n'a ra za mi b'ai ha ra ngu ra Ahuizotzin nuni ra Acatliyacapan.
+
+OTS: [Your prediction here]"
+84	mi gu̱t'a ra ñ'u̱ n'a ra makja ge'a mra b'e̱fi mi zu nu'a ra mäka hai mra thuhu ra Yohualichan.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi gu̱t'a ra ñ'u̱ n'a ra makja ge'a mra b'e̱fi mi zu nu'a ra mäka hai mra thuhu ra Yohualichan.
+
+OTS: [Your prediction here]"
+85	mi y'o y'oua, mi tuts'i ya bu̱'bai dega za, ne r'a mi hä dega bo̱ja ne ya mahuai.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi y'o y'oua, mi tuts'i ya bu̱'bai dega za, ne r'a mi hä dega bo̱ja ne ya mahuai.
+
+OTS: [Your prediction here]"
+86	mra ngu ra Aztautzin ge'a mi ja getbu̱ nuni ra Amáxac.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mra ngu ra Aztautzin ge'a mi ja getbu̱ nuni ra Amáxac.
+
+OTS: [Your prediction here]"
+87	n'a ra hyo ne man'a bi xokuabi ra debi. ra Cuauhtemoctzin bri xokuabi ra debi ge'a se̱he̱.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: n'a ra hyo ne man'a bi xokuabi ra debi. ra Cuauhtemoctzin bri xokuabi ra debi ge'a se̱he̱.
+
+OTS: [Your prediction here]"
+88	ne m'e̱fa bi ma xki häki ya he dega magabi, ñätsi bi ntsaya ra mahuai ne ra bu̱'bai, bri njonda ya bo̱nahmu nuni Acachinanco.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne m'e̱fa bi ma xki häki ya he dega magabi, ñätsi bi ntsaya ra mahuai ne ra bu̱'bai, bri njonda ya bo̱nahmu nuni Acachinanco.
+
+OTS: [Your prediction here]"
+89	ne njabu̱ bri t'ot'e nehe ko mar'a ya bo̱nahmu mi pe̱tsi ra t'u̱ka tsu̱tui ha ya t'u̱ka hnini, nuyu̱ to'o mi b'e̱pi da t'o̱t'e ngu nuni Xalapan, Tlaxcalan, Tehuantepec, Oaxaca nehe mar'a ya bo̱nahmu mar'a ya t'u̱ka hnini habu̱ bi guat'i ya nduste, ya dumanthuhu dega k'astaboja, ge ya thuhu ya kristiano [...]	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne njabu̱ bri t'ot'e nehe ko mar'a ya bo̱nahmu mi pe̱tsi ra t'u̱ka tsu̱tui ha ya t'u̱ka hnini, nuyu̱ to'o mi b'e̱pi da t'o̱t'e ngu nuni Xalapan, Tlaxcalan, Tehuantepec, Oaxaca nehe mar'a ya bo̱nahmu mar'a ya t'u̱ka hnini habu̱ bi guat'i ya nduste, ya dumanthuhu dega k'astaboja, ge ya thuhu ya kristiano [...]
+
+OTS: [Your prediction here]"
+90	ne nu'a ri däme, pu̱ ñ'a'i, nugi ga ma ga tsogi'i nuni Cuetlachcoapan [n'a ra hnini nuni puebla],	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne nu'a ri däme, pu̱ ñ'a'i, nugi ga ma ga tsogi'i nuni Cuetlachcoapan [n'a ra hnini nuni puebla],
+
+OTS: [Your prediction here]"
+91	ne nu'u̱ bi mani dra ts'okat'o̱t'amfeni nuni Michoacán, Xalisco, Culhuacan ne nuni nehe Pánuco, ne nuni Oaxaca, Tehuantepec ne Guatemala, ne nuua ra r'ayo mahyati, nub'u̱ bri t'o̱t'a ra mabagi pa dra uadi dra t'o̱t'a nu'a ra ts'okat'o̱t'amfeni inda tsogihe se̱he̱.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne nu'u̱ bi mani dra ts'okat'o̱t'amfeni nuni Michoacán, Xalisco, Culhuacan ne nuni nehe Pánuco, ne nuni Oaxaca, Tehuantepec ne Guatemala, ne nuua ra r'ayo mahyati, nub'u̱ bri t'o̱t'a ra mabagi pa dra uadi dra t'o̱t'a nu'a ra ts'okat'o̱t'amfeni inda tsogihe se̱he̱.
+
+OTS: [Your prediction here]"
+92	nehege'a ra ngätsi. mi hä ya mpe̱fi dega mabagi,ya njom'a te ne ya fu̱nbo̱ja, inte ma mahuai mi hä ni ge'a ya bu'bai.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nehege'a ra ngätsi. mi hä ya mpe̱fi dega mabagi,ya njom'a te ne ya fu̱nbo̱ja, inte ma mahuai mi hä ni ge'a ya bu'bai.
+
+OTS: [Your prediction here]"
+93	njabu̱ bi bo̱nga dega xui. mra ngo nub'u̱ ra Tecuílhuitl bi bo̱nga: nub'u̱ bi ja ya du ha ra r'ani ra dehe ya u̱erna.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: njabu̱ bi bo̱nga dega xui. mra ngo nub'u̱ ra Tecuílhuitl bi bo̱nga: nub'u̱ bi ja ya du ha ra r'ani ra dehe ya u̱erna.
+
+OTS: [Your prediction here]"
+94	nub'u̱ bi thandi ra Tzihuacpopoca, bi t'ena:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nub'u̱ bi thandi ra Tzihuacpopoca, bi t'ena:
+
+OTS: [Your prediction here]"
+95	nub'u̱ ya ñämfo̱ bi handi ge xa ñ'ehe nubu̱ da tsu̱di, ge mi tekuabi ra nest'ihi, m'estho bi munts'i bi mihi ya mahuai.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nub'u̱ ya ñämfo̱ bi handi ge xa ñ'ehe nubu̱ da tsu̱di, ge mi tekuabi ra nest'ihi, m'estho bi munts'i bi mihi ya mahuai.
+
+OTS: [Your prediction here]"
+96	nuna jä'i inbi tsa bi thädi majuäni nu'a ra nt'ani. ingra nge'a nuya pa bi hneki n'a ra hyoya jä'i ra macehual (hombre de pueblo),	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna jä'i inbi tsa bi thädi majuäni nu'a ra nt'ani. ingra nge'a nuya pa bi hneki n'a ra hyoya jä'i ra macehual (hombre de pueblo),
+
+OTS: [Your prediction here]"
+97	nuna nte̱nga b'ede ha bri hat'i ra Tzihuacpopocatzin, bi o̱t'e da thogi ge'a ra ts'e̱y'e̱hmu. inbi bo̱nga nuna nt'o̱t'e bi tsu̱dihu̱ ko ma r'a ya b'e̱hni. ma ra ya ñ'ete inbi hopi da ju̱ man'aki ra ñ'u nuya ts'okate. pe nuya inbi hoki ra b'ai.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna nte̱nga b'ede ha bri hat'i ra Tzihuacpopocatzin, bi o̱t'e da thogi ge'a ra ts'e̱y'e̱hmu. inbi bo̱nga nuna nt'o̱t'e bi tsu̱dihu̱ ko ma r'a ya b'e̱hni. ma ra ya ñ'ete inbi hopi da ju̱ man'aki ra ñ'u nuya ts'okate. pe nuya inbi hoki ra b'ai.
+
+OTS: [Your prediction here]"
+98	nuua di udihe ra hñäpi bi nto̱t'e bi nja ra agosto ra je̱ya 1595, n'a ra jä'i mra thuhu ra miguel hernández, ra me Chiyauhtzinco,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuua di udihe ra hñäpi bi nto̱t'e bi nja ra agosto ra je̱ya 1595, n'a ra jä'i mra thuhu ra miguel hernández, ra me Chiyauhtzinco,
+
+OTS: [Your prediction here]"
+99	nuya bo̱nahmu ya mem'onda ñätsi bi ñäui ra Cihuacóatl Tlacotzin m'estho bi thädi:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuya bo̱nahmu ya mem'onda ñätsi bi ñäui ra Cihuacóatl Tlacotzin m'estho bi thädi:
+
+OTS: [Your prediction here]"
+100	ra Tlacatécatl mra me Cuauhtitlan ne ra bktri ra mbot'a ngu bri japi ya tsat'yo bi zi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra Tlacatécatl mra me Cuauhtitlan ne ra bktri ra mbot'a ngu bri japi ya tsat'yo bi zi.
+
+OTS: [Your prediction here]"
+101	ra doy'e̱ pahni xki njom'i ko ya chalchihuite.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra doy'e̱ pahni xki njom'i ko ya chalchihuite.
+
+OTS: [Your prediction here]"
+102	ra mu̱di ra Cuauhtémoc, ra hmu ra bondo, ra nyoho ra Tlacotzin, ra Cihuacóatl ra nhñu ra oquiztzin, ra bo̱nahmu ha ra nini ra Azcapotzalco Mexicapan, ra ngoho ra panitzin, ra bo̱nahmu nuni ra Ecatepec,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra mu̱di ra Cuauhtémoc, ra hmu ra bondo, ra nyoho ra Tlacotzin, ra Cihuacóatl ra nhñu ra oquiztzin, ra bo̱nahmu ha ra nini ra Azcapotzalco Mexicapan, ra ngoho ra panitzin, ra bo̱nahmu nuni ra Ecatepec,
+
+OTS: [Your prediction here]"
+103	ra mu̱di ra pa mi o̱t'e ra ngo ra mäkime ra u, ra thuhu ra Huixtocihuatl	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra mu̱di ra pa mi o̱t'e ra ngo ra mäkime ra u, ra thuhu ra Huixtocihuatl
+
+OTS: [Your prediction here]"
+104	ra nge'a bi mu̱ni ko ra mahuai ha ra xu̱tha nu'a to'o bi umbabi ra ji.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nge'a bi mu̱ni ko ra mahuai ha ra xu̱tha nu'a to'o bi umbabi ra ji.
+
+OTS: [Your prediction here]"
+105	ra nyoho, bi tho ra ndä ra Nauhtla, mra thuhu ra Cohualpopocatzin.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nyoho, bi tho ra ndä ra Nauhtla, mra thuhu ra Cohualpopocatzin.
+
+OTS: [Your prediction here]"
+106	unga ya ngue̱nda te ra ts'omu̱i mi bu̱'i ne mi japi da ntso̱m'i nuya macehualtin, njabu̱ mi thutuabi ya jä'i mi b'u̱i te ma za	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: unga ya ngue̱nda te ra ts'omu̱i mi bu̱'i ne mi japi da ntso̱m'i nuya macehualtin, njabu̱ mi thutuabi ya jä'i mi b'u̱i te ma za
+
+OTS: [Your prediction here]"
+107	xib'u̱ bri fádi ge nuya he mi ja nuni ra Cuauhchichilco, ha Xaltocan; ge mi pttsi ya ndá.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xib'u̱ bri fádi ge nuya he mi ja nuni ra Cuauhchichilco, ha Xaltocan; ge mi pttsi ya ndá.
+
+OTS: [Your prediction here]"
+108	xki mbo̱ni nubu̱ ra hyodi ra Cuehuecatitlan,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xki mbo̱ni nubu̱ ra hyodi ra Cuehuecatitlan,
+
+OTS: [Your prediction here]"
+109	xki thete ra ixtlilxóchitl ne ra ku ra Cohuanacotzin ko ya he dega dänga ndä bi mu̱di da häni ra hoga ts'ofo ya evangelio,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xki thete ra ixtlilxóchitl ne ra ku ra Cohuanacotzin ko ya he dega dänga ndä bi mu̱di da häni ra hoga ts'ofo ya evangelio,
+
+OTS: [Your prediction here]"
+110	ya dänga ñu̱ni nsafi, ya nsafi, ya mahuai, hangu nu'u̱ gatho xki tagi mbo ha ra hñe.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya dänga ñu̱ni nsafi, ya nsafi, ya mahuai, hangu nu'u̱ gatho xki tagi mbo ha ra hñe.
+
+OTS: [Your prediction here]"
+111	bi o̱tuabi nu'a ra makja xki nk'ohni mra thuhu ra alonso ruiz, ge mi y'o nuni huamuxtitan (Huamuxtitlan) nuni ra hyodi guerrero.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi o̱tuabi nu'a ra makja xki nk'ohni mra thuhu ra alonso ruiz, ge mi y'o nuni huamuxtitan (Huamuxtitlan) nuni ra hyodi guerrero.
+
+OTS: [Your prediction here]"
+112	di pädi xahño nuna b'e̱fi nehe yoho to'o di pädi da mpe̱fi da y'este nuya hoga do mahye̱gi ya xito, mra thuhu ra ambetz'ihuay.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: di pädi xahño nuna b'e̱fi nehe yoho to'o di pädi da mpe̱fi da y'este nuya hoga do mahye̱gi ya xito, mra thuhu ra ambetz'ihuay.
+
+OTS: [Your prediction here]"
+113	dra thoki ra nto̱de, ra ketzal dra b'e̱ nuni Coyohuacan.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: dra thoki ra nto̱de, ra ketzal dra b'e̱ nuni Coyohuacan.
+
+OTS: [Your prediction here]"
+114	e mi r'ani dega xui ra Cihuacóatl g'ea mi zoni ne mı mafi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: e mi r'ani dega xui ra Cihuacóatl g'ea mi zoni ne mı mafi.
+
+OTS: [Your prediction here]"
+115	ebu̱ bi gäi habu̱ mi to̱ge ebu̱ bi yopa ma ha ra hnini ra Cuetaxtlan,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ bi gäi habu̱ mi to̱ge ebu̱ bi yopa ma ha ra hnini ra Cuetaxtlan,
+
+OTS: [Your prediction here]"
+116	ge'a ra mu̱di ra thuhu ra Hernando, ra nge'a njabu̱ mra thuhu ra takjä ra Cortés nehe njabu̱ mra thuhu ra ndä católico ne ra ku ra Cohuanacotzin bi thutuabi ra pedro po ra Pedro Alvarado ra nge'a ra takjä,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ge'a ra mu̱di ra thuhu ra Hernando, ra nge'a njabu̱ mra thuhu ra takjä ra Cortés nehe njabu̱ mra thuhu ra ndä católico ne ra ku ra Cohuanacotzin bi thutuabi ra pedro po ra Pedro Alvarado ra nge'a ra takjä,
+
+OTS: [Your prediction here]"
+117	ma n'a mi b'ai nuni teotletso, habu̱ ra ñ'u̱ pa manjuäntho pa da zo̱ni nuni ra peñón (Tepetzinco).	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ma n'a mi b'ai nuni teotletso, habu̱ ra ñ'u̱ pa manjuäntho pa da zo̱ni nuni ra peñón (Tepetzinco).
+
+OTS: [Your prediction here]"
+118	"mi tso̱ho̱ getbu̱ ra fu̱nga t'o̱ho̱, habu̱ mi thutuabi ""tajón ra nxu̱ni, njabu̱ bi hutuabi ya ndeznä ya b'e̱hnanoya bi pe̱hni ra ts'e̱y'e̱hmu, mi gu̱t'a ra ñ'u ra Tzihuacpopocatzin, bi bo̱nga ha ra ñ'u."	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi tso̱ho̱ getbu̱ ra fu̱nga t'o̱ho̱, habu̱ mi thutuabi ""tajón ra nxu̱ni, njabu̱ bi hutuabi ya ndeznä ya b'e̱hnanoya bi pe̱hni ra ts'e̱y'e̱hmu, mi gu̱t'a ra ñ'u ra Tzihuacpopocatzin, bi bo̱nga ha ra ñ'u.
+
+OTS: [Your prediction here]"
+119	mra ku ra Cacamatzin mra bo̱nahmu nuni Tetzcoco mri ñ'oui va jä'i mi y'o mpaha.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mra ku ra Cacamatzin mra bo̱nahmu nuni Tetzcoco mri ñ'oui va jä'i mi y'o mpaha.
+
+OTS: [Your prediction here]"
+120	n'a ra nto̱de dega chalchihuite, xi m'et'e dega ze̱ka do, nehe mi pe̱tsi n'a ra tsant'i de ga k'astaboja.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: n'a ra nto̱de dega chalchihuite, xi m'et'e dega ze̱ka do, nehe mi pe̱tsi n'a ra tsant'i de ga k'astaboja.
+
+OTS: [Your prediction here]"
+121	ne ndunthi ya ambetz'ihuay ne mar'a hoga do mi pe̱tsi ra mu'ui:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne ndunthi ya ambetz'ihuay ne mar'a hoga do mi pe̱tsi ra mu'ui:
+
+OTS: [Your prediction here]"
+122	nehe n'a ya the̱sthi dega mboťahuaido.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nehe n'a ya the̱sthi dega mboťahuaido.
+
+OTS: [Your prediction here]"
+123	nuna bi o̱t'a ra ntso̱m'i ra nge'a nehe nuya ya b'e̱datsi bi tsini ko ra Cortés ne ra Cohuanacotzin ne ra ixtlilxóchitl xki nsofo pa ra ixtlilxóchitl da gu̱ka ya jä'i ge mi zu ya hyodi, njabu̱ mi pe̱hna ajuä da t'o̱t'e.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna bi o̱t'a ra ntso̱m'i ra nge'a nehe nuya ya b'e̱datsi bi tsini ko ra Cortés ne ra Cohuanacotzin ne ra ixtlilxóchitl xki nsofo pa ra ixtlilxóchitl da gu̱ka ya jä'i ge mi zu ya hyodi, njabu̱ mi pe̱hna ajuä da t'o̱t'e.
+
+OTS: [Your prediction here]"
+124	nuna nt'o̱t'e bi nthandi xa nts'ogi njabu̱ bri thutuabi, bi ena ge mra nzu̱te ko ma m'u̱hai ra nzu̱te ne mi thutsuabi ko ya mpe̱bi dega mabagì, habu̱ hmä ge n'a di ge'u̱ bi y'e̱nga n'a ra do, ko nge'a bi hyo, nu'u̱ mar'a ya b'e̱go ge mä ge nu'u̱ se̱he̱ ya ñämfo̱ bi hyo bi mu̱tu'a n'a ra mahuai ha ri ngati bi mu̱tuabi n'a ra nzu̱ni.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna nt'o̱t'e bi nthandi xa nts'ogi njabu̱ bri thutuabi, bi ena ge mra nzu̱te ko ma m'u̱hai ra nzu̱te ne mi thutsuabi ko ya mpe̱bi dega mabagì, habu̱ hmä ge n'a di ge'u̱ bi y'e̱nga n'a ra do, ko nge'a bi hyo, nu'u̱ mar'a ya b'e̱go ge mä ge nu'u̱ se̱he̱ ya ñämfo̱ bi hyo bi mu̱tu'a n'a ra mahuai ha ri ngati bi mu̱tuabi n'a ra nzu̱ni.
+
+OTS: [Your prediction here]"
+125	ra Cuauhtémoc, Tlacotzin, ra Cihuacóatl, Oquiztzin, Panitzin, Motelhuihtzin; nuna bi sofo ra Cortés nuni Coyoacan, nu'u̱ to'o mi pädi yoho ya hñäki ngu'a ra jerónimo aguilar ra malintzin.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra Cuauhtémoc, Tlacotzin, ra Cihuacóatl, Oquiztzin, Panitzin, Motelhuihtzin; nuna bi sofo ra Cortés nuni Coyoacan, nu'u̱ to'o mi pädi yoho ya hñäki ngu'a ra jerónimo aguilar ra malintzin.
+
+OTS: [Your prediction here]"
+126	t'ena ge ya macehual [ya jä'i b'u̱i ha ra hyoya]	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: t'ena ge ya macehual [ya jä'i b'u̱i ha ra hyoya]
+
+OTS: [Your prediction here]"
+127	"xki thokuabi nuya hotho ts'ints'u̱ mra thuhu ra ""tlauhquecho"" ne “tzinitzcan zacuan"","	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xki thokuabi nuya hotho ts'ints'u̱ mra thuhu ra ""tlauhquecho"" ne “tzinitzcan zacuan"",
+
+OTS: [Your prediction here]"
+128	-¿te be'a gi mä nu'i Cihuacóatl?	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -¿te be'a gi mä nu'i Cihuacóatl?
+
+OTS: [Your prediction here]"
+129	bi k'ahni ko ya dänga ñuni nzafi ne bi thetse ko ya makahuai nuya otomi geb'u̱ bi japi bi b'e̱di, bi mä nuyu̱:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi k'ahni ko ya dänga ñuni nzafi ne bi thetse ko ya makahuai nuya otomi geb'u̱ bi japi bi b'e̱di, bi mä nuyu̱:
+
+OTS: [Your prediction here]"
+130	da thuts'i ya njot'ihñä ( )	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: da thuts'i ya njot'ihñä ( )
+
+OTS: [Your prediction here]"
+131	da umbabihe te da zi, da japabihe ndunthi ma zu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: da umbabihe te da zi, da japabihe ndunthi ma zu.
+
+OTS: [Your prediction here]"
+132	ebu̱ bi mä nuna b'e̱fi xa thoki xahño bi johya ra ts'e̱y'e̱hmu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ebu̱ bi mä nuna b'e̱fi xa thoki xahño bi johya ra ts'e̱y'e̱hmu.
+
+OTS: [Your prediction here]"
+133	"fernando alva ixtlilxóchitl, xiii njändahmä ""ra ñ'ehe ya ñämfo̱ ne ra mu̱di ra hoga ts'ofo ra evangelio."""	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: fernando alva ixtlilxóchitl, xiii njändahmä ""ra ñ'ehe ya ñämfo̱ ne ra mu̱di ra hoga ts'ofo ra evangelio.""
+
+OTS: [Your prediction here]"
+134	ga juatihu̱ nu'a huts'i njani, ya ts'ojä'i, ra carranza, ge xa o̱t'a ya ts'okuate pa gekagihu̱; ga o̱t'e da nja ra ts'e̱di ma munts' ne njabu̱ ga tsu̱dihu̱ da nja nu'a ra hoga tsu̱tui, da nja ra hai, ra hñegi ne ra hoga ts'u̱tui;	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ga juatihu̱ nu'a huts'i njani, ya ts'ojä'i, ra carranza, ge xa o̱t'a ya ts'okuate pa gekagihu̱; ga o̱t'e da nja ra ts'e̱di ma munts' ne njabu̱ ga tsu̱dihu̱ da nja nu'a ra hoga tsu̱tui, da nja ra hai, ra hñegi ne ra hoga ts'u̱tui;
+
+OTS: [Your prediction here]"
+135	gatho ya hyoyajä'i mi b'u̱i ha ra hnini bi handi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: gatho ya hyoyajä'i mi b'u̱i ha ra hnini bi handi.
+
+OTS: [Your prediction here]"
+136	ha bi häni ra ñ'udi, ma jä'ihu̱ bi ent'i gatho mahye̱gi nuya nzu̱te	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha bi häni ra ñ'udi, ma jä'ihu̱ bi ent'i gatho mahye̱gi nuya nzu̱te
+
+OTS: [Your prediction here]"
+137	ha n'aa nza̱tho xudi ra pale berto, bi bo̱ni nda hyonga te nda nzimxidi ngetho nda zi ya hme hyaxtho mi u̱xa ya u, ua ngu mi nzäi mi nkahui yá hme nuya chuju̱ xa hogi ha nuya 'bomuha̱i nts'ät'i, nt'o̱kuä;	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha n'aa nza̱tho xudi ra pale berto, bi bo̱ni nda hyonga te nda nzimxidi ngetho nda zi ya hme hyaxtho mi u̱xa ya u, ua ngu mi nzäi mi nkahui yá hme nuya chuju̱ xa hogi ha nuya 'bomuha̱i nts'ät'i, nt'o̱kuä;
+
+OTS: [Your prediction here]"
+138	ha nubia di ndäki, di ndändiñähmu, di ma ga ts'u̱tsa'i ri y'e, ga ndäne'i ra nge'a nu'a'i ma makjahe, ra bartolomé lópez, nub'u̱ mi njuäni ma b'e̱hña inbi njuäni ha nubu̱ mi xaxi pa da o̱t'a ya tso̱mfen	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha nubia di ndäki, di ndändiñähmu, di ma ga ts'u̱tsa'i ri y'e, ga ndäne'i ra nge'a nu'a'i ma makjahe, ra bartolomé lópez, nub'u̱ mi njuäni ma b'e̱hña inbi njuäni ha nubu̱ mi xaxi pa da o̱t'a ya tso̱mfen
+
+OTS: [Your prediction here]"
+139	ha ya t'u̱ka ze̱ki thuts'i n'a tu̱kitho nuna thogi ge bi huxa ra fernando alva ixtlilxóchitl, nu'a b'e̱tsi ra xiiii njondahmä.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha ya t'u̱ka ze̱ki thuts'i n'a tu̱kitho nuna thogi ge bi huxa ra fernando alva ixtlilxóchitl, nu'a b'e̱tsi ra xiiii njondahmä.
+
+OTS: [Your prediction here]"
+140	habu̱ ga ju̱he nuyu̱ (ya tenochcas) te gi honihu̱?	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: habu̱ ga ju̱he nuyu̱ (ya tenochcas) te gi honihu̱?
+
+OTS: [Your prediction here]"
+141	ham'u̱ gatho ya juän'ahmä ge nuua xa ze̱ti ri ñ'ehe dige'a ya noya ya mu̱dimehai ha ra hñä ya ndeznä, nuna thuhu ri uni inga se̱he̱ ra n'atsanoya pa da fädi ra hñämfo̱, ingi ri me̱udi dige'a ra hmä fu̱oti dige'a nuna ra hñäki ra netzahualcoyotl. ne ra cuauhtémoc.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ham'u̱ gatho ya juän'ahmä ge nuua xa ze̱ti ri ñ'ehe dige'a ya noya ya mu̱dimehai ha ra hñä ya ndeznä, nuna thuhu ri uni inga se̱he̱ ra n'atsanoya pa da fädi ra hñämfo̱, ingi ri me̱udi dige'a ra hmä fu̱oti dige'a nuna ra hñäki ra netzahualcoyotl. ne ra cuauhtémoc.
+
+OTS: [Your prediction here]"
+142	mi hneki ngu ma jä'ihu̱ ngabu̱ mri hneki.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi hneki ngu ma jä'ihu̱ ngabu̱ mri hneki.
+
+OTS: [Your prediction here]"
+143	ndunthi bri johya, bri thuxpabi gatho nu'a mi o̱t'abi ra b'edi, ko nge'u̱ bi m'u̱i ne mi t'umbabi ya t'ixu:	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ndunthi bri johya, bri thuxpabi gatho nu'a mi o̱t'abi ra b'edi, ko nge'u̱ bi m'u̱i ne mi t'umbabi ya t'ixu:
+
+OTS: [Your prediction here]"
+144	ngu mra me̱ti, nu'a r'a hyodi, habu mi y'o, n'a ngu n'a mi johya mi mfe̱m'a xinxi xi mi johya ya ndäte, mi thede n'a ngu n'a mi hñu̱fi ne mi fe̱m'a ya xinxi: xi mi b'u̱i mpaha.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ngu mra me̱ti, nu'a r'a hyodi, habu mi y'o, n'a ngu n'a mi johya mi mfe̱m'a xinxi xi mi johya ya ndäte, mi thede n'a ngu n'a mi hñu̱fi ne mi fe̱m'a ya xinxi: xi mi b'u̱i mpaha.
+
+OTS: [Your prediction here]"
+145	njabu̱ ri ñ'ehe ya je̱ya inda m'e̱di, inda mpumfri, ga nzäi ga pe̱tsi nugagihu̱ ha ma mfenihu̱, ga pe̱tsi nugagihu̱, ra bätsi dige'u̱, ya b'e̱to, ya ntsaniku, ya mbänga b'e̱to ne to'o dra ñ'epu̱, to'o mahye̱gigihu̱, ma jihu̱, ya ku̱hu̱.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: njabu̱ ri ñ'ehe ya je̱ya inda m'e̱di, inda mpumfri, ga nzäi ga pe̱tsi nugagihu̱ ha ma mfenihu̱, ga pe̱tsi nugagihu̱, ra bätsi dige'u̱, ya b'e̱to, ya ntsaniku, ya mbänga b'e̱to ne to'o dra ñ'epu̱, to'o mahye̱gigihu̱, ma jihu̱, ya ku̱hu̱.
+
+OTS: [Your prediction here]"
+146	nu xä oth'u̱, ma gä ñ'jähu̱	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nu xä oth'u̱, ma gä ñ'jähu̱
+
+OTS: [Your prediction here]"
+147	nuga̱ xi di ne'i, hindi pädi hanja...	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuga̱ xi di ne'i, hindi pädi hanja...
+
+OTS: [Your prediction here]"
+148	num'u̱ di johyahu̱, nkuehu̱, nts'o̱mihu̱, tsuhu ne pa da t'o̱xkähu̱ di hohñu̱ nu ya nt'u̱i xi di 'yoohu̱ (¡!). nuya da nt'ot'i ko ra dänt'ot'í	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: num'u̱ di johyahu̱, nkuehu̱, nts'o̱mihu̱, tsuhu ne pa da t'o̱xkähu̱ di hohñu̱ nu ya nt'u̱i xi di 'yoohu̱ (¡!). nuya da nt'ot'i ko ra dänt'ot'í
+
+OTS: [Your prediction here]"
+149	nuna bi johya ha ra mabagi,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuna bi johya ha ra mabagi,
+
+OTS: [Your prediction here]"
+150	nuya hñu o gohoya pa bi b'u̱i nubu̱ bi xitsuabi ra jäpadehe ndunthi ya jä'i, ngu xa t'ena.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuya hñu o gohoya pa bi b'u̱i nubu̱ bi xitsuabi ra jäpadehe ndunthi ya jä'i, ngu xa t'ena.
+
+OTS: [Your prediction here]"
+151	nuya tsat'io mi b'et'o, mi gu̱t'a ra ñ'u, mi teni, ya xiñu mi ju̱ts'i pa mañä, xi mi pähä gatho mi handi mi nest'ihi: mi tu̱ta ya jihni	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nuya tsat'io mi b'et'o, mi gu̱t'a ra ñ'u, mi teni, ya xiñu mi ju̱ts'i pa mañä, xi mi pähä gatho mi handi mi nest'ihi: mi tu̱ta ya jihni
+
+OTS: [Your prediction here]"
+152	pe, nu'i ndada nu'i ma t'ek'ei ra makja, nub'u̱ nu'i ingi zugagihe, ¿hanja, nuua, ra hyo di ge'a, ga tsogi nubu̱ [nu'a ma b'e̱hña]?	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pe, nu'i ndada nu'i ma t'ek'ei ra makja, nub'u̱ nu'i ingi zugagihe, ¿hanja, nuua, ra hyo di ge'a, ga tsogi nubu̱ [nu'a ma b'e̱hña]?
+
+OTS: [Your prediction here]"
+153	r'a ya jä'i mi b'u̱i ha ra ngumi ja nunu ha ra hnini ri manjuäntho pa da tsoni nubu̱ ra amáxac,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: r'a ya jä'i mi b'u̱i ha ra ngumi ja nunu ha ra hnini ri manjuäntho pa da tsoni nubu̱ ra amáxac,
+
+OTS: [Your prediction here]"
+154	ra nge'a di o̱t'a nuna noya ra ts'u̱tui ne gatho to'o da guat'a ha ma hyohe, nu'u̱ to'o da ne, da me̱tsi n'a ra hoga m'u̱i ne da m'u̱i manjuänthä. ha nubu̱ xa mabu̱ ma noya ge di pe̱tsi ra tsa, dega hoga jä'i ne dega hogat'o̱t'antuhni	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nge'a di o̱t'a nuna noya ra ts'u̱tui ne gatho to'o da guat'a ha ma hyohe, nu'u̱ to'o da ne, da me̱tsi n'a ra hoga m'u̱i ne da m'u̱i manjuänthä. ha nubu̱ xa mabu̱ ma noya ge di pe̱tsi ra tsa, dega hoga jä'i ne dega hogat'o̱t'antuhni
+
+OTS: [Your prediction here]"
+155	ra ngehna nuna pa bi ma n'a ra ñ'u manjuäntho.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra ngehna nuna pa bi ma n'a ra ñ'u manjuäntho.
+
+OTS: [Your prediction here]"
+156	ra nhñu ne ra ngästsi ra b'ist'ofo di huts'ihu̱ ha nuna ze̱ki b'ist'ofo, ri ñ'ehe ra vii njondahmä ra chimalpain,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nhñu ne ra ngästsi ra b'ist'ofo di huts'ihu̱ ha nuna ze̱ki b'ist'ofo, ri ñ'ehe ra vii njondahmä ra chimalpain,
+
+OTS: [Your prediction here]"
+157	ra nthädi ra cuitlahuacatzin bi ena ge ina da o̱t'e nuya bi b'e̱pabi ya nso̱ho̱jä'i,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nthädi ra cuitlahuacatzin bi ena ge ina da o̱t'e nuya bi b'e̱pabi ya nso̱ho̱jä'i,
+
+OTS: [Your prediction here]"
+158	ra nyoho nu'a mi zu ra tepoztlan; ra nhñu ra me tizatlan, ra njoho mi ñ'ehe nuni huehuetlan ne ra nku̱ta mra dänga mictlan.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ra nyoho nu'a mi zu ra tepoztlan; ra nhñu ra me tizatlan, ra njoho mi ñ'ehe nuni huehuetlan ne ra nku̱ta mra dänga mictlan.
+
+OTS: [Your prediction here]"
+159	ri ñ'udi xahño nubia hanja beni ya metlaxcala bi do̱m'i mpaha nuya nso̱ho̱ jä'i.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ri ñ'udi xahño nubia hanja beni ya metlaxcala bi do̱m'i mpaha nuya nso̱ho̱ jä'i.
+
+OTS: [Your prediction here]"
+160	t'ena ge inbi unga mfädi pa gatho ya jä'i mi ñ'oui, ge nuna ndada ra marqués da ñ'ehe dra hmu ha ma haihe, da ja me̱ti nu'a di pe̱tsihe nehe dra jakagihe ga mpe̱fihe ra hai ge bi umbabi o bi hänbabi ya hoga hai ya n'añ'o hnini.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: t'ena ge inbi unga mfädi pa gatho ya jä'i mi ñ'oui, ge nuna ndada ra marqués da ñ'ehe dra hmu ha ma haihe, da ja me̱ti nu'a di pe̱tsihe nehe dra jakagihe ga mpe̱fihe ra hai ge bi umbabi o bi hänbabi ya hoga hai ya n'añ'o hnini.
+
+OTS: [Your prediction here]"
+161	xi mi taxki ra ñ'u, imbi tsa da r'anga n'a, ho̱nse̱he̱ mi taxka n'a ha ra bo̱hai. ya y'ofadi mi ju̱t'atho.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xi mi taxki ra ñ'u, imbi tsa da r'anga n'a, ho̱nse̱he̱ mi taxka n'a ha ra bo̱hai. ya y'ofadi mi ju̱t'atho.
+
+OTS: [Your prediction here]"
+162	ya dänga mfu̱nga bo̱jä bi ntho, bi kot'i ko ya mahjuai, mi zu̱m'i nehe ko ya t'e̱nga ts'u̱t'abo̱ja.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya dänga mfu̱nga bo̱jä bi ntho, bi kot'i ko ya mahjuai, mi zu̱m'i nehe ko ya t'e̱nga ts'u̱t'abo̱ja.
+
+OTS: [Your prediction here]"
+163	ya r'atsanoya ra sahagún mi mä hanja mi yopa tsini. ya ndeznä bi nkohi inda ñ'udi. mi hatatho pa bi mu̱di ra ntuhni	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya r'atsanoya ra sahagún mi mä hanja mi yopa tsini. ya ndeznä bi nkohi inda ñ'udi. mi hatatho pa bi mu̱di ra ntuhni
+
+OTS: [Your prediction here]"
+164	ya zi b'e̱hña mi ägi ha ya b'a ne ha ya ngo̱de, nuya ñ'o̱ho̱ mbo ha ya ne, ha ya njom'ahudi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya zi b'e̱hña mi ägi ha ya b'a ne ha ya ngo̱de, nuya ñ'o̱ho̱ mbo ha ya ne, ha ya njom'ahudi.
+
+OTS: [Your prediction here]"
+165	bi boxro xi 'be̱ts'ina, bido'u̱ ro 'yu̱ni 'na, xi bi bo̱x ro hjua 'na, bido'u̱ ro ts'ii 'na, xi bo̱xro ts'äre 'na. ge'bu̱ go min pu̱n doja 'na.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi boxro xi 'be̱ts'ina, bido'u̱ ro 'yu̱ni 'na, xi bi bo̱x ro hjua 'na, bido'u̱ ro ts'ii 'na, xi bo̱xro ts'äre 'na. ge'bu̱ go min pu̱n doja 'na.
+
+OTS: [Your prediction here]"
+166	bi ma manjuäntho habu̱ mi b'u̱i ra ts'e̱y'e̱hmu bi xipabi;	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi ma manjuäntho habu̱ mi b'u̱i ra ts'e̱y'e̱hmu bi xipabi;
+
+OTS: [Your prediction here]"
+167	bri juahni po nuya dra hmu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bri juahni po nuya dra hmu.
+
+OTS: [Your prediction here]"
+168	di to̱m'ihe ra ñ'ethi pa nugagihe, n'a ra pa ngu ma n'a ra pa thogi nekagihe di huadihe ra nge'a indi tse̱tihe nuna b'u̱i t'o̱t'e ko ngekagihe man'año ya ntho, t'e̱nts'igihe thi ma haihe ma me̱tihe, ju̱kagihe ga mpe̱fihe ndunthi, b'e̱kagihe ga jut'ihe xdunthi ya boja, n'a ngu n'a ra pa nuna njut'i di o̱t'ehe man'a te ma thaihe di tuhe.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: di to̱m'ihe ra ñ'ethi pa nugagihe, n'a ra pa ngu ma n'a ra pa thogi nekagihe di huadihe ra nge'a indi tse̱tihe nuna b'u̱i t'o̱t'e ko ngekagihe man'año ya ntho, t'e̱nts'igihe thi ma haihe ma me̱tihe, ju̱kagihe ga mpe̱fihe ndunthi, b'e̱kagihe ga jut'ihe xdunthi ya boja, n'a ngu n'a ra pa nuna njut'i di o̱t'ehe man'a te ma thaihe di tuhe.
+
+OTS: [Your prediction here]"
+169	gatho nuna hai ha nuna r'ayo ximhai njabu̱ bi thutuabi nuya nso̱ho̱jä'i inbi tsa bi thutuabi man'a ra thuhu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: gatho nuna hai ha nuna r'ayo ximhai njabu̱ bi thutuabi nuya nso̱ho̱jä'i inbi tsa bi thutuabi man'a ra thuhu.
+
+OTS: [Your prediction here]"
+170	ha mi tso nde, bi mu̱di bi nja n'a ra hneki ngu njagihu̱ dega jä'i, bi t'ot'e ra b'ai ngu dega jä'i,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ha mi tso nde, bi mu̱di bi nja n'a ra hneki ngu njagihu̱ dega jä'i, bi t'ot'e ra b'ai ngu dega jä'i,
+
+OTS: [Your prediction here]"
+171	ma bo̱nahmu'ihe: nuna b'e̱fi ga tsokagihe sta juatihe gatho: gi nuti nuua, xa hño bo̱nahmu.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ma bo̱nahmu'ihe: nuna b'e̱fi ga tsokagihe sta juatihe gatho: gi nuti nuua, xa hño bo̱nahmu.
+
+OTS: [Your prediction here]"
+172	mi mä dega ts'e̱dira hñä tso̱pu da ts'o̱ho̱bu nuya nzo̱ho̱jä'i ga handihu̱ te ma ts'e̱di pe̱tsi, ra nge'a ma ajuä ra quetzalcohuatl b'u̱i nuua ko ngekagihu̱,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: mi mä dega ts'e̱dira hñä tso̱pu da ts'o̱ho̱bu nuya nzo̱ho̱jä'i ga handihu̱ te ma ts'e̱di pe̱tsi, ra nge'a ma ajuä ra quetzalcohuatl b'u̱i nuua ko ngekagihu̱,
+
+OTS: [Your prediction here]"
+173	ne ya nt'u̱i, hanja di thuts'i ya nt'ofo, njap'u̱ nehe mä 'ra ya mpeu̱i da fats'i di nt'ot'i ra hñähñu	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ne ya nt'u̱i, hanja di thuts'i ya nt'ofo, njap'u̱ nehe mä 'ra ya mpeu̱i da fats'i di nt'ot'i ra hñähñu
+
+OTS: [Your prediction here]"
+174	nub'u̱ nu'i ingi japi da bo̱nga nu'a ra makja ha nu'a ra hnini, ¿hanja ra yotui, ga tso̱gi nubu̱ ma b'e̱hña? o̱t'a r'ato ya je̱ya bi mu̱di [ra makja ra bartolomé lópez]	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nub'u̱ nu'i ingi japi da bo̱nga nu'a ra makja ha nu'a ra hnini, ¿hanja ra yotui, ga tso̱gi nubu̱ ma b'e̱hña? o̱t'a r'ato ya je̱ya bi mu̱di [ra makja ra bartolomé lópez]
+
+OTS: [Your prediction here]"
+175	pa ga b'u̱i mpaha ne ga o̱t'e n'a ra njondahmä gatho nu'a ga handi.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: pa ga b'u̱i mpaha ne ga o̱t'e n'a ra njondahmä gatho nu'a ga handi.
+
+OTS: [Your prediction here]"
+176	r'a nuna mi nthandi ngu nu'a ma thänjuahu̱ (ychtlilmatli), xi mra nts'o, mi kuet'e ha ya ngo̱,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: r'a nuna mi nthandi ngu nu'a ma thänjuahu̱ (ychtlilmatli), xi mra nts'o, mi kuet'e ha ya ngo̱,
+
+OTS: [Your prediction here]"
+177	xa zägi mpaha, nub'u̱ xa njabu̱ xa japabi ma zu ne inte xa t'o̱tuabi nub'u̱ inda japi xa po̱ho̱ bi ya kue̱ ra nge'a ya jä'i xi mra no̱t'e ne mra hyotejä'i,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: xa zägi mpaha, nub'u̱ xa njabu̱ xa japabi ma zu ne inte xa t'o̱tuabi nub'u̱ inda japi xa po̱ho̱ bi ya kue̱ ra nge'a ya jä'i xi mra no̱t'e ne mra hyotejä'i,
+
+OTS: [Your prediction here]"
+178	y'o, ri ma ne gi xipabihu̱ ya metlaxcala ge ma r'a ya me̱ti jä'i ne ri ajuähu̱, ge nu'a ga mä ge xa ehe nuua ma haihu̱, ge di umbabihe ma nthädihe.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: y'o, ri ma ne gi xipabihu̱ ya metlaxcala ge ma r'a ya me̱ti jä'i ne ri ajuähu̱, ge nu'a ga mä ge xa ehe nuua ma haihu̱, ge di umbabihe ma nthädihe.
+
+OTS: [Your prediction here]"
+179	¿te da o̱t'e ma jä'ihu̱ sta b'e̱dihu̱?	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ¿te da o̱t'e ma jä'ihu̱ sta b'e̱dihu̱?
+
+OTS: [Your prediction here]"
+180	-da ts'iua:... ri ñ'ehe ge'a ma njueih'u̱. da o̱t'ehe ya ñ'o̱te ko ya he̱m'i, ya ñ'o̱t'ehe ko ya ntuts'i. da o̱ts'e̱ ra b'e̱na noya.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -da ts'iua:... ri ñ'ehe ge'a ma njueih'u̱. da o̱t'ehe ya ñ'o̱te ko ya he̱m'i, ya ñ'o̱t'ehe ko ya ntuts'i. da o̱ts'e̱ ra b'e̱na noya.
+
+OTS: [Your prediction here]"
+181	-dom'i ma ajuähu̱ ge inda yu̱t'a ha ma nguhu̱ nuhu̱ to'o e̱nts'i pa thi ne da hokuabi ra honanhyo nub'u̱ sta ne da hyoki ya inda za.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -dom'i ma ajuähu̱ ge inda yu̱t'a ha ma nguhu̱ nuhu̱ to'o e̱nts'i pa thi ne da hokuabi ra honanhyo nub'u̱ sta ne da hyoki ya inda za.
+
+OTS: [Your prediction here]"
+182	-o̱t'a ra mäte gi o̱dehu̱, ja gi b'ai nuuahu̱. mont'a ya ngo ajuä; ri juat'i ra ngo ga tsunda ma ajuähe.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -o̱t'a ra mäte gi o̱dehu̱, ja gi b'ai nuuahu̱. mont'a ya ngo ajuä; ri juat'i ra ngo ga tsunda ma ajuähe.
+
+OTS: [Your prediction here]"
+183	-xa hño, di b'u̱ihe njamädihe.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -xa hño, di b'u̱ihe njamädihe.
+
+OTS: [Your prediction here]"
+184	-¿nguande njabu̱ ga mäu gra juähu̱?	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -¿nguande njabu̱ ga mäu gra juähu̱?
+
+OTS: [Your prediction here]"
+185	-ñ'emabagi, ya gabida, ya jä'ihu̱ gi pädi ra ntuni ra mem'onda ba ehehu̱ ga te̱nihu̱ma nzu̱tehu̱. ko ya mätsa mi te̱he̱, ko ya bu̱'bai ko ngatho ra ts'e̱di mi te̱he̱ ra ñ'u.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: -ñ'emabagi, ya gabida, ya jä'ihu̱ gi pädi ra ntuni ra mem'onda ba ehehu̱ ga te̱nihu̱ma nzu̱tehu̱. ko ya mätsa mi te̱he̱, ko ya bu̱'bai ko ngatho ra ts'e̱di mi te̱he̱ ra ñ'u.
+
+OTS: [Your prediction here]"
+186	bi tse̱ti nuna ngot'i ra m'onda, ngu pede ra dänga b'ede, ya k'oi ne ya njändahmä, ngu nu'a ra hmä ra alonso axayaca, goho n'ate ma pa bi nzo̱t'e nuna pa.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi tse̱ti nuna ngot'i ra m'onda, ngu pede ra dänga b'ede, ya k'oi ne ya njändahmä, ngu nu'a ra hmä ra alonso axayaca, goho n'ate ma pa bi nzo̱t'e nuna pa.
+
+OTS: [Your prediction here]"
+187	into y'o manjuäntho, into pa ri nektho.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: into y'o manjuäntho, into pa ri nektho.
+
+OTS: [Your prediction here]"
+188	nub'u̱ ndi umbabihe ma njut'ihe xki nzäi ndi da'ihe, mi adi n'a tu̱ki nehe nub'u̱ ndi unihe ya k'astaboja mi häni made n'a tu̱ki [...]	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: nub'u̱ ndi umbabihe ma njut'ihe xki nzäi ndi da'ihe, mi adi n'a tu̱ki nehe nub'u̱ ndi unihe ya k'astaboja mi häni made n'a tu̱ki [...]
+
+OTS: [Your prediction here]"
+189	ya miñ'o ko ngehna hmä ri johya,	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: ya miñ'o ko ngehna hmä ri johya,
+
+OTS: [Your prediction here]"
+190	bi tso̱hso̱ ra ngo ma ajuähu̱: nubia da fu̱di da guadi ra r'e̱t'a ra pa.	"Predict the OTS orthographic standardization (State of Mexico Otomi) for the following Otomi sentence written in the INALI standard (please return only the normalized sentences, no explanations). Note that some loanwords retain their original orthography, and certain linguistic phenomena may affect the transformations.
+
+INALI: bi tso̱hso̱ ra ngo ma ajuähu̱: nubia da fu̱di da guadi ra r'e̱t'a ra pa.
+
+OTS: [Your prediction here]"

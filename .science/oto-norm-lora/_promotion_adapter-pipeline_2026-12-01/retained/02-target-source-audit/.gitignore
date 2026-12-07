@@ -1,0 +1,2 @@
+# No heavy outputs expected in this probe; everything stays committed.
+# (Rule: gitignore any file above the 5 MB threshold in SETUP.md.)

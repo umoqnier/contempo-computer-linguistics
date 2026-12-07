@@ -1,0 +1,26 @@
+=== (A) memorization: greedy replay of 150 training prompts/direction (seed 0 adapter)
+  OTS->INALI: sampled 150 of 3802 non-identity training rows (stride 25)
+  OTS+OTQ->INALI: sampled 150 of 4128 non-identity training rows (stride 27)
+  OTS->OTQ: sampled 150 of 3847 non-identity training rows (stride 25)
+  INALI->OTS: sampled 150 of 3802 non-identity training rows (stride 25)
+  OTQ->OTS: sampled 150 of 3847 non-identity training rows (stride 25)
+  ots->inali: exact agreement with trained target: 150/150 = 100.0%
+  ots+otq->inali: exact agreement with trained target: 149/150 = 99.3%
+    miss: pred="n'dan di ge'bu̱ ma ya 'bu̱na, bin 'bu̱'ä nda 'ya t'u̱hni ge me na ndo̱ dän h'yeina. ju̱äntho hapu nande däbana, ge'bu na ts'i xä naxu̱una ju̱äntho hina n'de'na. nats'i xä huähi hina xingä geä'na, nat'et'nä 'yaiike t'ä hina n'de'na. hu̱nt'ä na 'yonajä 'na, napa na'yo 'bu däpona, e rok'tä buza 'na. ju̱äntho naëspä u 'ro ta 'na. xi nanja 'bubin 'pu'ni 'na, bin vyut'"
+          tgt="n'dan di ge'bu̱ ma ya 'bu̱na, bin 'bu̱'ä nda 'ya t'u̱hni ge me na ndo̱ dän h'yeina. ju̱äntho hapu nande däbana, ge'bu na ts'i xä naxu̱una ju̱äntho hina n'de'na. nats'i xä huähi hina xingä geä'na, nat'et'nä 'yaiike t'ä hina n'de'na. hu̱nt'ä na 'yonajä 'na, napa na'yo 'bu däpona, e rok'tä buza 'na. ju̱äntho naëspä u 'ro ta 'na. xi nanja 'bubin 'pu'ni 'na, bin vyut'äxä vatsa 'na,"
+  ots->otq: exact agreement with trained target: 150/150 = 100.0%
+  inali->ots: exact agreement with trained target: 150/150 = 100.0%
+  otq->ots: exact agreement with trained target: 150/150 = 100.0%
+=== (B) test-side exactness: adapter prediction == gold (keyed), by direction and seed
+  ots->inali: seed0: 123/191 = 64.4% | seed1: 126/191 = 66.0% | seed2: 130/191 = 68.1%
+  ots+otq->inali: seed0: 152/191 = 79.6% | seed1: 151/191 = 79.1% | seed2: 154/191 = 80.6%
+  ots->otq: seed0: 106/191 = 55.5% | seed1: 111/191 = 58.1% | seed2: 115/191 = 60.2%
+  inali->ots: seed0: 93/191 = 48.7% | seed1: 92/191 = 48.2% | seed2: 94/191 = 49.2%
+  otq->ots: seed0: 93/191 = 48.7% | seed1: 92/191 = 48.2% | seed2: 95/191 = 49.7%
+=== (C) teacher fidelity on the test set: local elotl FST vs gold vs adapter (seed 0)
+  ots->inali: local FST WER here 20.27; FST==gold exact 8/191 = 4.2%; adapter==FST exact 12/191 = 6.3%
+  ots+otq->inali: local FST WER here 10.78; FST==gold exact 65/191 = 34.0%; adapter==FST exact 70/191 = 36.6%
+  ots->otq: local FST WER here 20.97; FST==gold exact 8/191 = 4.2%; adapter==FST exact 12/191 = 6.3%
+  inali->ots: local FST WER here 6.08; FST==gold exact 72/191 = 37.7%; adapter==FST exact 92/191 = 48.2%
+  otq->ots: local FST WER here 6.08; FST==gold exact 72/191 = 37.7%; adapter==FST exact 92/191 = 48.2%
+=== (A-summary) train exact agreement overall: 749/750

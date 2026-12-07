@@ -1,0 +1,29 @@
+{
+  "model": "unsloth/Qwen3.5-0.8B",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "peft": "0.22.0",
+  "cuda": "13.0",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_new_tokens": 256,
+  "batch_size": 32,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "systems": [
+    "base",
+    "seed0",
+    "seed1",
+    "seed2"
+  ],
+  "modes": [
+    "completion",
+    "chat"
+  ],
+  "setting": "zero-shot"
+}

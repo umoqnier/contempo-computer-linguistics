@@ -1,0 +1,35 @@
+scope	key	metric	value
+corpus	tsunkua.csv	n_otomi_rows	4923
+corpus	tsunkua.csv	n_dropped_excluded_or_dup	276
+corpus	tsunkua.csv	n_surviving_texts	4647
+pairs	OTS->INALI	n_rows	4647
+pairs	OTS->INALI	pct_nonidentity	81.81622552184204
+pairs	OTS->INALI	n_distinct	4647
+pairs	OTS->INALI	gate_1000_nonidentity	PASS
+pairs	OTS->INALI	n_nonidentity	3802
+pairs	OTS+OTQ->INALI	n_rows	9294
+pairs	OTS+OTQ->INALI	pct_nonidentity	44.415752098127825
+pairs	OTS+OTQ->INALI	n_distinct	8494
+pairs	OTS+OTQ->INALI	gate_1000_nonidentity	PASS
+pairs	OTS+OTQ->INALI	n_nonidentity	4128
+pairs	OTS->OTQ	n_rows	4647
+pairs	OTS->OTQ	pct_nonidentity	82.78459221002798
+pairs	OTS->OTQ	n_distinct	4647
+pairs	OTS->OTQ	gate_1000_nonidentity	PASS
+pairs	OTS->OTQ	n_nonidentity	3847
+pairs	INALI->OTS	n_rows	4647
+pairs	INALI->OTS	pct_nonidentity	81.81622552184204
+pairs	INALI->OTS	n_distinct	4647
+pairs	INALI->OTS	gate_1000_nonidentity	PASS
+pairs	INALI->OTS	n_nonidentity	3802
+pairs	OTQ->OTS	n_rows	4647
+pairs	OTQ->OTS	pct_nonidentity	82.78459221002798
+pairs	OTQ->OTS	n_distinct	4647
+pairs	OTQ->OTS	gate_1000_nonidentity	PASS
+pairs	OTQ->OTS	n_nonidentity	3847
+agreement	Mezquital(ote) vs FST_inali	n_rows	3204
+agreement	Mezquital(ote) vs FST_inali	n_agree	2255
+agreement	Mezquital(ote) vs FST_inali	agreement_rate	0.7038077403245943
+agreement	Edomex(ots) vs FST_ots	n_rows	1443
+agreement	Edomex(ots) vs FST_ots	n_agree	372
+agreement	Edomex(ots) vs FST_ots	agreement_rate	0.2577962577962578

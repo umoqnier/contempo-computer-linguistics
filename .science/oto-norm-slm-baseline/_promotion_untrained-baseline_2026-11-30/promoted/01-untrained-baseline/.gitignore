@@ -1,0 +1,4 @@
+# heavy outputs of this probe (>5 MB per SETUP.md)
+predictions/
+logs/
+*.raw.tsv

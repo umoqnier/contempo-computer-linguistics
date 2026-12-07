@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otomí normalization SLM baseline: notebook</title>
+<style>
+ body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; padding: 0 1rem;
+        line-height: 1.5; color: #1c1c1c; background: #fafafa; }
+ h1 { border-bottom: 2px solid #444; padding-bottom: .3rem; }
+ h2 { margin-top: 2.2rem; border-bottom: 1px solid #bbb; padding-bottom: .2rem; }
+ .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+ .cols > div { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: .2rem 1rem; }
+ table { border-collapse: collapse; margin: .6rem 0; }
+ th, td { border: 1px solid #bbb; padding: .25rem .5rem; text-align: left; font-size: .92rem; }
+ th { background: #eee; }
+ code { background: #eee; padding: 0 .25rem; border-radius: 3px; }
+ a { color: #0b5fa8; }
+ .inf { color: #a05a00; font-style: italic; }
+ .muted { color: #777; }
+ figure { margin: 1rem 0; } figure img { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>Otomí normalization SLM baseline: notebook</h1>
+<div class="cols">
+  <div><h2>Question &amp; current direction</h2><strong>Question:</strong> Can a small Qwen3.5 language model — first untrained, then fine-tuned on a single RTX 3090 — match or beat the published FST and ICL baselines for Otomí orthographic normalization on the fstvsicl 191-sentence test set?
+    <h3>Current direction</h3><p>The study opened on the untrained baseline. Probe 01 scores Qwen/Qwen3.5-0.8B (unsloth on <code>izta</code>) zero-shot and 10-shot on all five published directions, against Table 3 of the EMNLP 2025 FST-vs-ICL paper. The scoring harness is built and its gate is MET: 44/45 published cells reproduce within ±0.3 pp once gold is read as each direction's <strong>target-norm</strong> column (the committed <code>Evaluation.ipynb</code> hardcodes INALI gold — the published reading is target-norm; the library page is corrected). Prompts built and template-verified. <strong>Probe 01 is complete:</strong> generation ran on <code>izta</code> 2026-11-24 (5,730 outputs, 3 seeds, <code>unsloth/Qwen3.5-0.8B</code> in the host uv env), scored 2026-11-26 — the untrained model is behind the FST and every published ICL line in all 10 cells; few-shot reaches 12.25 WER on OTS+OTQ→INALI (CER 3.70, near the FST's 3.37 there). A large zero-shot failure mode is template-stub echoing (<code>[Your prediction here]</code> completed verbatim, scoring empty; 46% of zero-shot OTS→OTQ). Promotion cycle <code>untrained-baseline-2026-11-30</code> rolled probe 01 into <a href="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md"><code>_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/</a></code> — the harness, prompts, generation driver and scoring stay there as the working home; probe 02 imports them from that path (run command from the new home: <code>uv run --project ../../../.. python &lt;script&gt;</code>). <code>probes/</code> is empty; the next probe takes number 02. Next in the study: the fine-tuning probe. Open unknowns parked in <strong>Ideas</strong>: fine-tuning pair source and size, model variants beyond 0.8B, the per-direction success bar.</p></div>
+  <div><h2>Starting direction (STUDY.md, frozen)</h2><h4>Starting hypothesis</h4>
+<p>For the fine-tuned model: unknown.</p>
+<p>For the untrained one (the agent's starting guess): Qwen/Qwen3.5-0.8B lands</p>
+<p>worse than the published few-shot lines (WER 6.15–16.30 with 10 examples, at</p>
+<p>70B/GPT scale) on most directions; how far a 0.8B model sits from those, and</p>
+<p>whether it beats the py-elotl FST anywhere (best FST: WER 6.08 / CER 2.56 on</p>
+<p>OTS-target directions), is unknown.</p>
+<p>Open as unknown at the start: the fine-tuning pair source and size, the model</p>
+<p>variants beyond 0.8B, and the success bar per direction.</p>
+<h4>System</h4>
+<p>Qwen/Qwen3.5-0.8B (safetensors), run through the unsloth container on <code>izta</code></p>
+<p>(first generation, later fine-tuning). Inputs are the fstvsicl sentence sets at</p>
+<p>commit <code>19913d7fcb256eba3512d3c4240a59f1ee40ff81</code> — the 191-sentence test set</p>
+<p>and the 10-sentence support set — present locally at <code>data/fstvsicl/</code>, which</p>
+<p>git does not track; regeneration and checksums are recorded in</p>
+<p><code>.science/SETUP.md</code>. Five directions, as published: OTS→INALI,</p>
+<p>OTS+OTQ→INALI, OTS→OTQ, INALI→OTS, OTQ→OTS. Protocols: zero-shot and 10-shot</p>
+<p>with the published prompt templates, temperature 0.2; scoring with HuggingFace</p>
+<p><code>evaluate</code> wer/cer as in the published <code>Evaluation.ipynb</code>. Baselines: Table 3</p>
+<p>of the EMNLP 2025 Findings paper and the py-elotl 0.1.1 FST.</p>
+<h4>What an answer looks like</h4>
+<p>A per-direction WER/CER table that places the SLM (untrained, then fine-tuned)</p>
+<p>beside the FST row and the best published ICL row, with a stated</p>
+<p>beat/match/miss per direction. The fine-tuned table settles the question; the</p>
+<p>untrained table is the reference point under it.</p></div>
+</div>
+<h2>Drift log</h2><p>(no entries — the direction holds)</p>
+<h2>Map</h2><h4>Untrained baseline</h4>
+<p>The reference point for all fine-tuning work: what the small model does with no training, under the published protocols. Probe 01 opens the thread; it runs after the harness reproduces the published numbers.</p>
+<ul>
+<li><strong><a href="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md">01 untrained-baseline</a></strong> · promoted · rev 0 · <code>oto-norm-slm-baseline/01-r0</code> (tag marks <code>bfe8d47</code> — probe 01's first-result commit)</li>
+<li><strong>asked:</strong> run normalization for Otomí without training — one question: what are the baseline scores. Load the 191 test sentences, run zero-shot and 10-shot, all 5 directions (OTS→INALI, OTS+OTQ→INALI, OTS→OTQ, INALI→OTS, OTQ→OTS). Inference on <code>izta</code> with Qwen/Qwen3.5-0.8B safetensors via unsloth; <code>data/fstvsicl</code> available locally.</li>
+<li><strong>expected:</strong> agent guess: zero-shot WER ≈ 25–45 and 10-shot ≈ 12–25 per direction, below the 70B/GPT few-shot lines (WER 6.15–16.30) and behind the FST (best 6.08/2.56); the exact position of a 0.8B model is unknown.</li>
+<li><strong>found:</strong> harness gate MET before any model ran: 44/45 Table 3 cells reproduced within ±0.3 pp (max Δ 0.10; the published FST file for the mixed direction does not exist). The published harness scores each direction against the <strong>target norm's</strong> gold column, not INALI-everywhere as the repo's <code>Evaluation.ipynb</code> hardcodes; that reading reproduces every cell. The two identical FST cells (6.08/2.56) are real: the FST's INALI→OTS and OTQ→OTS prediction files are byte-identical. Prompts built from verified templates (6 from the notebook, 4 from Appendix C, plus the recovered mixed source column). Generation complete (30 files × 191, seeds 0/1/2, ~82 min on the 3090): the untrained 0.8B model is <strong>behind every published line in all 10 cells</strong> — zero-shot WER 44.6–100.6, 10-shot 12.25–28.76; the FST beats it in all five directions. Big zero-shot failure mode: the model echoes the template's <code>[Your prediction here]</code> stub and stops (629/5,730 outputs, scoring empty; 46% of zero-shot OTS→OTQ → WER &gt;100). 10-shot nearly kills the echo mode and halves WER; best cell 12.25/3.70 on OTS+OTQ→INALI, CER within 0.33 pp of the FST there.</li>
+<li><strong>means:</strong> <span class="inf">[inference]</span> every comparison this study reports is trustworthy against Table 3 on the same metric; the untrained Qwen numbers sit on identical footing. The OTS-target directions must be scored against OTS/OTQ gold — anyone reusing the repo's committed eval notebook for them gets wrong numbers. <span class="inf">[inference]</span> The untrained table is the floor the fine-tuning probe must move from: few-shot CER already near FST level where echo failures are rare suggests residual error is orthographic knowledge (trainable), while format failure argues for training on the exact prompted format; matching the FST's 6.08 on OTS-target directions is the concrete bar.</li>
+</ul>
+<h2>Probe figures</h2><figure><img src="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/figures/qwen35-0.8b-vs-baselines-cer.png" alt="qwen35-0.8b-vs-baselines-cer"><figcaption>qwen35-0.8b-vs-baselines-cer</figcaption></figure>
+<figure><img src="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/figures/qwen35-0.8b-vs-baselines-cer.svg" alt="qwen35-0.8b-vs-baselines-cer"><figcaption>qwen35-0.8b-vs-baselines-cer</figcaption></figure>
+<figure><img src="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/figures/qwen35-0.8b-vs-baselines-wer.png" alt="qwen35-0.8b-vs-baselines-wer"><figcaption>qwen35-0.8b-vs-baselines-wer</figcaption></figure>
+<figure><img src="_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/figures/qwen35-0.8b-vs-baselines-wer.svg" alt="qwen35-0.8b-vs-baselines-wer"><figcaption>qwen35-0.8b-vs-baselines-wer</figcaption></figure>
+<h2>What could come next</h2><ul>
+<li>Fine-tune Qwen3.5-0.8B on py-elotl-synthesized pairs from the elotl corpora (test set excluded), then rerun the five-direction table; record the FST-imitation caveat in its plan.</li>
+<li>More Qwen3.5 sizes as variants once the 0.8B line exists (which sizes: open).</li>
+<li>Local rerun of the py-elotl 0.1.1 FST on all five directions, to check the published FST row at our pinned version.</li>
+<ul>
+<li>Use <code>radiance</code> (llama.cpp HTTP) as an alternate inference route when <code>izta</code> is busy; check Tailscale peers first (<code>SETUP.md</code> caveat).</li>
+</ul>
+<h2>Dead ends</h2><p>(none yet)</p>
+<p class="muted">Built by <code>dashboard.py</code> from <code>NOTEBOOK.md</code> and
+<code>STUDY.md</code>. Regenerate; do not edit.</p>
+</body>
+</html>

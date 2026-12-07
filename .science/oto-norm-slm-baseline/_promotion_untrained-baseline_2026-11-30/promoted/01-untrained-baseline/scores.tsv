@@ -1,0 +1,11 @@
+setting	direction	wer_mean	wer_var	cer_mean	cer_var	fst_wer	fst_cer	best_icl_model	best_icl_wer	best_icl_cer
+zero-shot	ots→inali	44.61	1.725	31.0	1.233	20.27	5.31	gpt-3.5-turbo	24.86	6.48
+zero-shot	ots+otq→inali	52.32	7.615	43.76	12.589	10.78	3.37	gpt-3.5-turbo	13.93	3.28
+zero-shot	ots→otq	100.59	0.381	97.43	0.322	20.97	5.69	llama3.1-70b	24.49	6.03
+zero-shot	inali→ots	83.65	59.468	72.95	64.399	6.08	2.56	gpt-3.5-turbo	24.71	6.07
+zero-shot	otq→ots	91.84	8.746	80.39	7.518	6.08	2.56	gpt-3.5-turbo	25.31	6.29
+few-shot	ots→inali	25.99	0.005	8.87	0.068	20.27	5.31	gpt-4o	11.35	2.68
+few-shot	ots+otq→inali	12.25	0.084	3.7	0.079	10.78	3.37	gpt-4o	6.15	1.36
+few-shot	ots→otq	24.55	0.052	7.39	0.055	20.97	5.69	gpt-4o	11.79	2.68
+few-shot	inali→ots	28.76	5.283	10.16	1.434	6.08	2.56	gpt-4o	14.3	3.42
+few-shot	otq→ots	27.4	0.048	10.05	0.196	6.08	2.56	llama3.1-70b	14.39	3.35

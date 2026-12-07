@@ -1,0 +1,45 @@
+=== (A) collision scan: probe-01 training source/target forms vs the eval set
+pairs.tsv rows: 27882
+ots->inali: 0 training pair rows have source == a test row's eval input (rows []); distinct test rows whose gold appears verbatim as some trained target: 1 [42]
+ots+otq->inali: 0 training pair rows have source == a test row's eval input (rows []); distinct test rows whose gold appears verbatim as some trained target: 1 [42]
+ots->otq: 0 training pair rows have source == a test row's eval input (rows []); distinct test rows whose gold appears verbatim as some trained target: 1 [42]
+inali->ots: 1 training pair rows have source == a test row's eval input (rows [42]); distinct test rows whose gold appears verbatim as some trained target: 0 []
+  test df-row 42 (paper index 140), eval input "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi":
+    trained source: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi"
+    trained target: "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi" | gold: "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi já té bimáju̱ k'a ra charroya'wi" | target==gold (keyed): False
+otq->ots: 1 training pair rows have source == a test row's eval input (rows [42]); distinct test rows whose gold appears verbatim as some trained target: 0 []
+  test df-row 42 (paper index 140), eval input "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra txarroya'wi":
+    trained source: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra txarroya'wi"
+    trained target: "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi" | gold: "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi já té bimáju̱ k'a ra charroya'wi" | target==gold (keyed): False
+=== (B) root cause: corpus rows whose FST OUTPUT collides with the eval set
+exclusion keys (raw text of every test/support cell): 626
+  SURVIVING corpus row tsunkua.csv:959 (Otomí del Estado de México (ots) | El otomí de toluca, Yolanda Lastra)
+    raw text: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi khá té bimáhhu̱ k'a ra chařoya'wi"
+    FST_inali == eval input of test row 42 (paper index 140) in direction inali->ots: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi"
+      raw text in exclusion set: False (raw vs that row's ORIGIN diffs, char index: raw: origin: [(69, 'h', 'u'), (70, 'u', '̱'), (71, '̱', ' '), (72, ' ', 'k'), (73, 'k', "'"), (74, "'", 'a'), (75, 'a', ' '), (76, ' ', 'r'), (77, 'r', 'a'), (78, 'a', ' '), (79, ' ', 'c'), (80, 'c', 'h'), (81, 'h', 'a'), (82, 'a', 'ř'), (83, 'ř', 'o'), (84, 'o', 'y'), (85, 'y', 'a'), (86, 'a', "'"), (87, "'", 'w'), (88, 'w', 'i'), ('len', 90, 89)])
+  NOTE surviving corpus row tsunkua.csv:959: FST_inali == gold of test row 42 in ots->inali (as a trained TARGET, not source): "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi"
+  NOTE surviving corpus row tsunkua.csv:959: FST_inali == gold of test row 42 in ots+otq->inali (as a trained TARGET, not source): "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra charroya'wi"
+  SURVIVING corpus row tsunkua.csv:959 (Otomí del Estado de México (ots) | El otomí de toluca, Yolanda Lastra)
+    raw text: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi khá té bimáhhu̱ k'a ra chařoya'wi"
+    FST_otq == eval input of test row 42 (paper index 140) in direction otq->ots: "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra txarroya'wi"
+      raw text in exclusion set: False (raw vs that row's ORIGIN diffs, char index: raw: origin: [(69, 'h', 'u'), (70, 'u', '̱'), (71, '̱', ' '), (72, ' ', 'k'), (73, 'k', "'"), (74, "'", 'a'), (75, 'a', ' '), (76, ' ', 'r'), (77, 'r', 'a'), (78, 'a', ' '), (79, ' ', 'c'), (80, 'c', 'h'), (81, 'h', 'a'), (82, 'a', 'ř'), (83, 'ř', 'o'), (84, 'o', 'y'), (85, 'y', 'a'), (86, 'a', "'"), (87, "'", 'w'), (88, 'w', 'i'), ('len', 90, 89)])
+  NOTE surviving corpus row tsunkua.csv:959: FST_otq == gold of test row 42 in ots->otq (as a trained TARGET, not source): "despwés ya desde k'a ra momento ya k'a ya híngi bénya'wi já té bimáhhu̱ k'a ra txarroya'wi"
+surviving corpus rows checked: 4723; FST-output collisions found: 2
+=== (C) scoring impact: completion-mode WER with vs without colliding rows
+ots->inali: no colliding rows
+ots+otq->inali: no colliding rows
+ots->otq: no colliding rows
+inali->ots (exclude rows [42]): seed0: 4.68 -> 4.65 | seed1: 4.70 -> 4.67 | seed2: 4.63 -> 4.60
+  inali->ots row 42 seed0: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False
+  inali->ots row 42 seed1: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False
+  inali->ots row 42 seed2: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False
+otq->ots (exclude rows [42]): seed0: 4.75 -> 4.72 | seed1: 4.75 -> 4.72 | seed2: 4.65 -> 4.62
+  otq->ots row 42 seed0: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False
+  otq->ots row 42 seed1: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False
+  otq->ots row 42 seed2: adapter output "despwés ya desde k'a ra momento ya k'a ya jíngi bénya'wi kjá té bimájju̱ k'a ra charroya'wi"
+    == trained FST target (keyed): True | == gold (keyed): False

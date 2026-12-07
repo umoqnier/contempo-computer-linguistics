@@ -1,0 +1,963 @@
+{
+ "schema": "promotion-cycle/1",
+ "study": "oto-norm-lora",
+ "cycle": {
+  "title": "adapter-pipeline",
+  "date": "2026-12-01",
+  "folder": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01",
+  "branch": "experiment/oto-norm-peft"
+ },
+ "approval": "exact tree approved by the user on 2026-12-01 (chat, this session); see README.md",
+ "batch": {
+  "old_batch_path": ".science/oto-norm-lora/probes/",
+  "members": [
+   "promoted/01-pair-synthesis",
+   "retained/02-target-source-audit",
+   "promoted/03-lora-training",
+   "retained/04-adapter-style-audit"
+  ],
+  "post_rollover": "probes/ contains only .gitkeep; no copies, no compatibility aliases"
+ },
+ "probes": [
+  {
+   "id": "01",
+   "name": "01-pair-synthesis",
+   "rev": 0,
+   "physical_disposition": "promoted",
+   "old_path": ".science/oto-norm-lora/probes/01-pair-synthesis",
+   "new_path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis",
+   "current_record_href": "_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/README.md",
+   "scientific_state": "promoted (agreed whole-probe transfer, 2026-12-01)",
+   "components": {
+    "promote (technical reuse from this home)": [
+     "build_and_audit_pairs.py (pair recipe: FST both-sides synthesis + test/support exclusion + audit gate; observed consumer probe 03, and named base for Ideas sweep/4B)",
+     "pairs.tsv (4.1 MB, gitignored; regenerable; consumed by 03's build_training_set.py and leak_audit.py)",
+     "audit.tsv + sample_diffs.tsv + figures/ (evidence of the gate PASS 5/5)"
+    ],
+    "defer": [
+     "generalize the pair recipe into a shared home only when a second study consumes it"
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "name": "02-target-source-audit",
+   "rev": 0,
+   "physical_disposition": "retained",
+   "old_path": ".science/oto-norm-lora/probes/02-target-source-audit",
+   "new_path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit",
+   "current_record_href": "_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/README.md",
+   "scientific_state": "evidence (unchanged by organization)",
+   "components": {
+    "evidence (preserved in place)": [
+     "audit_target_sources.py + audit_results.tsv + figures/ + README (pre-registered criterion; decision B by measurement; study-specific decision, no external consumer today)"
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "name": "03-lora-training",
+   "rev": 0,
+   "physical_disposition": "promoted",
+   "old_path": ".science/oto-norm-lora/probes/03-lora-training",
+   "new_path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training",
+   "current_record_href": "_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/README.md",
+   "scientific_state": "promoted (agreed whole-probe transfer, 2026-12-01)",
+   "components": {
+    "promote (technical reuse from this home)": [
+     "build_training_set.py (published zero-shot template as prompt, identity x0.1 policy)",
+     "train_lora.py (peft/trl LoRA r16/a32/LR2e-4, 3 seeds, bare metal izta)",
+     "generate_predictions.py (5 directions x 3 seeds x completion/chat, temp 0.2)",
+     "score.py (promoted harness scoring; rerun from new home byte-identical)",
+     "leak_audit.py + overfit_check.py + .txt receipts (train/eval hygiene checks)",
+     "adapters/ (182 MB, gitignored, with adapters.sha256 verified after move) + predictions/ + train_set.tsv + run.log (workflow outputs stay with the workflow)",
+     "scores.tsv + scores_long.tsv + figures/ + gen_meta.json (the five-direction table)"
+    ],
+    "defer": [
+     "rank/alpha/LR sweep, 4B variant, per-direction adapters (notebook Ideas)"
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "name": "04-adapter-style-audit",
+   "rev": 0,
+   "physical_disposition": "retained",
+   "old_path": ".science/oto-norm-lora/probes/04-adapter-style-audit",
+   "new_path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit",
+   "current_record_href": "_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/README.md",
+   "scientific_state": "evidence (unchanged by organization)",
+   "components": {
+    "evidence (preserved in place)": [
+     "style_audit.py + style_audit.tsv + figures/ + README (mechanism check; no consumer today)"
+    ]
+   }
+  }
+ ],
+ "intentional_live_changes": [
+  {
+   "file": "promoted/01-pair-synthesis/build_and_audit_pairs.py",
+   "change": "REPO anchor parents[3] -> parents[4] (cycle depth adds one level); header comment updated to the new home",
+   "sha256_before": "3e3198743380efbe5979c720cec8236a680066e1eeec834948d88191a775c792",
+   "sha256_after": "46a0be2828bd1366275fbf7a7b34cea0ead29a32fb86893c399693ca11ce8793"
+  },
+  {
+   "file": "promoted/03-lora-training/build_training_set.py",
+   "change": "REPO parents[3] -> parents[4]; PAIRS repointed to the promoted/01 pairs.tsv home",
+   "sha256_before": "6fe6e993eba925cd2f5c61ab1781464aa9306616e35ffb9c10fa97bc2a90aa20",
+   "sha256_after": "3ba609b16d1c9f4b9942e672d2d008a10036fe5ba56f3128468a3780ccc5a3ba"
+  },
+  {
+   "file": "promoted/03-lora-training/generate_predictions.py",
+   "change": "REPO parents[3] -> parents[4]",
+   "sha256_before": "8bf4dadefa519af6ce1dbb66fba76c5b9261623d86d06a7542132b9f740c059f",
+   "sha256_after": "aa9195b220387502d021aa2c672fd9eac80ca715adedc27f141a1674b807ee7b"
+  },
+  {
+   "file": "promoted/03-lora-training/leak_audit.py",
+   "change": "REPO parents[3] -> parents[4]; PAIRS repointed to the promoted/01 pairs.tsv home",
+   "sha256_before": "b84af3dfea7c9d4f9d370c2e51a5b5590cb8f6f35e3898a3d8a2ea8d8213d84b",
+   "sha256_after": "68257b58b74cf4bd935ba16bacc803200d4a51efc0375a2f519b810ccc6b3b19"
+  },
+  {
+   "file": "promoted/03-lora-training/overfit_check.py",
+   "change": "REPO parents[3] -> parents[4]",
+   "sha256_before": "d36ca35ec060f024ce9ae94462f151510f3cb76e618a2d82874f465aa2d67664",
+   "sha256_after": "0c7e146c701bd5780f98ef304bdb6b44a0620c812e40cfa164f710f1cdd01b37"
+  },
+  {
+   "file": "promoted/03-lora-training/score.py",
+   "change": "REPO parents[3] -> parents[4]",
+   "sha256_before": "1b4aef1f6509e9ff9184e2f7b35e0e7e6c6be171c5e240f85faf9e966cb0d991",
+   "sha256_after": "78daf02f8177a01e6a99ae3e0a01a4d12b3cc14b7fd35ea7265dae4e49d444a9"
+  },
+  {
+   "file": ".science/oto-norm-lora/dashboard.py",
+   "change": "figure glob extended with _promotion_*/retained/*/figures/* so retained probes' figures stay on the dashboard",
+   "sha256_before": null,
+   "sha256_after": "b672d6beddf9cba3cd4c894f2899048b02fbe9fab7833d23e7a40f0b2b2927ce"
+  }
+ ],
+ "frozen_links_recorded_not_edited": [
+  {
+   "probe": "01",
+   "frozen_target": "../../oto-norm-slm-baseline/_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md",
+   "resolved_before_move": false,
+   "note": "pre-existing off-by-one (missing one ../) at the old probes/ home; not introduced by the move",
+   "current_equivalent_from_new_home": "../../../../oto-norm-slm-baseline/_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md"
+  },
+  {
+   "probe": "01",
+   "frozen_target": "../../../library/fstvsicl-oto-baselines.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../../../library/fstvsicl-oto-baselines.md"
+  },
+  {
+   "probe": "01",
+   "frozen_target": "../02-target-source-audit/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../retained/02-target-source-audit/README.md"
+  },
+  {
+   "probe": "02",
+   "frozen_target": "../01-pair-synthesis/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../promoted/01-pair-synthesis/README.md"
+  },
+  {
+   "probe": "02",
+   "frozen_target": "../../../library/fstvsicl-oto-baselines.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../../../library/fstvsicl-oto-baselines.md"
+  },
+  {
+   "probe": "03",
+   "frozen_target": "../01-pair-synthesis/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../01-pair-synthesis/README.md (still resolves: 01 and 03 share promoted/)"
+  },
+  {
+   "probe": "03",
+   "frozen_target": "../02-target-source-audit/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../retained/02-target-source-audit/README.md"
+  },
+  {
+   "probe": "03",
+   "frozen_target": "../../oto-norm-slm-baseline/_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md",
+   "resolved_before_move": false,
+   "note": "pre-existing off-by-one at the old probes/ home; not introduced by the move",
+   "current_equivalent_from_new_home": "../../../../oto-norm-slm-baseline/_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/README.md"
+  },
+  {
+   "probe": "04",
+   "frozen_target": "../02-target-source-audit/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../02-target-source-audit/README.md (still resolves: 02 and 04 share retained/)"
+  },
+  {
+   "probe": "04",
+   "frozen_target": "../03-lora-training/README.md",
+   "resolved_before_move": true,
+   "current_equivalent_from_new_home": "../../promoted/03-lora-training/README.md"
+  }
+ ],
+ "consumers_updated": [
+  "NOTEBOOK.md: Map hrefs -> cycle homes; 01/03 state promoted, 02/04 evidence; Current direction names cycle + reuse home + run command; Log line",
+  "STUDY.md: one append-only Promoted line",
+  "dashboard.py glob + regenerated dashboard.html (7 figures; all hrefs verified on disk)"
+ ],
+ "data_to_shared": "none (pairs.tsv, adapters/, predictions/, train_set.tsv stay with their workflow per SETUP)",
+ "verification": {
+  "preservation": "pre-move SHA-256 of all 106 files vs post-move: all byte-identical except the 6 approved script fixes; probes/ holds only .gitkeep",
+  "adapters": "sha256sum -c adapters.sha256: 3/3 OK after move",
+  "reuse_regression_01": "build_and_audit_pairs.py rerun from promoted home: audit.tsv + sample_diffs.tsv byte-identical; pairs.tsv digest identical to pre-move (01c8115b...)",
+  "reuse_regression_03": "score.py rerun from promoted home (moved predictions + promoted harness): scores.tsv + scores_long.tsv byte-identical",
+  "tolerance": "identical (relocation check; no GPU rerun of training/generation)"
+ },
+ "inventory": [
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/.gitignore",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/.gitignore",
+   "sha256": "6aadc641cbde0aa3018307b911d7f45acb4310979697cc363b9383eb2bd814b7",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/README.md",
+   "sha256": "6fcabe341426ae0eef8b6dba8a5296c6b7b801e1ca42e9cec87cf115892f19dc",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/audit.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/audit.tsv",
+   "sha256": "c5bdda8bf392dcfc4f7e40a85b7074b64b647fcf8a3c3786eefa94b24194c16a",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/build_and_audit_pairs.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/build_and_audit_pairs.py",
+   "sha256": "46a0be2828bd1366275fbf7a7b34cea0ead29a32fb86893c399693ca11ce8793",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/figures/fst-vs-native-agreement.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/figures/fst-vs-native-agreement.png",
+   "sha256": "fd85f2347a1805faf8e3bafed0959669ec3eb5005c38febcf5ec48ba43803fc0",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/figures/pairs-per-direction.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/figures/pairs-per-direction.png",
+   "sha256": "98d5ce70550f547a8c73082b0f33389adfa9adbe28dba1fe42ac1c1eb712716b",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/make_figures.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/make_figures.py",
+   "sha256": "ebdf862d68b87a624787704fedf1e446bb3c83a2a748e00a7c1224f81a4737a5",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/pairs.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/pairs.tsv",
+   "sha256": "01c8115b8e91c20ac07200ea8b3fbca6266c9ac3a9cbb322f96e2a5528119494",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/01-pair-synthesis/sample_diffs.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/01-pair-synthesis/sample_diffs.tsv",
+   "sha256": "d410701cf8567a3fb5d254ffb12233e1fc6404850164fffe3fb6db6bb7c3a1ae",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/.gitignore",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/.gitignore",
+   "sha256": "17c80c674bfea37faa22bbd55f2997846598f10c2619427c08b4b561cf2365c1",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/README.md",
+   "sha256": "518a75907addcefbf826879a6eadbeb7125040a9b449574eac437d5a0ff57183",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/audit_results.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/audit_results.tsv",
+   "sha256": "5f431783c7326c793e1718083a43566e27ffafefe2c2e7f5e19a4172f53a15ec",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/audit_target_sources.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/audit_target_sources.py",
+   "sha256": "f3b125cd82890a0f973ffda4969ffd825898ac6e008ab02ee45daef4ffebec9e",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/figures/js-to-gold-by-candidate.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/figures/js-to-gold-by-candidate.png",
+   "sha256": "ffa9e25e29d552e9691046b4555ce8f2fd1d6f43e5b9b4198c156dae2fe42256",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/02-target-source-audit/make_figures.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/02-target-source-audit/make_figures.py",
+   "sha256": "61725ea078976d280efb39f6edb32d4d1fefb3d11fd4dcbea06870b453ece2aa",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/.gitignore",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/.gitignore",
+   "sha256": "78c0c3958d2802dd71dec816e93ff660e029bcb7a24c9656e065af15a8e6f3d6",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/README.md",
+   "sha256": "7b080d49220d4b3251341e0d1f1b6cc7f19079f8b3c2b4beee49ecd85d96677d",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/README.md",
+   "sha256": "405d45fbda9042710688938632b6346afcada90fb3c1bda6e1c16fcd7eb8a88b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/adapter_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/adapter_config.json",
+   "sha256": "f26e583450a6ddff9b8394acbb605fc4024dfe2129ec97d3f7218f96fd66a52f",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/adapter_model.safetensors",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/adapter_model.safetensors",
+   "sha256": "c9efdd5dcd63edd0aee1716bfecb32179bca29c8bb0a9c384a7f5003f3123072",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/chat_template.jinja",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/chat_template.jinja",
+   "sha256": "ea210e5b4997b7b1d3af5ee3ad34e7677ffe38df7469e8d88089789b5a27fae5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/tokenizer.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/tokenizer.json",
+   "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/tokenizer_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/tokenizer_config.json",
+   "sha256": "cc83737f6a9bcf57fcc5bb4e9814e935cf8e6aa7f757a344ff9dbda8006aac3d",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/train_receipt.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/train_receipt.json",
+   "sha256": "e13ba129a67018a68d5a9bc17e031eae6015416fbf414e045c3935e89be77fc3",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed0/training_args.bin",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed0/training_args.bin",
+   "sha256": "9be1fcec0a3731b68ea47dd75a7041c3dd6b75de7772e9e94a5185e75661a28b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/README.md",
+   "sha256": "405d45fbda9042710688938632b6346afcada90fb3c1bda6e1c16fcd7eb8a88b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/adapter_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/adapter_config.json",
+   "sha256": "9adfb6ae390f4360a2fa23771d79174ad7a1cb42f571cacb9e4893bf3c5ddba5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/adapter_model.safetensors",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/adapter_model.safetensors",
+   "sha256": "68efd3e5eca6c719d70381ecc8412505e06b69de7611b1241b63be2536485f6a",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/chat_template.jinja",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/chat_template.jinja",
+   "sha256": "ea210e5b4997b7b1d3af5ee3ad34e7677ffe38df7469e8d88089789b5a27fae5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/tokenizer.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/tokenizer.json",
+   "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/tokenizer_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/tokenizer_config.json",
+   "sha256": "cc83737f6a9bcf57fcc5bb4e9814e935cf8e6aa7f757a344ff9dbda8006aac3d",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/train_receipt.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/train_receipt.json",
+   "sha256": "32a9bdf25ff4f1adf05bd24a047379d1e9bdb6e74945a5de51835c0140eed8f2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed1/training_args.bin",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed1/training_args.bin",
+   "sha256": "eb125189fe2f9cb5d200cc4e9266891cc3cedb3b2dae87764eb1b2e6469997d8",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/README.md",
+   "sha256": "405d45fbda9042710688938632b6346afcada90fb3c1bda6e1c16fcd7eb8a88b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/adapter_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/adapter_config.json",
+   "sha256": "5ad7b2031279f0b920597561fa8f1d0f11c37b94d7b4fd150e083a5ec8095145",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/adapter_model.safetensors",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/adapter_model.safetensors",
+   "sha256": "da27ea511244ea823113c2566effd3effbe833980ac5da308a09709ac56d5859",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/chat_template.jinja",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/chat_template.jinja",
+   "sha256": "ea210e5b4997b7b1d3af5ee3ad34e7677ffe38df7469e8d88089789b5a27fae5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/tokenizer.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/tokenizer.json",
+   "sha256": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/tokenizer_config.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/tokenizer_config.json",
+   "sha256": "cc83737f6a9bcf57fcc5bb4e9814e935cf8e6aa7f757a344ff9dbda8006aac3d",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/train_receipt.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/train_receipt.json",
+   "sha256": "0ee76aef2986a9d2ba5b95c6b5648883b2ff8e97352a44fcb8f552a4cfb521a1",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters/seed2/training_args.bin",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters/seed2/training_args.bin",
+   "sha256": "971f5bfcc2f91921bb153d4b59fac74a3d82400a92ee73819b623c53bd4a27fb",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/adapters.sha256",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/adapters.sha256",
+   "sha256": "af30a6e6a19945233688e698956f06b6d1d40e4f9d214438f517222331bfdc20",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/build_training_set.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/build_training_set.py",
+   "sha256": "3ba609b16d1c9f4b9942e672d2d008a10036fe5ba56f3128468a3780ccc5a3ba",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/figures/mode-gap.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/figures/mode-gap.png",
+   "sha256": "791799096ca0e7e06dc0ef300a6c158350d1900781130643b2ea322897782fde",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/figures/wer-by-direction.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/figures/wer-by-direction.png",
+   "sha256": "514bc2f59565f9896d1c1f6a78c087e88b0c3b9e75798622f0e97809335acb10",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/gen_meta.json",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/gen_meta.json",
+   "sha256": "b8c40ab3e89171c0e0f3e565a75678189c5236e2cf0a7dfebfdf381db2d3a8c1",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/generate_predictions.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/generate_predictions.py",
+   "sha256": "aa9195b220387502d021aa2c672fd9eac80ca715adedc27f141a1674b807ee7b",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/leak_audit.err",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/leak_audit.err",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/leak_audit.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/leak_audit.py",
+   "sha256": "68257b58b74cf4bd935ba16bacc803200d4a51efc0375a2f519b810ccc6b3b19",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/leak_audit.txt",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/leak_audit.txt",
+   "sha256": "ae15d5695452be6a7d623ee6e4e286008cc07cacc8898a345dce49b017b9182f",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/make_figures.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/make_figures.py",
+   "sha256": "46f1a96e328c21074c82c2dd98d48da840736aee73b9bd56d09cc463eb4203da",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/overfit_check.err",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/overfit_check.err",
+   "sha256": "f4768f3aa104cd4350bc499ca818dd83db7c96eb7918c52f09d657b6c0e26a43",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/overfit_check.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/overfit_check.py",
+   "sha256": "0c7e146c701bd5780f98ef304bdb6b44a0620c812e40cfa164f710f1cdd01b37",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/overfit_check.txt",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/overfit_check.txt",
+   "sha256": "5e22670fe46d21d99a848baf47894d88d170515f3fcda1d73140e8841690835c",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__base__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__base__inali2ots.tsv",
+   "sha256": "e6981fcd2a50eae4880b83bd339f1cb29e50615b2c670e62899c4d147d0a2f2e",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__base__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__base__otq2ots.tsv",
+   "sha256": "84977d956c33eb58a665f0009d9646e656bb9d7fef605cc8846007c9aabdd2d2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__base__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__base__ots+otq2inali.tsv",
+   "sha256": "7c87cec5d8f0a7d69a9b51c04522cbde4dd126a0718c87ca5478d54d1812005a",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__base__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__base__ots2inali.tsv",
+   "sha256": "19e6ea4f95a34c28335f1920bdf73183836ab05014ddcec245668168c054b444",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__base__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__base__ots2otq.tsv",
+   "sha256": "27aaea288095f52dfba38226ac4bb9adca5112f0e04257578402ee330372fb5b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed0__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed0__inali2ots.tsv",
+   "sha256": "0b8c6c15d759a0ee738cd3b036e44f5d0786710daaea6690a3eb9414e78c7c85",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed0__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed0__otq2ots.tsv",
+   "sha256": "7831b76a482d7f87cbeadb62f42df1b6debb10424d6f3340bd810dd2287bdb74",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed0__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed0__ots+otq2inali.tsv",
+   "sha256": "99bcb3b2ac2236a4a3239dfa862e8128049a94aa4d18f156df61fc56615a0d9a",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed0__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed0__ots2inali.tsv",
+   "sha256": "7dc128e2bbe8e823e777368b86257e30bfde525fa14626464874f71cf2bfd3e9",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed0__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed0__ots2otq.tsv",
+   "sha256": "a8f3da9c25c76b2dba90b3177a28d275f2d6de12aaaf6ed5ed8571c40f09a547",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed1__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed1__inali2ots.tsv",
+   "sha256": "caca0584f99f8aa2b03c9d439943eff2a45cf0a23decef198206f05ef06500c2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed1__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed1__otq2ots.tsv",
+   "sha256": "a6db3aff511f1202164eba81f63d1655ff8ea3375be1e35050c95b413e161276",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed1__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed1__ots+otq2inali.tsv",
+   "sha256": "3da79a2a776502683ef6e6e3d1069c8be8d260ef3e65e88d5a49c1117b28db1b",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed1__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed1__ots2inali.tsv",
+   "sha256": "c02cb0e467df73e979211fae1ada768e55806818e00b28946647a088dd592066",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed1__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed1__ots2otq.tsv",
+   "sha256": "03d57e6e9087e55439851642be8030da59ba270a95ab944242904afdc36e58b0",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed2__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed2__inali2ots.tsv",
+   "sha256": "f4eecddc3275097ed3017e99177592a63edff51e4bc2f7440e9d097d54c05427",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed2__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed2__otq2ots.tsv",
+   "sha256": "656e0e6d2afec7e4e2393b6595c9f9f9367b4dc61e104708f1eb4d939728bb0d",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed2__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed2__ots+otq2inali.tsv",
+   "sha256": "c9dc01bb97db905322bc42123539a791bd8259cad29fb8ee1e3ab74aa5bb9f95",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed2__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed2__ots2inali.tsv",
+   "sha256": "4a05260b923d615ddcd3a493510701650b51a1b26ad146a063c383cca931fe5d",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/chat__seed2__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/chat__seed2__ots2otq.tsv",
+   "sha256": "2ae52c4811e29ebc0629780ffa018aaac4c860ff8cfa7f3438df4da4958987f4",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__base__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__base__inali2ots.tsv",
+   "sha256": "8cc9065acbbf656424281098ff2839e6429b5ba990f13d964cc4a6db98d6f921",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__base__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__base__otq2ots.tsv",
+   "sha256": "3adc691fbc490b97c27260503827c9f7d92c9465ca310db3e5b527fc7e31791e",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__base__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__base__ots+otq2inali.tsv",
+   "sha256": "6d418ba09320fb7fe50df72058318e668feabb6b2da3cde61ea51f4998949cc5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__base__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__base__ots2inali.tsv",
+   "sha256": "9a02cee8d747217389550b439de3349ce3889237b9065045cd38ff4b18a979a5",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__base__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__base__ots2otq.tsv",
+   "sha256": "62308fa74eb8f8cd0d33acef9d364ecc27db9b1f78280945ecb7a1b7e87291a4",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed0__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed0__inali2ots.tsv",
+   "sha256": "74b9c16c14790bd80e7f3aad113162e75cf2875ab6f81060b4029517aaf982bf",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed0__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed0__otq2ots.tsv",
+   "sha256": "5106df3eaeb6998acd19a77ff898036c6d015d63c96ece78e8718ffcfc445fc2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed0__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed0__ots+otq2inali.tsv",
+   "sha256": "35901083b9141e97b4825cfc530a7acd2bf0ef6488084fe94c0dd707886d051e",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed0__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed0__ots2inali.tsv",
+   "sha256": "7a19548717fd69b36f5cfa2cb8b1f9f715e3efe596f4a556ddb1a54d0001f6b0",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed0__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed0__ots2otq.tsv",
+   "sha256": "11a4603974b20b3a7fa59a580acee52b45a7a4974d145880e11347fa10ee8c42",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed1__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed1__inali2ots.tsv",
+   "sha256": "ad226b89995e64aef4b258fa3354c3e2d755ed5cf2f99d1ae0292404d2e78ee2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed1__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed1__otq2ots.tsv",
+   "sha256": "53c0692fa9120079cfd39b8b15d510d7162076379bb3abf48c3546ffbefbb4b4",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed1__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed1__ots+otq2inali.tsv",
+   "sha256": "6a23f6e4311c2be4065335636f190bac30a2c437ec6d91123dd32daf211458d9",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed1__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed1__ots2inali.tsv",
+   "sha256": "983313eb160a9b22511770d09bb7a6c84649a5e72914ef0bc510c4aed0752138",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed1__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed1__ots2otq.tsv",
+   "sha256": "f34febc28c430efde4e0b28fca0781289adcdcdc2905e3f7c39418012c635756",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed2__inali2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed2__inali2ots.tsv",
+   "sha256": "fa747a9db4d9f1a68e88522d702b6a316a823d0e8fc3a74df5fe900d8b9f36d2",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed2__otq2ots.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed2__otq2ots.tsv",
+   "sha256": "4387bb6da5d4741961271f81bf44f34bea58a8196a63a8434e19e8f129832bd0",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed2__ots+otq2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed2__ots+otq2inali.tsv",
+   "sha256": "bc09b08c664f8a1e15c9a6dc658830f60d762dc9834354a45c7584f40d53331f",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed2__ots2inali.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed2__ots2inali.tsv",
+   "sha256": "0e265857422b140076ba6b379eb6879baa355d63bd6ae78ee12bf7e7020bef75",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/predictions/completion__seed2__ots2otq.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/predictions/completion__seed2__ots2otq.tsv",
+   "sha256": "12bce4cf4a29284327f36d08ee12f8546569bbcb07ec39bba8629b66f482415a",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/run.log",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/run.log",
+   "sha256": "9f7f737869be37b788653ce257558ec0243c4551076eef9ba4bcd88fa47769f1",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/score.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/score.py",
+   "sha256": "78daf02f8177a01e6a99ae3e0a01a4d12b3cc14b7fd35ea7265dae4e49d444a9",
+   "preserved_byte_identical": false,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/scores.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/scores.tsv",
+   "sha256": "e729734d3c40ed421b2f0be18f28489529d5582b2ec194bfcf6a660894fc363f",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/scores_long.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/scores_long.tsv",
+   "sha256": "8079ee41f98e5c0343c42a0b130b37e6380764c1fc8618b77e796875a01cb0f5",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/train_lora.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/train_lora.py",
+   "sha256": "8c10bbe37497df6e039b1d89d79dc21698705546d51108462cbdf224bf0ed7c4",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/promoted/03-lora-training/train_set.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/03-lora-training/train_set.tsv",
+   "sha256": "2831bb997b75d88af5e61ed55e39f3c33e85d426a5c38b6fffe582572fcaa1ba",
+   "preserved_byte_identical": true,
+   "git": "ignored"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/README.md",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/README.md",
+   "sha256": "24afa3ac7d9c34028458858b7af57c0427045a2d354fbe86deba30b31c14bb33",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/figures/grapheme-rates.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/figures/grapheme-rates.png",
+   "sha256": "c6ddaf1b54fb10b6fde35a066305f8c1ea47cfd8bf8277fb42e35ddfb2df9d98",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/figures/js-to-gold.png",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/figures/js-to-gold.png",
+   "sha256": "a8eab9d36fe4a3a5bcc4bec600149f893f41db0368dde6c6ec52b263c024b68f",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/make_figures.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/make_figures.py",
+   "sha256": "98a5f90248abb6688b579a7181ced8ddc471e845eded566e370f29ba3f5c536d",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/style_audit.py",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/style_audit.py",
+   "sha256": "7453f40a7f75f16c833e658763d7499b16373baeb78f939d3effe612b0acdd13",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  },
+  {
+   "path": ".science/oto-norm-lora/_promotion_adapter-pipeline_2026-12-01/retained/04-adapter-style-audit/style_audit.tsv",
+   "old_path": "/home/umoqnier/devel/master/ia-experimental-2027-1/.science/oto-norm-lora/probes/04-adapter-style-audit/style_audit.tsv",
+   "sha256": "25d31588ae9c19a70f5b0d20652a13e1e80482489e6cb2ec3c36b251b09dd08e",
+   "preserved_byte_identical": true,
+   "git": "untracked"
+  }
+ ],
+ "inventory_note": "compressed: one entry per file, digest + preservation + git status; gitignored payloads included"
+}
