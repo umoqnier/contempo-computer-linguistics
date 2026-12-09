@@ -333,9 +333,13 @@ parseo — inspeccionar `out/predictions/completion__seed0__ots2otq.tsv`: las
 columnas `output_raw` / `output_parsed` / `parse_mode` deben estar pobladas. El
 receipt debe reportar **10,822,656 params entrenables**.
 Con el adapter del smoke (5 pasos) las predicciones serán basura: el smoke
-prueba tubería, no calidad. Borrar después el smoke:
-`rm -rf out/adapters/seed0 out/predictions` (el `seed0` real se entrena en 03
-completo; `04` es resumible solo si NO se borró).
+prueba tubería, no calidad. Borrar después el smoke desde la raiz del repo con
+`make clean-probe`: detecta y borra los adapters de prueba leyendo su recibo
+(`"smoke": true` o `"max_steps": <n>`) y los TSV con filas de menos. Es
+importante: el recibo del smoke **es el stamp de `make train`**, así que si se
+queda, la corrida real no re-entrena ese seed y genera desde un adapter de 5
+pasos. `04` sí es resumible: si NO borras sus TSV, la corrida real salta los ya
+hechos.
 
 ## 5. Corrida completa en izta (GPU, ~3 h de máquina con kernels de hub)
 
@@ -372,13 +376,52 @@ nohup setsid sh -c 'uv run --frozen --no-sync python 01_build_pairs.py \
 Monitor (ssh izta; el trabajo sobrevive a cerrar el ssh):
 
 ```sh
-cd ~/devel/contempo-computer-linguistics/proyecto/pipeline
-tr '\r' '\n' < run.log | grep -aE "guardado en|GENERACIÓN COMPLETA|Traceback|FIDELIDAD|gate" | tail
-tr '\r' '\n' < run.log | grep -a "%|" | tail -1        # barra viva
-ls out/adapters/seed*/adapter_model.safetensors 2>/dev/null   # 1 por seed terminado
-ls out/predictions/*.tsv 2>/dev/null | wc -l          # de 40
-pgrep -af "train_lora|04_generate" | grep -v grep     # vacío + sin COMPLETA = murió
+cd ~/devel/contempo-computer-linguistics
+make status                       # contadores + barra viva + procesos
+tr '\r' '\n' < proyecto/pipeline/run.log | grep -a "%|" | tail -1   # solo la barra
 ```
+
+**Si la corrida muere a mitad** (se observaron dos `SIGKILL` — código 137 — a
+los 7 y 25 minutos de una corrida lanzada desde un shell que luego cerró),
+`make status` lo dice y hay que limpiar antes de relanzar:
+
+```sh
+make kill            # para la corrida activa (TERM, luego KILL a los rebeldes)
+make clean-probe     # borra SOLO los restos parciales (ver §5b)
+make run             # re-anuda desde donde quedó
+```
+
+`make run` se niega si ya hay una corrida activa: dos fases 5 en la misma 3090
+se matan entre sí y la segunda pisa los artefactos de la primera.
+
+## 5b. Limpieza: qué borrar después de una corrida parcial
+
+`make status` dice en una línea los siguientes pasos (`kill` / `clean-probe`).
+Tres objetivos, de menos a más:
+
+| comando | qué borra | cuándo |
+|---|---|---|
+| `make kill` | nada: mata la corrida (TERM al árbol, KILL a los 3 s) | quieres parar y retomar después |
+| `make clean-probe` | **solo** restos parciales | siempre antes de relanzar tras una muerte |
+| `make clean` | todos los resultados de la fase 5 (pide confirmación; `CONFIRM=1` para no preguntar) | empezar de cero |
+
+`clean-probe` es data-driven, no un `rm -rf`, porque una corrida matada deja tres
+trampas que un borrado ingenuo no distingue de resultados buenos:
+
+1. **Un recibo con `"smoke": true` o `"max_steps": <n>`** es un adapter de
+   prueba, y como ese recibo **es el stamp de `make train`**, `make train` no
+   vuelve a entrenar ese seed: la corrida real generaría desde un adapter de 5
+   pasos y todo el resultado sería basura. Se detecta leyendo el recibo (el
+   canónico tiene `"smoke": false` y `"max_steps": -1`).
+2. **Un seed kill a mitad** deja `out/adapters/seed<S>/` con solo `runs/` (event
+   files), sin adapter ni recibo.
+3. **Un TSV truncado**: `04_generate.py:176` salta los archivos que *existen*, así
+   que un `predictions/*.tsv` cortado por el kill cuenta como generado y `05`
+   lo rechaza después (exige 191 filas). Se borra todo TSV cuyo número de filas
+   no sea el canónico.
+
+Ninguno de los dos toca los datos: `out/pairs/` y `out/leak_audit.tsv` están
+commiteados y `out/train_set.tsv` se regenera en ~3 s con `make data`.
 
 Tiempos medidos en izta con los 20,251 ejemplos y los kernels de hub (ver §1):
 **3,798 pasos/seed** (1,266 por época × 3) a ~0.77 s/it ≈ **49 min/seed**;

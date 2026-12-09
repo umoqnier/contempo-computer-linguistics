@@ -31,6 +31,12 @@
 #   STEPS=30               tope de pasos por seed (probar tuberia barato)
 #   LIMIT=3                max frases por archivo en 04 (probar la cadena entera)
 #   HF_HOME=/ruta          hub store de pesos y kernels
+#
+# Limpieza:
+#   make kill          mata la corrida activa (TERM, luego KILL a los rebeldes)
+#   make clean-probe   restos de smoke/STEPS/LIMIT (adapters de prueba y TSV truncados)
+#   make clean         TODOS los resultados de la fase 5 (pide confirmacion)
+#   make clean CONFIRM=1   lo mismo sin preguntar (para scripts)
 
 PIPE := proyecto/pipeline
 OUT := $(PIPE)/out
@@ -44,12 +50,22 @@ export HF_HOME
 
 TRAIN_STAMPS := $(addprefix $(OUT)/adapters/seed,$(addsuffix /train_receipt.json,$(SEEDS)))
 
+# Procesos de una corrida. El bracket [x] evita que el propio shell del recipe se
+# encuentre a si mismo: pgrep/pkill -f ven la linea de comando que los lanzo, y
+# esa linea contiene el patron escrito. El ^ de ^[m]ake phase5 es esencial: el
+# recipe de `run` lleva "make phase5" en su propia linea, y sin anclar, el guard
+# se bloquearia a si mismo.
+RUN_RE := ^[m]ake phase5|[0]1_build_pairs|[0]2_build_training_set|[l]eak_audit|[0]3_train_lora|[0]4_generate|[0]5_score|[m]ake_figures
+# Trabajo en la 3090: lo que NO puede haber dos veces a la vez.
+GPU_RE := [0]3_train_lora|[0]4_generate
+
 .PHONY: help check data smoke train generate score figures phase5 run status tb \
-	sha best clean-smoke _gpu _lock _root _data
+	sha best clean clean-probe kill _gpu _lock _root _data _no_run _no_run
 .SILENT: help
 
 help:
 	echo "Fase 5 — objetivos: check data smoke run status phase5 sha best"
+	echo "limpieza:           kill clean-probe clean [CONFIRM=1]"
 	echo "SEEDS='$(SEEDS)'   log: $(LOG)"
 
 # Correr desde la raiz del repo: las rutas de este Makefile son relativas.
@@ -119,7 +135,7 @@ smoke: | _root _gpu
 	@echo "--- inspecciona $(OUT)/predictions/completion__seed0__ots2otq.tsv:"
 	@echo "---   output_raw / output_parsed / parse_mode deben estar pobladas"
 	@echo "---   el receipt debe decir 10822656 params entrenables"
-	@echo "limpiar despues: make clean-smoke"
+	@echo "limpiar despues: make clean-probe"
 
 # ------------------------------------------------------- la Fase 5 completa
 phase5: data train generate score figures
@@ -130,8 +146,18 @@ phase5: data train generate score figures
 # (nohup solo ignora SIGHUP; setsid además lo desacopla de la sesión de control,
 # que es lo que hace falta para que siga vivo al cerrarse el shell padre, y le
 # desvía stdin a /dev/null). Relanzable: re-anuda.
-run: | _root
+run: | _root _no_run
 	@setsid nohup $(MAKE) phase5 > $(LOG) 2>&1 < /dev/null & echo "corrida lanzada; log: $(LOG)  (make status para seguir)"
+
+# Dos corridas a la vez en la misma 3090 se matan entre si (y la segunda pisa los
+# artefactos de la primera), asi que `run` se niega si ya hay una activa.
+_no_run:
+	@if pgrep -f "^[m]ake phase5" > /dev/null 2>&1; then \
+		echo "ya hay una fase 5 en curso:"; pgrep -af "^[m]ake phase5"; \
+		echo "usa make status para verla, make kill para pararla"; exit 1; fi
+	@if pgrep -f "$(GPU_RE)" > /dev/null 2>&1; then \
+		echo "ya hay trabajo en la 3090 (sin make phase5 padre = corrida suelta):"; \
+		pgrep -af "$(GPU_RE)"; echo "usa make kill"; exit 1; fi
 
 # ------------------------------------------------------------------ monitoreo
 status: | _root
@@ -142,8 +168,9 @@ status: | _root
 		echo "preds:    $$(ls $(OUT)/predictions/*.tsv 2>/dev/null | wc -l) de 40"; \
 		echo "figuras:  $$(ls $(OUT)/figures/*.png 2>/dev/null | wc -l) de 3"; \
 		echo "recibos:  $$(ls $(OUT)/adapters/seed*/train_receipt.json 2>/dev/null | wc -l) de $(words $(SEEDS)) (curvas de aprendizaje)"; \
-		pgrep -af "[0]3_train_lora|[0]4_generate|[0]5_score" \
-			|| echo "(sin procesos de corrida activos)"; \
+		if pgrep -af "$(RUN_RE)" > /dev/null 2>&1; then pgrep -af "$(RUN_RE)"; \
+		else echo "(sin procesos de corrida activos)"; fi; \
+		echo "restos parciales: make clean-probe   detener: make kill"; \
 	else echo "sin $(LOG): lanza make run"; fi
 
 # ------------------------------------------- coleccion (README §6, tras 05)
@@ -157,11 +184,74 @@ sha: $(OUT)/scores.tsv
 best: $(OUT)/scores.tsv
 	cd $(PIPE) && $(UV) python -c "import pandas as pd; s=pd.read_csv('out/scores.tsv',sep='\t'); c=s[(s['mode']=='completion') & s['system'].str.startswith('seed')]; print(c.groupby('system')['wer_mean'].mean().sort_values())"
 
-# ----------------------------------------------------------------- limpieza
-# Solo la basura del smoke (README §4). OJO: borra TODOS los adapters,
-# incluido un seed 0 real ya entrenado. Usar entre el smoke y la corrida.
-clean-smoke: | _root
-	rm -rf $(OUT)/adapters $(OUT)/predictions $(OUT)/.generated $(OUT)/.figures
+# --------------------------------------------------------------- limpieza
+# kill: para la corrida activa. TERM al arbol (make phase5 -> 03/04) y KILL a los
+# rebeldes 3 s despues. `pkill || true` porque pkill sale 1 cuando no encuentra
+# nada, que no es un error aqui.
+kill: | _root
+	@if pgrep -f "$(RUN_RE)" > /dev/null 2>&1; then \
+		echo "deteniendo la corrida activa:"; pgrep -af "$(RUN_RE)"; \
+		pkill -TERM -f "$(RUN_RE)" 2>/dev/null || true; sleep 3; \
+		pkill -KILL -f "$(RUN_RE)" 2>/dev/null || true; \
+		echo "corrida detenida. Deja restos parciales: mira con make clean-probe"; \
+	else echo "no hay corrida activa"; fi
+
+# clean-probe: borra los restos de las corridas PARCIALES, que son el caso
+# peligroso, y solo eso. Dos trampas concretas:
+#   - un recibo con "smoke": true o "max_steps": <n> es un adapter de prueba, y
+#     como es el stamp de `train`, hace que `make train` NO vuelva a entrenar ese
+#     seed: la corrida real generaria desde un adapter de 30 pasos; se detecta
+#     leyendo el recibo (el canonico tiene "smoke": false y "max_steps": -1);
+#   - un seed kill a mitad deja out/adapters/seed<S>/ con solo runs/ (event
+#     files), sin adapter ni recibo: es basura que ademas confunde a `status`;
+#   - 04 salta los TSV que EXISTEN (04_generate.py:176), asi que un TSV truncado
+#     por el kill cuenta como generado y 05 lo rechaza despues (exige 191 filas):
+#     se borra todo TSV con un numero de filas distinto del canonical.
+clean-probe: | _root _no_run
+	@found=0; \
+	for r in $(OUT)/adapters/seed*/train_receipt.json; do \
+		[ -e "$$r" ] || continue; \
+		if grep -qE '"smoke": true|"max_steps": [0-9]' "$$r"; then \
+			echo "  adapter de prueba  $$(dirname "$$r")  (smoke o --max-steps)"; \
+			rm -rf "$$(dirname "$$r")"; found=1; \
+		fi; \
+	done; \
+	for d in $(OUT)/adapters/seed*; do \
+		[ -d "$$d" ] || continue; \
+		if [ ! -f "$$d/train_receipt.json" ] || [ ! -f "$$d/adapter_model.safetensors" ]; then \
+			echo "  seed abortado      $$d  (sin adapter y/o recibo)"; \
+			rm -rf "$$d"; found=1; \
+		fi; \
+	done; \
+	for t in $(OUT)/predictions/*.tsv; do \
+		[ -e "$$t" ] || continue; \
+		if [ "$$(wc -l < "$$t")" -ne 192 ]; then \
+			echo "  TSV truncado       $$t  ($$(wc -l < "$$t") filas, se esperan 192)"; \
+			rm -f "$$t"; found=1; \
+		fi; \
+	done; \
+	if [ -f $(OUT)/.generated ] && [ "$$(ls $(OUT)/predictions/*.tsv 2>/dev/null | wc -l)" -ne 40 ]; then \
+		echo "  stamp .generated con <40 TSV"; rm -f $(OUT)/.generated; found=1; \
+	fi; \
+	if [ "$$found" = 1 ]; then echo "clean-probe: restos parciales borrados"; \
+	else echo "clean-probe: no hay restos de corridas parciales"; fi
+
+# clean: TODOS los resultados de la fase 5, para volver a cero. Pide confirmacion
+# (es destructivo sobre horas de GPU) salvo CONFIRM=1. NO toca los datos: out/pairs
+# y out/leak_audit.tsv estan commiteados y out/train_set.tsv se regenera en ~3 s
+# con `make data`.
+clean: | _root _no_run
+	@echo "clean borrara los resultados de la fase 5:"; \
+	ls -d $(OUT)/adapters $(OUT)/predictions $(OUT)/scores.tsv $(OUT)/scores_long.tsv \
+		$(OUT)/parse_modes.tsv $(OUT)/figures $(OUT)/adapters.sha256 $(LOG) 2>/dev/null | sed 's/^/  /'; \
+	if [ "$(CONFIRM)" != "1" ]; then \
+		printf '¿borrar todo eso? [y/N] '; read ans; \
+		case "$$ans" in y|Y|si|SI|yes) ;; *) echo cancelado; exit 1;; esac; \
+	fi; \
+	rm -rf $(OUT)/adapters $(OUT)/predictions $(OUT)/.generated $(OUT)/.figures \
+		$(OUT)/scores.tsv $(OUT)/scores_long.tsv $(OUT)/parse_modes.tsv \
+		$(OUT)/adapters.sha256 $(OUT)/figures $(LOG); \
+	echo "fase 5 limpia (los datos siguen: make data los regenera)"
 
 # ----------------------------------------------------------------- guards
 _gpu:
@@ -171,6 +261,6 @@ sys.exit(0 if torch.cuda.is_available() else 'SIN CUDA: la Fase 5 corre en izta 
 		echo "HF_HOME=$(HF_HOME) no existe (pesos base; README §1)"; exit 1; fi
 
 _lock:
-	@if pgrep -f "[0]3_train_lora|[0]4_generate" > /dev/null 2>&1; then \
+	@if pgrep -f "$(GPU_RE)" > /dev/null 2>&1; then \
 		echo "ya hay entrenamiento/generacion corriendo en la 3090:"; \
-		pgrep -af "[0]3_train_lora|[0]4_generate"; exit 1; fi
+		pgrep -af "$(GPU_RE)"; exit 1; fi
