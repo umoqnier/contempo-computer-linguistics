@@ -18,8 +18,9 @@ Forma (diseño acordado en el estudio, rev 0):
  - La pérdida cubre SOLO el completion (completion_only_loss en 03).
 
 Salida: out/train_set.tsv (gitignored): direction, prompt, completion,
-is_identity. Esperado con los datos pinneados: 20,262 ejemplos (19,426
-no-identity + 836 identity).
+is_identity. Esperado con los datos pinneados y la regla de contención del
+§2a de proyecto/README.md: 20,251 ejemplos (19,415 no-identity + 836
+identity).
 
 Uso (cwd = proyecto/pipeline/):
     uv run --frozen --no-sync python 02_build_training_set.py

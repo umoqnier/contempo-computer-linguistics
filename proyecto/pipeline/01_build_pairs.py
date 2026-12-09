@@ -8,9 +8,17 @@ documento, ...]). Decisión B del estudio: AMBOS lados del par son salida del
 FST py-elotl (Normalizer); las etiquetas nativas del corpus se usan solo como
 pista en la auditoría de acuerdo, nunca como targets.
 
-Exclusión (parte de la definición del dataset): se descarta todo texto que
-coincida (NFC + casefold + espacios colapsados) con cualquier celda de los
-191+10 conjuntos test/support publicados.
+Exclusión (parte de la definición del dataset, regla de CONTENCIÓN — ver
+leak_lib.py): se descarta todo texto del corpus en el que alguna sentencia de
+los 191+10 conjuntos test/support publicados aparezca como SUBCADENA (bajo la
+clave NFC + casefold + espacios colapsados), ya sea en su forma cruda o en
+cualquiera de sus formas FST.
+
+Por qué contención y no igualdad: los textos de tsunkua son segmentos largos y
+una oración del test set puede estar INCLUIDA literalmente dentro de uno. La
+coincidencia exacta es ciega a ese caso (fue el leak de la fila 136 del test
+set, 5 ejemplos de entrenamiento). Sobre el set pinneado la regla de contención
+cuesta 1 fila de corpus por nivel, así que el costo en datos es nulo.
 
 Salidas en out/pairs/: pairs.tsv (direction, source_form, target_form),
 audit.tsv (conteos + gate de señal ≥1000 pares no-identity por dirección +
@@ -23,10 +31,9 @@ Uso (cwd = proyecto/pipeline/):
 import collections
 import csv
 import pathlib
-import re
 import sys
-import unicodedata
 
+import leak_lib
 import otomi_protocol as P
 from elotl.corpus import load as load_corpus
 from elotl.otomi.orthography import Normalizer
@@ -34,13 +41,8 @@ from elotl.otomi.orthography import Normalizer
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out" / "pairs"
 
-EXCLUDE_COLS = (
-    "ORIGIN",
-    "OTS",
-    "INALI",
-    "OTQ",
-    "fon",
-)  # sin columnas de índice/rank/SOURCE
+# Las columnas que definen una sentencia de evaluación viven en leak_lib
+# (PHRASE_COLS), compartidas con el auditor.
 NORMS = ("ots", "inali", "otq")
 DIRECTIONS = {
     "OTS->INALI": ("ots", "inali"),
@@ -52,42 +54,46 @@ DIRECTIONS = {
 
 
 def key(text: str) -> str:
-    """Clave de comparación: NFC, casefold, espacios colapsados."""
-    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip().casefold()
+    """Clave de comparación: NFC, casefold, espacios colapsados.
+
+    Delegada en leak_lib.key para que la exclusión y la auditoría usen
+    literalmente la misma llave."""
+    return leak_lib.key(text)
 
 
 def load_exclusion() -> set:
-    out = set()
-    for name in ("oto_test_set.tsv", "oto_support_set.tsv"):
-        with (P.SENT / name).open(encoding="utf-8") as fh:
-            rows = list(csv.DictReader(fh, delimiter="\t"))
-        for row in rows:
-            for col in EXCLUDE_COLS:
-                v = (row.get(col) or "").strip()
-                if v:
-                    out.add(key(v))
-    return out
+    """Nivel 1: las sentencias de evaluación como patrones de contención.
+
+    Devolvemos patrones (no claves a igualar): un texto crudo se descarta si
+    algún patrón está INCLUIDO en su clave. Ver leak_lib."""
+    return leak_lib.eval_sentences()
 
 
 def load_eval_strings() -> set:
-    """TODAS las cadenas que aparecen en la evaluación: inputs y gold de las 5
-    direcciones del test set (incluida la columna mixta recuperada de
-    clean_results) y todas las celdas del support set.
+    """Patrones del SEGUNDO nivel de exclusión (ver main).
 
-    Se usan como SEGUNDO nivel de exclusión (ver main): el primer nivel llavea
-    el TEXTO CRUDO del corpus, pero el FST colapsa near-duplicates, así que una
-    fila que sobrevive la exclusión cruda puede tener una forma FST que COLISIONA
-    con una cadena del test set (el leak de 1 fila que el estudio midió en
-    leak_audit.txt: tsunkua.csv:959, cuyo FST_inali/FST_otq son inputs del eval).
-    Este nivel cierra ese canal: excluye la fila si CUALQUIERA de sus formas FST
-    (ots/inali/otq) coincide con una cadena de evaluación."""
-    test, support = P.load_sets()
-    keys = set()
+    El primer nivel llavea el TEXTO CRUDO del corpus, pero el FST colapsa
+    near-duplicates, así que una fila que sobrevive la exclusión cruda puede
+    tener una forma FST que colisiona con una cadena del test set (el leak de 1
+    fila que el estudio midió en leak_audit.txt: tsunkua.csv:959, cuyo
+    FST_inali/FST_otq son inputs del eval). Este nivel cierra ese canal: se
+    excluye la fila si CUALQUIERA de sus formas FST (ots/inali/otq) CONTIENE una
+    cadena de evaluación (contención, no igualdad — ver leak_lib).
+
+    IMPORTANTE (cambio al pasar de igualdad a contención): los patrones son SOLO
+    sentencias. Antes se metían TAMBIÉN todas las celdas del support set, lo que
+    bajo igualdad era inocuo y bajo contención es veneno: las columnas de
+    metadato (index, rank) aportan cadenas de 1-3 caracteres ('2', '15', '189')
+    que están subcadenas de prácticamente todo el corpus. Por eso aquí se
+    enumeran las columnas de sentencia explícitamente y no `row.astype(str)`.
+    El conjunto resultante es el de leak_lib más los inputs/gold de las 5
+    direcciones, que para el set pinneado ya están cubiertos."""
+    test, _ = P.load_sets()
+    keys = set(leak_lib.eval_sentences())
     for d in P.DIRECTIONS:
         for col in (P.source_column(test, d[0]), P.gold_column(test, d)):
-            keys.update(key(x) for x in col)
-    for _, row in support.iterrows():
-        keys.update(key(v) for v in row.astype(str))
+            keys.update(k for k in (key(x) for x in col) if k)
+    # el orden de busqueda (patrón más largo primero) lo aplica leak_lib.hits_in
     return keys
 
 
@@ -111,11 +117,14 @@ def main():
 
     norms = {n: Normalizer(n) for n in NORMS}
 
-    # 1) exclusión + deduplicación intra-corpus
+    # 1) exclusión nivel 1 (CONTENCIÓN: una sentencia del eval incluida en el
+    #    texto crudo) + deduplicación intra-corpus
+    keys_crudos = [key(text) for text, _, _ in corpus]
+    en_eval = set(leak_lib.hits_in(keys_crudos, excl))
     texts, seen, n_excl = [], set(), 0
-    for text, label, src in corpus:
-        k = key(text)
-        if not k or k in excl or k in seen:
+    for i, (text, label, src) in enumerate(corpus):
+        k = keys_crudos[i]
+        if not k or i in en_eval or k in seen:
             n_excl += 1
             continue
         seen.add(k)
@@ -128,13 +137,14 @@ def main():
     ]
 
     # 2b) exclusión de SEGUNDO NIVEL: una fila se descarta también si alguna de
-    # sus formas FST colisiona con una cadena del conjunto de evaluación
-    # (cierra el leak de salida-FST del estudio en su raíz; ver load_eval_strings)
+    # sus formas FST CONTIENE una cadena del conjunto de evaluación (contención:
+    # cierra en su raíz tanto la colisión de salida-FST del estudio como la
+    # oración del test incluida dentro de un texto largo; ver load_eval_strings)
     eval_keys = load_eval_strings()
     n_coll = 0
     kept = []
     for item in forms:
-        if any(key(v) in eval_keys for v in item[3].values()):
+        if leak_lib.hits_in([key(v) for v in item[3].values()], eval_keys):
             n_coll += 1
             continue
         kept.append(item)
@@ -203,12 +213,31 @@ def main():
             [
                 "corpus",
                 "tsunkua (elotl.corpus.load)",
-                "n_dropped_fst_collision",
+                "n_dropped_fst_contains_eval",
                 n_coll,
             ]
         )
         w.writerow(
             ["corpus", "tsunkua (elotl.corpus.load)", "n_surviving_texts", len(forms)]
+        )
+        w.writerow(
+            [
+                "exclusion",
+                "leak rule (leak_lib)",
+                "match_rule",
+                (
+                    "containment(NFC+casefold+espacios): sentencia del eval"
+                    " subcadena del crudo o de alguna forma FST"
+                ),
+            ]
+        )
+        w.writerow(
+            [
+                "exclusion",
+                "leak rule (leak_lib)",
+                "n_eval_sentence_patterns",
+                len(eval_keys),
+            ]
         )
         for (scope, k), c in audit.items():
             for metric, v in c.items():
@@ -239,7 +268,8 @@ def main():
 
     print(
         f"textos sobrevivientes: {len(forms)} "
-        f"(descartados {n_excl} por crudo/duplicado, {n_coll} por colisión FST-out)"
+        f"(descartados {n_excl} por contención-cruda/duplicado, {n_coll} por "
+        f"contención FST-out; {len(eval_keys)} patrones del eval)"
     )
     n_pass = 0
     for d in DIRECTIONS:
