@@ -28,7 +28,7 @@ archivos existentes se saltan. Escribe out/predictions/gen_meta.json con las
 versiones exactas de la corrida reportada.
 
 Uso (cwd = proyecto/pipeline/):
-  GPU (izta):  export HF_HUB_OFFLINE=1 HF_HOME=/mnt/.../.cache/huggingface
+  GPU (izta):  export HF_HOME=/mnt/.../.cache/huggingface
                uv run --frozen --no-sync python 04_generate.py --seeds 0 1 2
   CPU smoke:   uv run --frozen --no-sync python 04_generate.py --systems seed0 \
                    --directions ots2otq --limit 3

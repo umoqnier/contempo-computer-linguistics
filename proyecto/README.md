@@ -7,12 +7,12 @@ baselines publicados. Plan completo y decisiones: [`../docs/PLAN.md`](../docs/PL
 
 | Paso | Script | Dónde corre | Tiempo |
 |---|---|---|---|
-| Validaciones de fidelidad | `verify_prompts.py`, `check_evaluator.py`, `test_parse.py` | laptop o izta (CPU) | segundos |
-| 01 Pares FST + exclusión | `01_build_pairs.py` | laptop o izta (CPU) | ~2 min |
-| 02 Set de entrenamiento | `02_build_training_set.py` | laptop o izta (CPU) | ~10 s |
-| Auditoría de leak | `leak_audit.py` | donde exista `out/train_set.tsv` (CPU) | ~10 s |
-| 03 Entrenamiento LoRA | `03_train_lora.py` | **izta (GPU)** (smoke: también GPU) | ~76 min/seed |
-| 04 Generación | `04_generate.py` | **izta (GPU)** | ~1 h (40 archivos) |
+| Validaciones de fidelidad | `verify_prompts.py`, `check_evaluator.py`, `test_parse.py`, `test_leak.py` | laptop o izta (CPU) | segundos |
+| 01 Pares FST + exclusión | `01_build_pairs.py` | laptop o izta (CPU) | ~2 s (medido en izta) |
+| 02 Set de entrenamiento | `02_build_training_set.py` | laptop o izta (CPU) | ~0.4 s |
+| Auditoría de leak | `leak_audit.py` (+ `leak_lib.py`) | donde exista `out/train_set.tsv` (CPU) | ~2 s |
+| 03 Entrenamiento LoRA | `03_train_lora.py` | **izta (GPU)** (smoke: también GPU) | ~49 min/seed (kernels; ~77 con el fallback) |
+| 04 Generación | `04_generate.py` | **izta (GPU)** | ~40 min (40 archivos) |
 | 05 Puntuación | `05_score.py` | izta (CPU) | ~1 min |
 | Figuras | `make_figures.py` | donde haya `out/scores.tsv` | ~10 s |
 | Publicación HF | `publish_hub.py` | laptop (red + token) | ~5 min |
@@ -60,18 +60,51 @@ sha256sum fstvsicl/normalization/sentence_sets/oto_test_set.tsv \
 El corpus de entrenamiento (`tsunkua`) no se descarga: viene dentro del paquete
 `elotl` 0.1.1 del lock y se lee con la API oficial (`elotl.corpus.load`).
 
-**Pesos base:** en izta viven en el hub store compartido (solo lectura; offline
-para no tocar `.lock` de root):
+**Pesos base:** en izta viven en el hub store compartido (es de nuestro usuario,
+es escribible):
 
 ```sh
 cd proyecto/pipeline
-export HF_HUB_OFFLINE=1
 export HF_HOME=/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface  # = $TETRA_SSD/models/.cache/huggingface
 ```
 
-Si `from_pretrained("unsloth/Qwen3.5-0.8B")` falla con offline (blobs
-desalojados): `unset HF_HUB_OFFLINE` una vez para re-descargar (~1.7 GB) y
-volver a exportarlo.
+Con red disponible **no** se pone `HF_HUB_OFFLINE=1`: se deja que huggingface_hub
+verifique y traiga lo que falte (una comprobación de metadatos, barata). La
+ventaja de apuntar `HF_HOME` al store compartido sigue siendo no re-descargar
+los ~1.7 GB del base si ya están. `HF_HUB_OFFLINE=1` es opcional para correr sin
+red una vez que todo está cacheado (ver el chequeo de abajo).
+
+**Kernels de hub (verificado en izta 2026-12-09):** las 18 capas de atención
+lineal de Qwen3.5 hacen que transformers 5.27 pida el kernel `kernels-community/fla`
+(v3), que no venía en el store. La primera corrida con red lo baja (con
+`activation`, `einops` y `mamba-ssm`: ~12 MB en total, una sola vez) a
+`$HF_HOME/hub/kernels--kernels-community--*` y a partir de ahí funciona también
+con `HF_HUB_OFFLINE=1`. Usar los kernels fusionados vale la pena; medido en la
+3090 a batch 16 / batch 32:
+
+| régimen | entrenamiento | generación |
+|---|---|---|
+| kernels de hub (default) | **0.77 s/it** → ~49 min/seed | 0.30 s/frase |
+| `USE_HUB_KERNELS=NO` (fallback PyTorch) | 1.22 s/it → ~77 min/seed | 0.24 s/frase |
+
+El registro del estudio es ~76 min/seed, o sea 1.6× más lento que con kernels:
+es el fallback de PyTorch, que es lo que tenía la corrida promovida. La calidad
+no cambia (misma matemática; en el smoke el `train_loss` final es 1.447 con
+kernels vs 1.448 con el fallback), así que para la corrida canónica vale la pena
+ir con kernels y reportar la diferencia de velocidad como nota de
+reproducibilidad.
+
+Chequeo rápido de que el cache está completo (sin red, con kernels activos):
+
+```sh
+HF_HUB_OFFLINE=1 uv run --frozen --no-sync python - <<'PY'
+from transformers import AutoModelForCausalLM
+m = AutoModelForCausalLM.from_pretrained("unsloth/Qwen3.5-0.8B", dtype="bfloat16")
+print("OK", sum(p.numel() for p in m.parameters()) / 1e6, "M params")
+PY
+```
+
+Si algún día se desalojan blobs: quitar `HF_HUB_OFFLINE` una vez y re-descargar.
 
 ## 2. Validaciones (baratas; correr primero, siempre)
 
@@ -81,20 +114,68 @@ Desde `proyecto/pipeline/`:
 uv run --frozen --no-sync python verify_prompts.py    # FIDELIDAD DE LOS PROMPTS
 uv run --frozen --no-sync python check_evaluator.py   # FIDELIDAD DEL EVALUADOR
 uv run --frozen --no-sync python test_parse.py        # casos del parseo de salida
+uv run --frozen --no-sync python test_leak.py         # casos de la REGLA DE LEAK
 uv run --frozen --no-sync python 05_score.py --check-teacher  # FIDELIDAD DEL MAESTRO FST
 uv run --frozen --no-sync python leak_audit.py        # AUDITORÍA DE LEAK (tras 01+02)
 ```
 
-Salidas esperadas (verificadas en la laptop el 2026-12-07):
+Salidas esperadas (verificadas en izta el 2026-12-09):
 
 - `PASS: 6 templates del notebook exactas, 4 cadenas del Apéndice C presentes`
 - `PASS 44  FAIL 0  no-file 1` + `FIDELIDAD DEL EVALUADOR: MET`
 - `PASS: 14 casos de modo+parse, 3 extra, invariantes OK`
+- `PASS: 12 casos de la regla de leak (contención) OK`
 - tabla de 5 filas `PASS` + `FIDELIDAD DEL MAESTRO FST: MET`
-- `AUDITORÍA DE LEAK: MET` (0 hits en canales sources y targets)
+- `AUDITORÍA DE LEAK: MET` (0 hits en los 3 canales: `prompt_full`,
+  `prompt_source`, `targets`; `patrones de sentencia del eval: 428`)
 
 Escriben `out/evaluator_check.tsv`, `out/fst_teacher_check.tsv` y
 `out/leak_audit.tsv` (commiteables).
+
+## 2a. Regla de leak: CONTENCIÓN, no igualdad (decisión 2026-12-09)
+
+**El agujero**. El pipeline filtraba con COINCIDENCIA EXACTA de la clave
+normalizada (NFC + casefold + espacios). Eso no alcanza: los textos de
+`tsunkua` son segmentos largos y una oración del test set puede aparecer
+VERBATIM dentro de uno. Medido sobre el set pinneado: la **fila 136 del test
+set** (OTS `ja bi jäni ra ñ'udi, ma kjä'iju̱ bi ent'i gatjo majye̱gi nuya
+nzu̱te`, 68 caracteres) está incluida en un texto crudo de tsunkua del que se
+derivaban **5 ejemplos de entrenamiento** — su forma OTS como SOURCE del prompt
+y sus formas INALI/OTQ/ORIGIN como TARGET del completion. La exclusión exacta
+(niveles 1 y 2) era ciega: la clave del texto crudo es mucho más larga que la
+oración del test. El `leak_audit.py` viejo no lo veía por la misma razón.
+
+**La regla** (`leak_lib.py`, fuente única compartida por 01 y el auditor): un
+texto del corpus se descarta si alguna **sentencia** de evaluación es
+**subcadena** (bajo la misma clave) de su texto crudo o de cualquiera de sus
+tres formas FST. El auditor aplica la misma regla al `train_set.tsv` final por
+tres canales: `prompt_full` (el prompt tal como lo tokeniza TRL, incluidos los
+shots few-shot), `prompt_source` (solo la línea `SRC:`) y `targets`.
+
+**Qué cuenta como sentencia** (`leak_lib.PHRASE_COLS`): las columnas de frase
+del test y del support set — `ORIGIN`, `OTS`, `INALI`, `OTQ` — más la columna
+fuente mixta OTS-o-OTQ recuperada de `clean_results`. Son **428 patrones**,
+longitud mínima 13. Quedan fuera a propósito:
+
+- `SOURCE` (5-13 caracteres: "Mezquital", "Cantares"…): es metadato, no una
+  oración; como patrón de contención se comería el corpus entero.
+- `fon` (transcripción fonológica): no es una ortografía que el modelo aprenda
+  a producir ni input/gold de las 5 direcciones. El auditor **la reporta** como
+  cobertura aparte (`report_only:…:fon`, 0 hits) para que la decisión sea
+  visible y no un punto ciego silencioso.
+
+**Trampa al cambiar de igualdad a contención**: el `leak_audit.py` viejo metía
+como patrón *todas* las celdas del support set (`row.astype(str)`). Bajo
+igualdad era inocuo; bajo contención las columnas de metadato (`index`,
+`rank`) aportan cadenas de 1-3 caracteres (`'2'`, `'15'`, `'189'`) que son
+subcadenas de casi todo el corpus — medido: descartaba **68** textos de más.
+Por eso los patrones son solo frases y `test_leak.py` lo fija como invariante
+(«patrones: sin metadato corto»).
+
+**Coste de la regla** (verificado sobre el set pinneado): exactamente **1**
+texto de corpus por nivel (la misma fila, la del leak) → 20,251 ejemplos en vez
+de 20,256. Verificación independiente (fuerza bruta sin `leak_lib`, patrón a
+patrón sobre cada prompt, completion y par): **0 fugas**.
 
 ## 2b. Set de entrenamiento: SFT con el template publicado (+ ejemplos)
 
@@ -189,18 +270,19 @@ OTS: <oración a evaluar>
 OTQ: [Your prediction here]
 ```
 
-Flujo de construcción, con números verificados en la laptop (2026-12-07):
+Flujo de construcción, con números verificados en izta (2026-12-09, regla de
+contención del §2a):
 
 1. **Corpus**: `tsunkua` vía la API de elotl → 4,923 filas otomí (texto, variante, documento; NO se usan como targets: decisión B).
-2. **Exclusión nivel 1**: se descarta quien coincida (NFC+casefold+espacios) con cualquier celda del test/support → −276 (incluye duplicados intra-corpus).
-3. **Exclusión nivel 2** (nueva en este experimento): se descarta quien tenga una forma FST que colisione con una cadena del eval (inputs+gold de las 5 direcciones + support) → −1 (la fila que el estudio registró como leak medido: tsunkua.csv:959). Sobreviven **4,646** textos.
-4. **Pares por FST**: cada texto pasa por los tres normalizadores py-elotl (ots/inali/otq) y se generan los pares (FST_fuente → FST_target) de las 5 direcciones → 27,081 pares (no-identity 3,801/4,126/3,846/3,846/3,846).
+2. **Exclusión nivel 1** (contención): se descarta quien CONTENGAN (NFC+casefold+espacios) una sentencia del test/support → −277 (incluye duplicados intra-corpus).
+3. **Exclusión nivel 2** (contención en la salida): se descarta quien tenga una forma FST que contenga una sentencia del eval → −1 (la fila del leak: la oración de la fila 136 del test incluida en un texto largo; el estudio había registrado como leak medido tsunkua.csv:959). Sobreviven **4,645** textos.
+4. **Pares por FST**: cada texto pasa por los tres normalizadores py-elotl (ots/inali/otq) y se generan los pares (FST_fuente → FST_target) de las 5 direcciones → 27,870 pares (no-identity 3,800/4,125/3,845/3,800/3,845).
 5. **Sub-peso de identidades**: los pares donde la norma fuente no cambia nada se conservan 1-in-10 (hash determinista, sin RNG) — enseñan dónde NO reescribir sin inundar el set.
 6. **Forma de SFT**: cada ejemplo se escribe como (prompt, completion) con el template verbatim de arriba (misma llamada `P.build_prompt("zero-shot", ...)` en entrenamiento y evaluación) y `completion_only_loss`: el modelo aprende a generar la oración normalizada, no a recitar el prompt. **Sí, es SFT** (instrucción → respuesta), no un par de traducción crudo.
 
 ¿Por qué el prompt está en el texto de entrenamiento? Tres razones, en orden de peso:
 
-- **Sin el prompt, los pares crudos son ambiguo**: un mismo texto fuente tiene targets DISTINTOS según la dirección (p. ej. `X→OTS` y `X→OTQ` salen diferentes). Medido sobre el set actual: **921 de 8,288 sources (11%) tienen 2 targets distintos**; un modelo entrenado con pares crudos recibe objetivos contradictorios para la misma entrada. La dirección SOLO se especifica por el prompt.
+- **Sin el prompt, los pares crudos son ambiguo**: un mismo texto fuente tiene targets DISTINTOS según la dirección (p. ej. `X→OTS` y `X→OTQ` salen diferentes). Medido sobre el set actual: **919 de 8,283 sources (11%) tienen 2 targets distintos**; un modelo entrenado con pares crudos recibe objetivos contradictorios para la misma entrada. La dirección SOLO se especifica por el prompt. (Dentro de una misma dirección la tarea es funcional: 0 de 20,170 pares (dirección, fuente) tienen dos completions distintos.)
 - **Consistencia train/test**: el prompt de entrenamiento es el template zero-shot publicado, byte a byte igual al que verá en evaluación (`P.build_prompt` es la misma llamada en ambos lados). Si entrenáramos pares crudos y evaluáramos con prompt (o viceversa), habría desajuste de formato — una de las causas de fallo del piso sin entrenar.
 - **Costo nulo**: la pérdida es solo sobre el completion; el prompt funciona como condición (input), exactamente como en cualquier modelo instruction-tuned.
 
@@ -211,20 +293,30 @@ La alternativa "pares crudos sin prompt" existe solo como modelo de traducción 
 ```sh
 uv run --frozen --no-sync python 01_build_pairs.py       # out/pairs/pairs.tsv (+audit)
 uv run --frozen --no-sync python 02_build_training_set.py  # out/train_set.tsv
+uv run --frozen --no-sync python leak_audit.py          # out/leak_audit.tsv (MET)
 ```
 
-Esperado con los datos pinneados (verificado en la laptop 2026-12-07):
+Esperado con los datos pinneados (verificado en izta 2026-12-09, regla de
+contención del §2a):
 
-- `01`: 4,646 textos sobrevivientes (−276 crudos, −1 colisión FST-out); pares
-  no-identity 3,801 / 4,126 / 3,846 / 3,846 / 3,846; gate de señal 5/5;
+- `01`: 4,645 textos sobrevivientes (−277 por contención-cruda/duplicado, −1 por
+  contención FST-out); 428 patrones del eval; pares
+  no-identity 3,800 / 4,125 / 3,845 / 3,800 / 3,845 (en el orden
+  OTS→INALI / OTS+OTQ→INALI / OTS→OTQ / INALI→OTS / OTQ→OTS); gate de señal 5/5;
   acuerdos 0.704 (Mezquital↔FST_inali) y 0.258 (Edomex↔FST_ots).
-- `02`: **20,256 ejemplos** (19,420 no-identity + 836 identity).
+- `02`: **20,251 ejemplos** (19,415 no-identity + 836 identity).
+- `leak_audit.py`: `AUDITORÍA DE LEAK: MET`, 0 hits en los 3 canales.
 
 Diferencias contra el registro del estudio (4,647 textos / 20,262 ejemplos):
-exactamente la fila del leak (tsunkua.csv:959) removida por la exclusión de
-nivel 2 — 6 ejemplos menos. `out/pairs/audit.tsv` ya NO es idéntico celda a
-celda al del registro (cambia la fila `n_dropped_fst_collision` y los conteos
-de la fila removida); la auditoría vigente es `out/leak_audit.tsv`.
+la fila del leak de salida (tsunkua.csv:959) removida por la exclusión de nivel
+2, más la fila cruda que contenía la oración de la fila 136 del test (−1 texto,
+−5 ejemplos al pasar de igualdad a contención; ver §2a). El registro del estudio
+además listaba INALI→OTS como 3,846; el valor real en `audit.tsv` es 3,800
+(igual a OTS→INALI, que es el emparejamiento coherente). `out/pairs/audit.tsv`
+ya NO es idéntico celda a celda al del registro (cambia la fila
+`n_dropped_fst_contains_eval` — renombrada —, la nueva fila `exclusion/leak
+rule (leak_lib)` y los conteos de las filas removidas); la auditoría vigente es
+`out/leak_audit.tsv`.
 
 ## 4. Smoke en GPU (minutos; antes de la corrida completa)
 
@@ -234,16 +326,18 @@ uv run --frozen --no-sync python 04_generate.py --systems base seed0 \
     --directions ots2otq --limit 3 --modes completion
 ```
 
-Qué valida: el mecanismo de entrenamiento (5 pasos sobre 512 ejemplos; el
-receipt debe reportar **10,822,656 params entrenables**), y la generación con
+Qué valida: el mecanismo de entrenamiento (5 pasos sobre la submuestra
+determinista `iloc[::40].head(512)` → **507 ejemplos** con los 20,251 actuales;
+recuerda que el número baja si el set cambia), y la generación con
 parseo — inspeccionar `out/predictions/completion__seed0__ots2otq.tsv`: las
-columnas `output_raw` / `output_parsed` / `parse_mode` deben estar pobladas.
+columnas `output_raw` / `output_parsed` / `parse_mode` deben estar pobladas. El
+receipt debe reportar **10,822,656 params entrenables**.
 Con el adapter del smoke (5 pasos) las predicciones serán basura: el smoke
 prueba tubería, no calidad. Borrar después el smoke:
 `rm -rf out/adapters/seed0 out/predictions` (el `seed0` real se entrena en 03
 completo; `04` es resumible solo si NO se borró).
 
-## 5. Corrida completa en izta (GPU, ~6-7 h de máquina)
+## 5. Corrida completa en izta (GPU, ~3 h de máquina con kernels de hub)
 
 Entrenamiento de 3 seeds + generación de los 40 archivos (2 modos × 4 sistemas
 [base, seed0-2] × 5 direcciones). El sistema `base` es el **baseline sin
@@ -252,7 +346,8 @@ que las filas entrenadas):
 
 ```sh
 cd ~/devel/contempo-computer-linguistics/proyecto/pipeline
-export HF_HUB_OFFLINE=1 HF_HOME=/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
+export HF_HOME=/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
+# (opcional, si se quiere correr sin red: export HF_HUB_OFFLINE=1 — ver §1)
 nohup sh -c 'uv run --frozen --no-sync python 01_build_pairs.py \
   && uv run --frozen --no-sync python 02_build_training_set.py \
   && uv run --frozen --no-sync python leak_audit.py \
@@ -273,8 +368,11 @@ ls out/predictions/*.tsv 2>/dev/null | wc -l          # de 40
 pgrep -af "train_lora|04_generate" | grep -v grep     # vacío + sin COMPLETA = murió
 ```
 
-Resumen de tiempos del registro: 3,801 pasos/seed a ~1.2 s/it ≈ 76 min/seed;
-generación 0.16-0.21 s/frase (batch 32, padding a la izquierda).
+Tiempos medidos en izta con los 20,251 ejemplos y los kernels de hub (ver §1):
+**3,798 pasos/seed** (1,266 por época × 3) a ~0.77 s/it ≈ **49 min/seed**;
+generación ~0.30 s/frase a batch 32 (padding a la izquierda) ≈ 38 min los 40
+archivos. Con `USE_HUB_KERNELS=NO` (el régimen del registro, ~1.2 s/it) son
+~77 min/seed y 0.24 s/frase.
 
 **Resumir:** `04` salta los `out/predictions/*.tsv` existentes (solo re-corre
 `04`… `make_figures` si murió en generación). `03` NO es resumible a mitad de
@@ -290,7 +388,8 @@ trabajo a la vez en la 3090.
   del mismo experimento** (comparación principal); expected value cerca del
   registro de nov (4.46/3.51/5.10/4.67/4.72, sd ≤0.6; versiones nuevas pueden
   mover ±~1 pp sin invalidar);
-- `leak_audit.py` en `run.log`: `AUDITORÍA DE LEAK: MET` (0 hits, ambos canales);
+- `leak_audit.py` en `run.log`: `AUDITORÍA DE LEAK: MET` (0 hits en los 3 canales
+  `prompt_full`/`prompt_source`/`targets`);
 - `05` también escribe `out/parse_modes.tsv` (auditoría del parseo; en el
   adapter domina `clean`, en `base` completion se esperan `cot-leak`/`stub-echo`).
 
@@ -316,8 +415,10 @@ laptop): `out/pairs/audit.tsv`, `out/pairs/sample_diffs.tsv`,
 `out/predictions/gen_meta.json`, `out/adapters.sha256`, `out/figures/*.png`,
 `run.log` (si < 5 MB).
 
-Pesados gitignored (se quedan en izta): `pairs.tsv`, `train_set.tsv`,
-`out/adapters/`, `out/predictions/*.tsv`. El adapter **publicado** (el mejor
+Pesados gitignored (se quedan en izta): `train_set.tsv`, `out/adapters/`,
+`out/predictions/*.tsv`. ATENCIÓN: `out/pairs/pairs.tsv` **SÍ se commitea**
+(4.2 MB) — es la única salida pesada excluida de la exclusión, por
+`.gitignore:16`. El adapter **publicado** (el mejor
 seed) viaja a la laptop para publicar y para el notebook sin depender del Hub:
 
 ```sh
@@ -372,9 +473,11 @@ proyecto/pipeline/
 ├── verify_prompts.py        # fidelidad de los prompts (PASS/FAIL, sin archivo)
 ├── check_evaluator.py       # fidelidad del evaluador   → out/evaluator_check.tsv
 ├── test_parse.py            # casos del parseo de salidas
-├── 01_build_pairs.py        # → out/pairs/{pairs,audit,sample_diffs}.tsv (exclusión 2 niveles)
+├── leak_lib.py              # REGLA DE LEAK (contención) — fuente única, la usan 01 y el auditor
+├── test_leak.py             # casos de la regla de leak (búsqueda, llave, patrones)
+├── 01_build_pairs.py        # → out/pairs/{pairs,audit,sample_diffs}.tsv (exclusión 2 niveles, contención)
 ├── 02_build_training_set.py # → out/train_set.tsv
-├── leak_audit.py            # → out/leak_audit.tsv (0 hits en sources y targets)
+├── leak_audit.py            # → out/leak_audit.tsv (0 hits: prompt_full, prompt_source, targets)
 ├── 03_train_lora.py         # → out/adapters/seed{S}/ (+train_receipt.json)
 ├── 04_generate.py           # → out/predictions/<mode>__<sys>__<dir>.tsv (raw/parsed/mode) + gen_meta.json
 ├── 05_score.py              # → out/{scores,scores_long,parse_modes}.tsv; --check-teacher → fst_teacher_check.tsv
@@ -382,9 +485,11 @@ proyecto/pipeline/
 └── publish_hub.py           # adapter + model card → HF Hub
 ```
 
-Ignorados (regenerables/pesados): `pairs.tsv`, `train_set.tsv`, `adapters/`,
-`predictions/*.tsv`, `hf-cache/`, `run.log`. Commiteables: el resto de
-`out/` (ver `.gitignore` raíz, que lista las excepciones).
+Ignorados (regenerables/pesados): `train_set.tsv`, `adapters/`,
+`predictions/*.tsv`, `hf-cache/`, `out/run.log`. Commiteables: el resto de
+`out/`, **incluido `pairs/pairs.tsv`** (ver `.gitignore` raíz, que lista las
+excepciones). El `run.log` de la §5 se escribe en `proyecto/pipeline/`, que NO
+está ignorado: sí es commiteable si pesa < 5 MB.
 
 ## 10. Números de referencia (registro del estudio, nov 2026)
 
@@ -400,5 +505,9 @@ WER % modo completion, media de 3 seeds (fuente: `scores.tsv` del estudio en
 | OTQ→OTS | 4.72 | 6.08 | 14.39 | 27.40 |
 
 La corrida nueva de este experimento (transformers 5.27 vs 5.20.2, pesos
-re-descargados, baseline `base` regenerado) es la que se reporta en la
-memoria; esta tabla es solo para el control de cordura de la re-corrida.
+re-descargados, baseline `base` regenerado, regla de contención del §2a —
+20,251 ejemplos en vez de 20,262 — y kernels de hub) es la que se reporta en la
+memoria; esta tabla es solo para el control de cordura de la re-corrida. Las
+cinco filas entrenadas con la regla nueva difieren de esta tabla solo por los 5
+ejemplos retirados (0.025 % del set), así que un desplazamiento de ≲1 pp es
+esperable y no invalida nada.

@@ -14,8 +14,9 @@ entrenar) y --smoke recomendado (5 pasos + submuestra: valida el mecanismo,
 no el resultado).
 
 En la GPU de la corrida canónica (izta), pesos base desde el hub store
-compartido sin tocar la red:
-    export HF_HUB_OFFLINE=1 HF_HOME=/mnt/.../models/.cache/huggingface
+compartido (la red se deja activa para que huggingface_hub traiga lo que falte;
+los kernels de hub de la atención lineal se cachean la primera vez):
+    export HF_HOME=/mnt/.../models/.cache/huggingface
 
 Uso (cwd = proyecto/pipeline/):
     uv run --frozen --no-sync python 03_train_lora.py --seed 0
