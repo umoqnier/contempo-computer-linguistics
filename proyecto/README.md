@@ -345,16 +345,28 @@ entrenar regenerado de este experimento** (mismos pesos, protocolo y versiones
 que las filas entrenadas):
 
 ```sh
-cd ~/devel/contempo-computer-linguistics/proyecto/pipeline
+cd ~/devel/contempo-computer-linguistics
 export HF_HOME=/mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
 # (opcional, si se quiere correr sin red: export HF_HUB_OFFLINE=1 — ver §1)
-nohup sh -c 'uv run --frozen --no-sync python 01_build_pairs.py \
+make run        # lanza la cadena completa en segundo plano y devuelve enseguida
+```
+
+`make run` es `setsid nohup make phase5 > proyecto/pipeline/run.log 2>&1 &`: el
+trabajo sobrevive a cerrar el ssh **y** a que muera el shell que lo lanzó
+(`nohup` solo ignora SIGHUP; `setsid` lo desacopla de la sesión de control).
+Es relanzable: re-anuda donde quedó (los seeds ya entrenados no se re-entrenan,
+`04` salta los TSV existentes); `03` no es resumible a mitad de un seed, ese seed
+se corre entero. La cadena equivalante a mano, sin make:
+
+```sh
+cd ~/devel/contempo-computer-linguistics/proyecto/pipeline
+nohup setsid sh -c 'uv run --frozen --no-sync python 01_build_pairs.py \
   && uv run --frozen --no-sync python 02_build_training_set.py \
   && uv run --frozen --no-sync python leak_audit.py \
   && for s in 0 1 2; do uv run --frozen --no-sync python 03_train_lora.py --seed $s || exit 1; done \
   && uv run --frozen --no-sync python 04_generate.py --seeds 0 1 2 \
   && uv run --frozen --no-sync python 05_score.py \
-  && uv run --frozen --no-sync python make_figures.py' > run.log 2>&1 &
+  && uv run --frozen --no-sync python make_figures.py' > run.log 2>&1 < /dev/null &
 ```
 
 Monitor (ssh izta; el trabajo sobrevive a cerrar el ssh):
@@ -393,6 +405,38 @@ trabajo a la vez en la 3090.
 - `05` también escribe `out/parse_modes.tsv` (auditoría del parseo; en el
   adapter domina `clean`, en `base` completion se esperan `cot-leak`/`stub-echo`).
 
+## 5a. Curvas de aprendizaje (dónde viven y cómo verlas)
+
+Los escalares de entrenamiento los guarda `03` en **dos sitios**, con papeles
+distintos:
+
+| dónde | qué | git |
+|---|---|---|
+| `out/adapters/seed{S}/train_receipt.json` → `log_history` | 1 fila cada `logging_steps=10` (381/seed): `loss`, `mean_token_accuracy`, `entropy`, `learning_rate`, `grad_norm`, `epoch`, `step` | **commiteable** (~120 KB) |
+| `out/adapters/seed{S}/runs/events.out.tfevents.*` | lo mismo, para el dashboard en vivo | gitignored (binario) |
+
+El **registro canónico es el JSON**: es texto, entra en git, y de él sale
+`out/figures/learning-curves.png` (altair, 4 paneles, 3 semillas), que es la
+figura que va a la memoria y al notebook. TensorBoard es opcional y solo sirve
+para vigilar la corrida en curso:
+
+```sh
+# en izta (el paquete tensorboard está en pyproject; sin él, 03 hace report_to=[]
+# y entrena igual: el tracking no consume RNG ni altera el orden de lotes)
+uv run --frozen --no-sync tensorboard --logdir out/adapters --port 6006
+```
+
+Conviene regenerar la figura sin esperar al final (el recibo se escribe al
+terminar cada seed, así que funciona con 1, 2 o 3 semillas):
+
+```sh
+cd proyecto/pipeline && uv run --frozen --no-sync python make_figures.py
+```
+
+`make_figures.py` lee primero los recibos y solo después `out/scores.tsv`: si
+aún no hay scores, emite las curvas y sale con código 0 (aviso a stderr), de
+modo que se puede correr a mitad de la fase 5.
+
 ## 6. Selección del mejor seed y colección
 
 Criterio pre-registrado (docs/PLAN.md §5b): **menor WER medio en modo
@@ -412,11 +456,12 @@ Artefactos **pequeños** commiteables (push desde izta → `git pull` en la
 laptop): `out/pairs/audit.tsv`, `out/pairs/sample_diffs.tsv`,
 `out/evaluator_check.tsv`, `out/fst_teacher_check.tsv`, `out/leak_audit.tsv`,
 `out/scores.tsv`, `out/scores_long.tsv`, `out/parse_modes.tsv`,
-`out/predictions/gen_meta.json`, `out/adapters.sha256`, `out/figures/*.png`,
-`run.log` (si < 5 MB).
+`out/predictions/gen_meta.json`, `out/adapters/seed*/train_receipt.json`,
+`out/adapters.sha256`, `out/figures/*.png`, `run.log` (si < 5 MB).
 
-Pesados gitignored (se quedan en izta): `train_set.tsv`, `out/adapters/`,
-`out/predictions/*.tsv`. ATENCIÓN: `out/pairs/pairs.tsv` **SÍ se commitea**
+Pesados gitignored (se quedan en izta): `train_set.tsv`, `out/adapters/`
+(salvo el recibo de train), `out/adapters/seed*/runs/` (event files de
+TensorBoard), `out/predictions/*.tsv`. ATENCIÓN: `out/pairs/pairs.tsv` **SÍ se commitea**
 (4.2 MB) — es la única salida pesada excluida de la exclusión, por
 `.gitignore:16`. El adapter **publicado** (el mejor
 seed) viaja a la laptop para publicar y para el notebook sin depender del Hub:
@@ -478,10 +523,10 @@ proyecto/pipeline/
 ├── 01_build_pairs.py        # → out/pairs/{pairs,audit,sample_diffs}.tsv (exclusión 2 niveles, contención)
 ├── 02_build_training_set.py # → out/train_set.tsv
 ├── leak_audit.py            # → out/leak_audit.tsv (0 hits: prompt_full, prompt_source, targets)
-├── 03_train_lora.py         # → out/adapters/seed{S}/ (+train_receipt.json)
+├── 03_train_lora.py         # → out/adapters/seed{S}/ (+train_receipt.json; +runs/ si hay tensorboard)
 ├── 04_generate.py           # → out/predictions/<mode>__<sys>__<dir>.tsv (raw/parsed/mode) + gen_meta.json
 ├── 05_score.py              # → out/{scores,scores_long,parse_modes}.tsv; --check-teacher → fst_teacher_check.tsv
-├── make_figures.py          # → out/figures/{wer-by-direction,mode-gap}.png
+├── make_figures.py          # → out/figures/{learning-curves,wer-by-direction,mode-gap}.png
 └── publish_hub.py           # adapter + model card → HF Hub
 ```
 
