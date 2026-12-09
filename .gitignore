@@ -6,8 +6,27 @@ fstvsicl/
 data/*
 !data/index.md
 
-# Artefactos del pipeline (regenerables; los checksums sí se commitean)
-proyecto/pipeline/out/
+# Artefactos del pipeline: todo regenerable y pesado queda fuera; se EXCLUYEN de
+# la exclusión los artefactos pequeños de resultado (commiteables):
+proyecto/pipeline/out/*
+!proyecto/pipeline/out/pairs/
+proyecto/pipeline/out/pairs/*
+!proyecto/pipeline/out/pairs/audit.tsv
+!proyecto/pipeline/out/pairs/sample_diffs.tsv
+!proyecto/pipeline/out/pairs/pairs.tsv
+!proyecto/pipeline/out/leak_audit.tsv
+!proyecto/pipeline/out/predictions/
+proyecto/pipeline/out/predictions/*
+!proyecto/pipeline/out/predictions/gen_meta.json
+!proyecto/pipeline/out/figures/
+proyecto/pipeline/out/figures/*
+!proyecto/pipeline/out/figures/*.png
+!proyecto/pipeline/out/scores.tsv
+!proyecto/pipeline/out/scores_long.tsv
+!proyecto/pipeline/out/parse_modes.tsv
+!proyecto/pipeline/out/adapters.sha256
+!proyecto/pipeline/out/evaluator_check.tsv
+!proyecto/pipeline/out/fst_teacher_check.tsv
 *.safetensors
 
 # Residuos
