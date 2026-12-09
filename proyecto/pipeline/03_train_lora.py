@@ -26,6 +26,7 @@ Uso (cwd = proyecto/pipeline/):
 import argparse
 import datetime
 import importlib.metadata as md
+import importlib.util
 import json
 import pathlib
 import sys
@@ -56,6 +57,50 @@ TARGET_MODULES = [
     "up_proj",
     "down_proj",  # MLP (24)
 ]
+
+
+def resolve_report_to() -> list[str]:
+    """TensorBoard es OPCIONAL: solo se usa si está instalable.
+
+    El tracking solo toca el logging: no consume RNG ni cambia el orden de los
+    lotes, así que las semillas siguen siendo comparables pase lo que pase aquí
+    (y un seed entrenado sin tracker y los demás con él lo son).
+
+    El registro canónico de las curvas es `log_history` del recibo JSON (texto,
+    commiteable, y de él sale learning-curves.png); los event files de
+    TensorBoard son binarios, quedan fuera de git y sirven para vigilar la
+    corrida en vivo:  tensorboard --logdir out/adapters
+    """
+    if importlib.util.find_spec("tensorboard") is None:
+        return []
+    try:
+        from torch.utils.tensorboard import SummaryWriter  # noqa: F401
+    except Exception as exc:  # instalación rota → se prefiere entrenar sin tracker
+        print(
+            f"aviso: tensorboard presente pero no utilizable ({exc}); sin dashboard en vivo",
+            file=sys.stderr,
+        )
+        return []
+    return ["tensorboard"]
+
+
+def make_tb_callback(out_dir: pathlib.Path):
+    """Callback de TensorBoard que escribe en `out_dir/runs`, o None si no hay TB.
+
+    En transformers 5.x `TrainingArguments` ya no tiene `logging_dir` (el callback
+    deriva el suyo de `output_dir`), así que se le pasa el writer con la ruta
+    explícita: así los event files de cada seed quedan en un directorio fijo y
+    `tensorboard --logdir out/adapters` agrupa las tres semillas.
+    """
+    if not resolve_report_to():
+        return None
+    try:
+        from torch.utils.tensorboard import SummaryWriter
+        from transformers.integrations import TensorBoardCallback
+    except Exception as exc:
+        print(f"aviso: sin callback de tensorboard ({exc})", file=sys.stderr)
+        return None
+    return TensorBoardCallback(tb_writer=SummaryWriter(log_dir=str(out_dir / "runs")))
 
 
 def main():
@@ -144,17 +189,21 @@ def main():
         logging_steps=1 if (on_cpu or args.smoke) else 10,
         save_strategy="no",
         gradient_checkpointing=not on_cpu,
+        # el tracking va por callback explícito (ver make_tb_callback): en
+        # transformers 5.x ya no existe logging_dir, así que el writer se crea aquí
         report_to=[],
         completion_only_loss=True,
         max_length=768,
         use_cpu=on_cpu,
     )
+    tb_callback = make_tb_callback(out)
     trainer = SFTTrainer(
         model=model,
         args=cfg,
         train_dataset=ds,
         peft_config=lora,
         processing_class=tok,
+        callbacks=[tb_callback] if tb_callback else None,
     )
     trainer.train()
     trainer.save_model(str(out))
@@ -173,6 +222,9 @@ def main():
                     m: md.version(m)
                     for m in ("torch", "transformers", "peft", "trl", "datasets")
                 },
+                # dónde quedaron los event files (None si no hay tracker); el resto
+                # de las curvas está en log_history, que es el registro canónico
+                "tensorboard_dir": str(out / "runs") if tb_callback else None,
                 "n_examples": len(ds),
                 "epochs": args.epochs,
                 "max_steps": cfg.max_steps,

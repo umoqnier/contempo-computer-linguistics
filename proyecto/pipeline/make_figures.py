@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Figuras del proyecto (altair), desde out/scores.tsv.
+"""Figuras del proyecto (altair).
 
+0) learning-curves: curvas de entrenamiento del LoRA (pérdida, exactitud de
+   token, entropía, tasa de aprendizaje) por semilla, leídas de los recibos que
+   escribe 03_train_lora.py. No depende de 04/05: se puede generar con 1, 2 o 3
+   semillas ya entrenadas.
 1) wer-by-direction: por dirección, barras del control sin entrenar y del
    adapter LoRA (media de seeds, barras de error ±1 sd, puntos por seed) en
    modo completion, contra las líneas de referencia: piso sin entrenar
@@ -15,20 +19,108 @@ Uso (cwd = proyecto/pipeline/):
 """
 
 import argparse
+import json
 import pathlib
 import sys
 
 import altair as alt
 import pandas as pd
 
-argparse.ArgumentParser(description="Figuras altair desde out/scores.tsv").parse_args()
+argparse.ArgumentParser(
+    description="Figuras altair (curvas de train y out/scores.tsv)"
+).parse_args()
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCORES = HERE / "out" / "scores.tsv"
+ADAPTERS = HERE / "out" / "adapters"
 FIGS = HERE / "out" / "figures"
-if not SCORES.exists():
-    sys.exit(f"no existe {SCORES}: corre primero 05_score.py")
 FIGS.mkdir(parents=True, exist_ok=True)
+
+# --- 0) curvas de aprendizaje, desde log_history de los recibos de train -----
+# (key del log, título del eje, escala). El objetivo real de train es la
+# exactitud de token de la destilación; la pérdida es su proxy optimizado.
+CURVES = [
+    ("loss", "Pérdida (escala log)", "log"),
+    ("mean_token_accuracy", "Exactitud de token (objetivo de train)", None),
+    ("entropy", "Entropía de la política", None),
+    ("learning_rate", "Tasa de aprendizaje (coseno)", None),
+]
+
+curve_rows = []
+for receipt in sorted(ADAPTERS.glob("seed*/train_receipt.json")):
+    seed = receipt.parent.name.removeprefix("seed")
+    for entry in json.loads(receipt.read_text()).get("log_history", []):
+        # no hay filas de eval (eval_strategy="no") y la fila final train_runtime
+        # no trae métricas: se descarta todo lo que no tenga paso y pérdida
+        if entry.get("step") is None or "loss" not in entry:
+            continue
+        curve_rows.append({"seed": seed, **entry})
+
+if curve_rows:
+    cdf = pd.DataFrame(curve_rows)
+    seeds = sorted(cdf["seed"].unique())
+    panels = []
+    for i, (key, title, scale_type) in enumerate(CURVES):
+        if key not in cdf.columns:
+            continue
+        if scale_type == "log" and cdf[key].dropna().min() <= 0:
+            scale_type = None  # la escala log no admite ceros
+        panels.append(
+            alt.Chart(alt.Data(values=cdf.to_dict("records")))
+            .mark_line(point=True, strokeWidth=1.5)
+            .encode(
+                x=alt.X("step:Q", title="paso de optimización" if i == 0 else None),
+                y=alt.Y(
+                    f"{key}:Q",
+                    title=title,
+                    scale=alt.Scale(type=scale_type) if scale_type else None,
+                ),
+                color=alt.Color(
+                    "seed:N",
+                    title="semilla",
+                    legend=alt.Legend(orient="top", titleOrient="top")
+                    if i == 0
+                    else None,
+                    scale=alt.Scale(
+                        domain=seeds, range=["#1f77b4", "#d62728", "#2ca02c"]
+                    ),
+                ),
+                tooltip=["step:Q", "seed:N"]
+                + [f"{k}:Q" for k, _, _ in CURVES if k in cdf.columns],
+            )
+            .properties(
+                title=alt.TitleParams(title, anchor="start", fontSize=12),
+                width=230,
+                height=190,
+            )
+        )
+    curves_png = FIGS / "learning-curves.png"
+    (
+        alt.concat(*panels)
+        .resolve_scale(y="independent", color="shared")
+        .properties(
+            title=f"Curvas de aprendizaje del LoRA: {len(seeds)} semilla(s), "
+            f"{len(cdf)} registros de log",
+            usermeta={"seeds": seeds, "metrics": [k for k, _, _ in CURVES]},
+        )
+        .configure(view={"stroke": None})
+        .configure_axis(labelFontSize=10, titleFontSize=11)
+        .save(curves_png, ppi=150)
+    )
+    print(
+        f"escrita {curves_png.relative_to(HERE)} ({len(cdf)} registros, seeds {seeds})"
+    )
+else:
+    print(
+        f"aviso: no hay recibos en {ADAPTERS}/seed*/train_receipt.json; "
+        "sin curvas de aprendizaje",
+        file=sys.stderr,
+    )
+
+if not SCORES.exists():
+    if not curve_rows:
+        sys.exit(f"no existe {SCORES}: corre primero 05_score.py")
+    sys.exit(0)
 
 df = pd.read_csv(SCORES, sep="\t")
 comp = df[df["mode"] == "completion"]
