@@ -1,0 +1,6 @@
+direction	wer_table3	wer_local	cer_table3	cer_local	max_abs_delta	gate
+ots→inali	20.27	20.27	5.31	5.31	0.005	PASS
+ots+otq→inali	10.78	10.78	3.37	3.37	0.004	PASS
+ots→otq	20.97	20.97	5.69	5.69	0.004	PASS
+inali→ots	6.08	6.08	2.56	2.56	0.005	PASS
+otq→ots	6.08	6.08	2.56	2.56	0.005	PASS
