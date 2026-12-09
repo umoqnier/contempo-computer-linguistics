@@ -1,3 +1,6 @@
 canal	n_ejemplos	n_hits	idx
-sources	20256	0	
-targets	20256	0	
+prompt_full	20251	0	
+prompt_source	20251	0	
+targets	20251	0	
+report_only:oto_test_set.tsv:fon	20251	0	(informativo: fon no es criterio de exclusión)
+report_only:oto_support_set.tsv:fon	20251	0	(informativo: fon no es criterio de exclusión)
