@@ -102,7 +102,11 @@ def main():
         d = (src, tgt)
         gold = P.gold_column(test, d)
         df = pd.read_csv(f, sep="\t")
-        preds = df.output_parsed.astype(str).tolist()
+        # fillna antes de astype(str): en pandas 3 una celda vacia sigue llegando
+        # como float NaN (el dtype str nuevo no usa centinela), y P.score la paga
+        # como supresion tras el guard `p and p.strip()` de su docstring. Las celdas
+        # vacias son reales: salidas del base sin alinear que 04 no pudo parsear.
+        preds = df.output_parsed.fillna("").astype(str).tolist()
         if len(preds) != len(gold):
             raise SystemExit(f"{f}: {len(preds)} filas != {len(gold)} gold")
         per[(mode, sysn, d)].append(P.score(preds, gold))
