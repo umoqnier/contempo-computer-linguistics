@@ -6,6 +6,10 @@
 # entrenados no se re-entrenan). 03 NO es resumible a mitad de un seed: ese
 # seed se re-corre entero (README §5).
 #
+# La cadena entrena SIEMPRE con validacion (README §5c): 03 parte el set por
+# TEXTO FUENTE, entrena con el 98 % y evalua el 2 % restante cada 100 pasos.
+# El dev queda en out/dev_seed<S>.tsv y las curvas train/dev en el recibo.
+#
 # Reglas de la maquina que esto aplica por ti:
 #   - `uv run --frozen --no-sync` siempre (sin --no-sync, uv revierte torch a
 #     la variante CUDA de PyPI y esconde cambios; README §0).
@@ -21,7 +25,7 @@
 #   make data        01 + 02 + leak_audit (CPU, ~5 s)
 #   make smoke       03 --smoke + 04 limitado (GPU, ~1 min)
 #   make run         FASE 5 COMPLETA en segundo plano (setsid nohup, sobrevive al ssh)
-#   make status      monitor de la corrida
+#   make status      monitor de la corrida (incluye los puntos de eval en dev)
 #   make phase5      la cadena completa en PRIMER plano (~3 h con kernels)
 #   make tb          tensorboard sobre out/adapters (curvas en vivo; opcional)
 #   make sha / best  coleccion post-corrida (README §6)
@@ -30,10 +34,9 @@
 #   SEEDS="0 1 2"          seeds a entrenar (plan: 3; plan B: "0")
 #   STEPS=30               tope de pasos por seed (probar tuberia barato)
 #   LIMIT=3                max frases por archivo en 04 (probar la cadena entera)
-#   VAL=0.02               fracción de validación en 03 (vacio = sin validacion, la
-#                          corrida canonica; ver README §5c). OJO: el stamp de train
-#                          es el recibo, asi que cambiar VAL no re-entrena un seed ya
-#                          entrenado; borralo antes (make clean-probe / clean).
+#   EARLY_STOP=3           evals sin mejora de eval_loss para parar (vacio = los
+#                          3 epochs completos, que es la corrida canonica: para
+#                          juzgar el gap train/dev hace falta ver la curva entera)
 #   HF_HOME=/ruta          hub store de pesos y kernels
 #
 # Limpieza:
@@ -49,7 +52,7 @@ UV := uv run --frozen --no-sync
 SEEDS ?= 0 1 2
 STEPS ?=
 LIMIT ?=
-VAL ?=
+EARLY_STOP ?=
 HF_HOME ?= /mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
 export HF_HOME
 
@@ -65,13 +68,13 @@ RUN_RE := ^[m]ake phase5|[0]1_build_pairs|[0]2_build_training_set|[l]eak_audit|[
 GPU_RE := [0]3_train_lora|[0]4_generate
 
 .PHONY: help check data smoke train generate score figures phase5 run status tb \
-	sha best clean clean-probe kill _gpu _lock _root _data _no_run _no_run
+	sha best clean clean-probe kill _gpu _lock _root _data _no_run
 .SILENT: help
 
 help:
-	echo "Fase 5 — objetivos: check data smoke run status phase5 sha best"
-	echo "limpieza:           kill clean-probe clean [CONFIRM=1]"
-	echo "SEEDS='$(SEEDS)'   log: $(LOG)"
+	echo "Fase 5 (con validación) — objetivos: check data smoke run status phase5 sha best"
+	echo "limpieza: kill clean-probe clean [CONFIRM=1]"
+	echo "SEEDS='$(SEEDS)'  EARLY_STOP='$(EARLY_STOP)'  log: $(LOG)"
 
 # Correr desde la raiz del repo: las rutas de este Makefile son relativas.
 _root:
@@ -101,7 +104,7 @@ _data: data
 # Order-only (|): un adapter ya entrenado NO se re-entrena porque 01/02 se
 # acaben de regenerar; su mtime no debe invalidar un seed de 49 minutos.
 $(OUT)/adapters/seed%/train_receipt.json: | _root _gpu _lock _data
-	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* $(if $(STEPS),--max-steps $(STEPS),) $(if $(VAL),--val-frac $(VAL),)
+	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* $(if $(STEPS),--max-steps $(STEPS),) $(if $(EARLY_STOP),--early-stopping $(EARLY_STOP),)
 
 train: $(TRAIN_STAMPS)
 
@@ -127,9 +130,10 @@ $(OUT)/.figures: $(OUT)/scores.tsv
 
 figures: $(OUT)/.figures
 
-# Curvas de aprendizaje en vivo (README §5a). El registro canónico es el JSON
-# (out/adapters/seed*/train_receipt.json -> log_history, commiteable); esto es
-# solo para mirar la corrida mientras dura. Los event files son gitignored.
+# Curvas en vivo (README §5a). El registro canónico es el JSON
+# (out/adapters/seed*/train_receipt.json -> log_history, con las filas eval_* de
+# la validación); esto es solo para mirar la corrida mientras dura. Los event
+# files son gitignored.
 tb: | _root
 	cd $(PIPE) && $(UV) tensorboard --logdir out/adapters --bind_all
 
@@ -140,13 +144,14 @@ smoke: | _root _gpu
 		--directions ots2otq --limit 3 --modes completion
 	@echo "--- inspecciona $(OUT)/predictions/completion__seed0__ots2otq.tsv:"
 	@echo "---   output_raw / output_parsed / parse_mode deben estar pobladas"
-	@echo "---   el receipt debe decir 10822656 params entrenables"
+	@echo "---   el receipt debe decir 10822656 params entrenables y traer filas eval_*"
+	@echo "---   debe existir $(OUT)/dev_seed0.tsv (el conjunto de validación)"
 	@echo "limpiar despues: make clean-probe"
 
 # ------------------------------------------------------- la Fase 5 completa
 phase5: data train generate score figures
 	@$(MAKE) --no-print-directory sha
-	@echo "FASE 5 COMPLETA — ver $(OUT)/scores.tsv"
+	@echo "FASE 5 COMPLETA — ver $(OUT)/scores.tsv y $(OUT)/figures/learning-curves.png"
 
 # Segundo plano: sobrevive a cerrar el ssh y a que muera el shell que lo lanzó
 # (nohup solo ignora SIGHUP; setsid además lo desacopla de la sesión de control,
@@ -168,12 +173,15 @@ _no_run:
 # ------------------------------------------------------------------ monitoreo
 status: | _root
 	@if [ -f $(LOG) ]; then \
-		tr '\r' '\n' < $(LOG) | grep -aE "guardado en|GENERACIÓN COMPLETA|AUDITORÍA|FIDELIDAD|GATE|Traceback|Error|FASE 5" | tail -8; \
+		tr '\r' '\n' < $(LOG) | grep -aE "validación:|guardado en|GENERACIÓN COMPLETA|AUDITORÍA|FIDELIDAD|GATE|Traceback|Error|FASE 5" | tail -8; \
+		echo "--- ultimos puntos de train/eval:"; \
+		tr '\r' '\n' < $(LOG) | grep -aoE "\{'loss'[^}]*\}|\{'eval_loss'[^}]*\}" | tail -3; \
 		tr '\r' '\n' < $(LOG) | grep -a "%|" | tail -1; \
-		echo "adapters: $$(ls $(OUT)/adapters/seed*/adapter_model.safetensors 2>/dev/null | wc -l) de $(words $(SEEDS))"; \
-		echo "preds:    $$(ls $(OUT)/predictions/*.tsv 2>/dev/null | wc -l) de 40"; \
-		echo "figuras:  $$(ls $(OUT)/figures/*.png 2>/dev/null | wc -l) de 3"; \
-		echo "recibos:  $$(ls $(OUT)/adapters/seed*/train_receipt.json 2>/dev/null | wc -l) de $(words $(SEEDS)) (curvas de aprendizaje)"; \
+		echo "adapters:   $$(ls $(OUT)/adapters/seed*/adapter_model.safetensors 2>/dev/null | wc -l) de $(words $(SEEDS))"; \
+		echo "recibos:    $$(ls $(OUT)/adapters/seed*/train_receipt.json 2>/dev/null | wc -l) de $(words $(SEEDS)) (curvas train+dev)"; \
+		echo "dev:        $$(ls $(OUT)/dev_seed*.tsv 2>/dev/null | wc -l) de $(words $(SEEDS)) (out/dev_seed<S>.tsv)"; \
+		echo "preds:      $$(ls $(OUT)/predictions/*.tsv 2>/dev/null | wc -l) de 40"; \
+		echo "figuras:    $$(ls $(OUT)/figures/*.png 2>/dev/null | wc -l) de 3"; \
 		if pgrep -af "$(RUN_RE)" > /dev/null 2>&1; then pgrep -af "$(RUN_RE)"; \
 		else echo "(sin procesos de corrida activos)"; fi; \
 		echo "restos parciales: make clean-probe   detener: make kill"; \
@@ -208,12 +216,14 @@ kill: | _root
 #     como es el stamp de `train`, hace que `make train` NO vuelva a entrenar ese
 #     seed: la corrida real generaria desde un adapter de 30 pasos; se detecta
 #     leyendo el recibo (el canonico tiene "smoke": false y "max_steps": -1);
-#   - un recibo con "validation": { ... } se entreno con --val-frac, o sea con el
-#     98% del set: es un adapter legitimo pero NO comparable con los canonicos
-#     (entrena con menos datos y ademas reserva el 2% por semilla), asi que
-#     mezclarlos en una tabla de 3 seeds es un error silencioso;
+#   - un recibo SIN "validation" es de la epoca en que 03 no partia el set (o un
+#     adapter a mano con --val-frac 0): no tiene curva de dev, asi que no es
+#     comparable con los de esta cadena y no debe acabar en la tabla de 3 seeds;
 #   - un seed kill a mitad deja out/adapters/seed<S>/ con solo runs/ (event
 #     files), sin adapter ni recibo: es basura que ademas confunde a `status`;
+#   - out/dev_seed<S>.tsv del smoke sale de la submuestra de 512 ejemplos (~160
+#     lineas), no de las 396 del corte canónico: hay que distinguirlo o se audita
+#     un dev que no es el de la corrida;
 #   - 04 salta los TSV que EXISTEN (04_generate.py:176), asi que un TSV truncado
 #     por el kill cuenta como generado y 05 lo rechaza despues (exige 191 filas):
 #     se borra todo TSV con un numero de filas distinto del canonical.
@@ -222,24 +232,31 @@ clean-probe: | _root _no_run
 	for r in $(OUT)/adapters/seed*/train_receipt.json; do \
 		[ -e "$$r" ] || continue; \
 		if grep -qE '"smoke": true|"max_steps": [0-9]' "$$r"; then \
-			echo "  adapter de prueba  $$(dirname "$$r")  (smoke o --max-steps)"; \
+			echo "  adapter de prueba    $$(dirname "$$r")  (smoke o --max-steps)"; \
 			rm -rf "$$(dirname "$$r")"; found=1; \
-		elif grep -q '"validation": {' "$$r"; then \
-			echo "  adapter con validacion  $$(dirname "$$r")  (--val-frac: entrena con el 98%, no es canonico)"; \
+		elif ! grep -q '"validation": {' "$$r"; then \
+			echo "  adapter sin validacion  $$(dirname "$$r")  (entreno sin dev: no tiene curva de overfitting)"; \
 			rm -rf "$$(dirname "$$r")"; found=1; \
 		fi; \
 	done; \
 	for d in $(OUT)/adapters/seed*; do \
 		[ -d "$$d" ] || continue; \
 		if [ ! -f "$$d/train_receipt.json" ] || [ ! -f "$$d/adapter_model.safetensors" ]; then \
-			echo "  seed abortado      $$d  (sin adapter y/o recibo)"; \
+			echo "  seed abortado        $$d  (sin adapter y/o recibo)"; \
 			rm -rf "$$d"; found=1; \
+		fi; \
+	done; \
+	for d in $(OUT)/dev_seed*.tsv; do \
+		[ -e "$$d" ] || continue; \
+		if [ "$$(wc -l < "$$d")" -ne 397 ]; then \
+			echo "  dev de prueba        $$d  ($$(($$(wc -l < "$$d")-1)) filas, se esperan 396)"; \
+			rm -f "$$d"; found=1; \
 		fi; \
 	done; \
 	for t in $(OUT)/predictions/*.tsv; do \
 		[ -e "$$t" ] || continue; \
 		if [ "$$(wc -l < "$$t")" -ne 192 ]; then \
-			echo "  TSV truncado       $$t  ($$(wc -l < "$$t") filas, se esperan 192)"; \
+			echo "  TSV truncado         $$t  ($$(wc -l < "$$t") filas, se esperan 192)"; \
 			rm -f "$$t"; found=1; \
 		fi; \
 	done; \
@@ -255,18 +272,19 @@ clean-probe: | _root _no_run
 # con `make data`.
 clean: | _root _no_run
 	@echo "clean borrara los resultados de la fase 5:"; \
-	ls -d $(OUT)/adapters $(OUT)/predictions $(OUT)/scores.tsv $(OUT)/scores_long.tsv \
-		$(OUT)/parse_modes.tsv $(OUT)/figures $(OUT)/adapters.sha256 $(LOG) 2>/dev/null | sed 's/^/  /'; \
+	ls -d $(OUT)/adapters $(OUT)/dev_seed*.tsv $(OUT)/predictions $(OUT)/scores.tsv \
+		$(OUT)/scores_long.tsv $(OUT)/parse_modes.tsv $(OUT)/figures \
+		$(OUT)/adapters.sha256 $(LOG) 2>/dev/null | sed 's/^/  /'; \
 	if [ "$(CONFIRM)" != "1" ]; then \
 		printf '¿borrar todo eso? [y/N] '; read ans; \
 		case "$$ans" in y|Y|si|SI|yes) ;; *) echo cancelado; exit 1;; esac; \
 	fi; \
-	rm -rf $(OUT)/adapters $(OUT)/predictions $(OUT)/.generated $(OUT)/.figures \
-		$(OUT)/scores.tsv $(OUT)/scores_long.tsv $(OUT)/parse_modes.tsv \
-		$(OUT)/adapters.sha256 $(OUT)/figures $(LOG); \
+	rm -rf $(OUT)/adapters $(OUT)/dev_seed*.tsv $(OUT)/predictions $(OUT)/.generated \
+		$(OUT)/.figures $(OUT)/scores.tsv $(OUT)/scores_long.tsv \
+		$(OUT)/parse_modes.tsv $(OUT)/adapters.sha256 $(OUT)/figures $(LOG); \
 	echo "fase 5 limpia (los datos siguen: make data los regenera)"
 
-# ----------------------------------------------------------------- guards
+# ---------------------------------------------------------------- guards
 _gpu:
 	@$(UV) python -c "import torch,sys; \
 sys.exit(0 if torch.cuda.is_available() else 'SIN CUDA: la Fase 5 corre en izta (RTX 3090); en laptop solo --smoke')"
