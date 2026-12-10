@@ -405,17 +405,20 @@ Tres objetivos, de menos a más:
 | `make clean-probe` | **solo** restos parciales | siempre antes de relanzar tras una muerte |
 | `make clean` | todos los resultados de la fase 5 (pide confirmación; `CONFIRM=1` para no preguntar) | empezar de cero |
 
-`clean-probe` es data-driven, no un `rm -rf`, porque una corrida matada deja tres
-trampas que un borrado ingenuo no distingue de resultados buenos:
+`clean-probe` es data-driven, no un `rm -rf`, porque una corrida matada deja
+cuatro trampas que un borrado ingenuo no distingue de resultados buenos:
 
 1. **Un recibo con `"smoke": true` o `"max_steps": <n>`** es un adapter de
    prueba, y como ese recibo **es el stamp de `make train`**, `make train` no
    vuelve a entrenar ese seed: la corrida real generaría desde un adapter de 5
    pasos y todo el resultado sería basura. Se detecta leyendo el recibo (el
    canónico tiene `"smoke": false` y `"max_steps": -1`).
-2. **Un seed kill a mitad** deja `out/adapters/seed<S>/` con solo `runs/` (event
+2. **Un recibo sin `"validation"`** es un adapter entrenado sin dev (de la época
+   en que `03` no partía el set). No tiene curva de overfitting y entrena con el
+   100 % del set, así que no es comparable con los de esta cadena.
+3. **Un seed kill a mitad** deja `out/adapters/seed<S>/` con solo `runs/` (event
    files), sin adapter ni recibo.
-3. **Un TSV truncado**: `04_generate.py:176` salta los archivos que *existen*, así
+4. **Un TSV truncado**: `04_generate.py:176` salta los archivos que *existen*, así
    que un `predictions/*.tsv` cortado por el kill cuenta como generado y `05`
    lo rechaza después (exige 191 filas). Se borra todo TSV cuyo número de filas
    no sea el canónico.
@@ -424,10 +427,11 @@ Ninguno de los dos toca los datos: `out/pairs/` y `out/leak_audit.tsv` están
 commiteados y `out/train_set.tsv` se regenera en ~3 s con `make data`.
 
 Tiempos medidos en izta con los 20,251 ejemplos y los kernels de hub (ver §1):
-**3,798 pasos/seed** (1,266 por época × 3) a ~0.77 s/it ≈ **49 min/seed**;
-generación ~0.30 s/frase a batch 32 (padding a la izquierda) ≈ 38 min los 40
-archivos. Con `USE_HUB_KERNELS=NO` (el régimen del registro, ~1.2 s/it) son
-~77 min/seed y 0.24 s/frase.
+**3,723 pasos/seed** (1,241 por época × 3, sobre los 19,855 ejemplos de train
+tras reservar el dev) a ~0.77 s/it ≈ **49 min/seed**, y ~38 evaluaciones en dev
+cada 100 pasos; generación ~0.30 s/frase a batch 32 (padding a la izquierda) ≈
+38 min los 40 archivos. Con `USE_HUB_KERNELS=NO` (el régimen del registro, ~1.2
+s/it) son ~77 min/seed y 0.24 s/frase.
 
 **Resumir:** `04` salta los `out/predictions/*.tsv` existentes (solo re-corre
 `04`… `make_figures` si murió en generación). `03` NO es resumible a mitad de
@@ -437,7 +441,8 @@ trabajo a la vez en la 3090.
 **Criterios de aceptación** (en `run.log` / `out/scores.tsv`):
 
 - cada seed termina con `adapter guardado en …/seed<S>` y receipt con loss
-  final ≈ 0;
+  final ≈ 0, `"validation": {…}` poblada y filas `eval_*` en el `log_history`
+  (§5c); debe existir `out/dev_seed<S>.tsv`;
 - `GENERACIÓN COMPLETA` y 40/40 TSV;
 - la tabla: los 5 WER completion de cada seed **por debajo de las filas `base`
   del mismo experimento** (comparación principal); expected value cerca del
@@ -460,10 +465,12 @@ distintos:
 
 El **registro canónico es el JSON**: es texto, entra en git, y de él sale
 `out/figures/learning-curves.png` (altair, 4 paneles, 3 semillas), que es la
-figura que va a la memoria y al notebook. Si el seed se entrenó con validación
-(§5c), la figura añade la curva de dev en discontinuo en cada panel: el gap
-train/dev **es** el overfitting, y es lo que esa figura tiene que dejar ver.
-TensorBoard es opcional y solo sirve para vigilar la corrida en curso:
+figura que va a la memoria y al notebook. Cada panel lleva **dos curvas**: train
+en continuo y dev en discontinuo (§5c). El gap entre las dos **es** el
+overfitting, y es lo que esa figura tiene que dejar ver. El `log_history` del
+recibo trae las dos: filas de train (`loss`, `mean_token_accuracy`, …) y filas
+eval (`eval_loss`, `eval_mean_token_accuracy`, `eval_entropy`). TensorBoard es
+opcional y solo sirve para vigilar la corrida en curso:
 
 ```sh
 # en izta (el paquete tensorboard está en pyproject; sin él, 03 hace report_to=[]
@@ -482,27 +489,38 @@ cd proyecto/pipeline && uv run --frozen --no-sync python make_figures.py
 aún no hay scores, emite las curvas y sale con código 0 (aviso a stderr), de
 modo que se puede correr a mitad de la fase 5.
 
-## 5c. ¿Sobreentrenamiento? Validación opcional (`VAL=0.02`)
+## 5c. Sobreentrenamiento: la validación es parte de la corrida
 
-**La corrida canónica no tiene validación.** `03` corre con `eval_strategy="no"`,
-así que el recibo solo registra pérdida de *entrenamiento*: no se puede
-afirmar nada sobre overfitting mirando `learning-curves.png` de la corrida de
-referencia. Lo que sí se puede decir de ella, y es lo que la defiende: el
-criterio de éxito es el **WER sobre el test set publicado** (`out/scores.tsv`,
-fase 5, gate de §5), que es 100 % texto nunca visto, y el LoRA es el
-regularizador (10.8 M de 752 M parámetros, `dropout 0.05`, coseno a 0).
-
-Para ver la curva de validación, `03` acepta `--val-frac` (y el Makefile, `VAL`):
+**Todo seed se entrena con validación.** `03` parte el set, entrena con el 98 % y
+evalúa el 2 % restante cada 100 pasos (y en el paso 0, que es el modelo base
+antes de tocar nada). No hay manera de correr `03` sin dev: `--val-frac` vale
+0.02 por defecto y un valor de 0 se rechaza. Un entrenamiento sin validación
+solo registra pérdida de entrenamiento, y de ahí **no se puede afirmar nada**
+sobre overfitting: la curva de dev es parte del experimento.
 
 ```sh
-make train SEEDS=0 VAL=0.02     # ~19,855 train / ~400 dev, eval cada 100 pasos
-make tb                          # o la figura: train continuo, dev discontinuo
+make run                         # la cadena canónica ya incluye la validación
+make tb                          # curvas en vivo, o out/figures/learning-curves.png
+make run EARLY_STOP=3            # parar tras 3 evals sin mejora de eval_loss
 ```
 
-Añade al recibo filas `eval_loss` / `eval_mean_token_accuracy` (y
-`"validation": {…}` con el corte exacto). Con `--early-stopping N` se para tras
-`N` evaluaciones sin mejora de `eval_loss`, y entonces guarda los 3 mejores
-checkpoints y carga el mejor al final (`load_best_model_at_end`).
+El recibo guarda en `"validation": {…}` el corte exacto (`n_train`, `n_dev`,
+nº de grupos, `dev_file`, `eval_steps`), y **el conjunto de validación se escribe
+a disco**: `out/dev_seed{S}.tsv` con las 396 filas (83 textos fuente) que se
+usaron para medir. Es auditable fila por fila y el train se reconstruye
+restando esas filas a `out/train_set.tsv`; como el corte es una función pura de
+(semilla, `text_index`), el archivo se reproduce sin re-entrenar.
+
+Con `EARLY_STOP=N` el entrenamiento se para tras `N` evaluaciones sin mejora,
+guarda los 3 mejores checkpoints (~41 MB) y carga el mejor al final
+(`load_best_model_at_end`). La corrida canónica **no** lo usa: para juzgar el gap
+train/dev hace falta ver los 3 epochs completos.
+
+**El dev sale del corpus de entrenamiento**, no del test publicado: es un
+subconjunto de `train_set.tsv` (que `01` ya filtró contra el test; el dev pasa el
+mismo `leak_audit`: 0 hits). Sirve para vigilar el overfitting durante el
+entrenamiento; el número del proyecto sigue siendo el **WER sobre el test set
+publicado** (`out/scores.tsv`), que es 100 % texto nunca visto.
 
 **La división es por TEXTO FUENTE, no por ejemplo.** De un mismo texto del corpus
 `02` produce hasta 6 ejemplos (uno por dirección; la mixta aporta dos, con formas
@@ -515,10 +533,9 @@ cero** entre train y dev (verificado para las 3 semillas). La columna
 posición de entrada (el bloque de 6 por texto es invariante de `01` y se
 comprueba), así que `out/pairs/pairs.tsv` queda byte a byte igual.
 
-**Un seed entrenado con `VAL` no es canónico**: entrena con el 98 % del set y
-reserva un corte distinto por semilla, así que no es comparable con los de la
-tabla de referencia. `make clean-probe` lo detecta por `"validation": {` en el
-recibo y lo borra, para que no acabe mezclado en la tabla de 3 semillas.
+`make clean-probe` borra cualquier recibo **sin** `"validation"` en el disco: es
+un adapter entrenado sin dev, sin curva de overfitting, y mezclado en la tabla de
+3 semillas es un error silencioso.
 
 ## 6. Selección del mejor seed y colección
 
@@ -603,11 +620,12 @@ proyecto/pipeline/
 ├── test_parse.py            # casos del parseo de salidas
 ├── leak_lib.py              # REGLA DE LEAK (contención) — fuente única, la usan 01 y el auditor
 ├── test_leak.py             # casos de la regla de leak (búsqueda, llave, patrones)
-├── test_val_split.py        # casos de la división train/dev (--val-frac): sin fuga por texto
+├── test_val_split.py        # casos de la división train/dev: sin fuga por texto, y el dev escrito es el dev entrenado
 ├── 01_build_pairs.py        # → out/pairs/{pairs,audit,sample_diffs}.tsv (exclusión 2 niveles, contención)
-├── 02_build_training_set.py # → out/train_set.tsv (text_index: nº de texto fuente, para --val-frac)
+├── 02_build_training_set.py # → out/train_set.tsv (text_index: nº de texto fuente, la unidad del corte train/dev)
 ├── leak_audit.py            # → out/leak_audit.tsv (0 hits: prompt_full, prompt_source, targets)
 ├── 03_train_lora.py         # → out/adapters/seed{S}/ (+train_receipt.json; +runs/ si hay tensorboard)
+│                            #   y out/dev_seed{S}.tsv (validación obligatoria, §5c)
 ├── 04_generate.py           # → out/predictions/<mode>__<sys>__<dir>.tsv (raw/parsed/mode) + gen_meta.json
 ├── 05_score.py              # → out/{scores,scores_long,parse_modes}.tsv; --check-teacher → fst_teacher_check.tsv
 ├── make_figures.py          # → out/figures/{learning-curves,wer-by-direction,mode-gap}.png
@@ -616,9 +634,9 @@ proyecto/pipeline/
 
 Ignorados (regenerables/pesados): `train_set.tsv`, `adapters/`,
 `predictions/*.tsv`, `hf-cache/`, `out/run.log`. Commiteables: el resto de
-`out/`, **incluido `pairs/pairs.tsv`** (ver `.gitignore` raíz, que lista las
-excepciones). El `run.log` de la §5 se escribe en `proyecto/pipeline/`, que NO
-está ignorado: sí es commiteable si pesa < 5 MB.
+`out/`, **incluido `pairs/pairs.tsv`** y los `dev_seed{S}.tsv` de la §5c (ver
+`.gitignore` raíz, que lista las excepciones). El `run.log` de la §5 se escribe
+en `proyecto/pipeline/`, que NO está ignorado: sí es commiteable si pesa < 5 MB.
 
 ## 10. Números de referencia (registro del estudio, nov 2026)
 
