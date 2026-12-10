@@ -16,6 +16,13 @@ textos nunca vistos es parte del experimento, no un extra. La división es por
 TEXTO FUENTE (columna text_index de 02, ver val_split) y el dev se vuelca a
 disco (out/dev_seed<S>.tsv) para que sea auditable.
 
+POLÍTICA DE PARADA (rev 1): se para tras --early-stopping evaluaciones sin
+mejora de eval_loss (3 por defecto) y, como load_best_model_at_end está
+activo, el adapter que se guarda es el del mejor eval_loss, no el del último
+paso. La parada es una red de seguridad contra el overfitting; el beneficio
+que se cobra siempre es que el modelo final es el mejor medido en dev. Con 0
+se desactiva (y entonces se ven los 3 epochs completos con los pesos finales).
+
 Dispositivo: --device auto (cuda si hay, si no cpu). GPU: bf16 (como el
 registro). CPU: fp32 (bf16 en CPU no está soportado de forma fiable para
 entrenar) y --smoke recomendado (5 pasos + submuestra: valida el mecanismo,
@@ -60,6 +67,10 @@ MODEL = "unsloth/Qwen3.5-0.8B"
 # diseño de la corrida, no un extra opcional (ver el docstring del módulo)
 VAL_FRAC = 0.02
 EVAL_STEPS = 100
+# política de parada: con eval cada 100 pasos, 3 sin mejora = 300 pasos (24 % de
+# una época) sin que el dev mejore. Es una red de seguridad: en la curva medida el
+# dev baja de forma monótona, así que lo que hace el trabajo es load_best_model_at_end
+EARLY_STOPPING_PATIENCE = 3
 
 TARGET_MODULES = [
     "q_proj",
@@ -180,6 +191,31 @@ def resolve_report_to() -> list[str]:
     return ["tensorboard"]
 
 
+def make_stop_recorder():
+    """Callback que anota SI la parada anticipada se disparo de verdad.
+
+    Hace falta porque `control.should_training_stop` NO la distingue del final
+    normal: transformers lo pone a True tambien al llegar a max_steps, asi que
+    leerlo daria "parada: SI" en toda corrida que complete sus epochs (medido en
+    el smoke: 5 pasos, dev mejorando en cada evaluacion, y la bandera valia True).
+    La parada real se ve solo dentro de `on_control_checkpoint`, que el trainer
+    invoca con la bandera que cada callback deja puesta.
+
+    Import diferido: la clase base no existe en stacks viejos y el recibo no vale
+    un arranque roto. Devuelve (callback, dict_de_estado).
+    """
+    from transformers import TrainerCallback
+
+    fired = {"fired": False}
+
+    class _StopRecorder(TrainerCallback):
+        def on_control_checkpoint(self, args, state, control, **_kw):
+            if control.should_training_stop:
+                fired["fired"] = True
+
+    return _StopRecorder(), fired
+
+
 def make_tb_callback(out_dir: pathlib.Path):
     """Callback de TensorBoard que escribe en `out_dir/runs`, o None si no hay TB.
 
@@ -236,10 +272,11 @@ def main():
     ap.add_argument(
         "--early-stopping",
         type=int,
-        default=0,
-        help="evaluaciones sin mejora de eval_loss para parar (0 = sin early "
-        "stopping, la corrida canónica: se quieren ver los 3 epochs completos "
-        "para juzgar el gap train/dev). Implica guardar los 3 mejores checkpoints",
+        default=EARLY_STOPPING_PATIENCE,
+        help="politica de parada: evaluaciones consecutivas sin mejora de eval_loss "
+        "que tolerar antes de parar (por defecto %(default)s; 0 la desactiva). "
+        "Activada implica guardar los 3 mejores checkpoints y cargar el mejor al "
+        "final, de modo que el adapter publicado es el de menor perdida en dev",
     )
     args = ap.parse_args()
 
@@ -381,7 +418,13 @@ def main():
         **extra_cfg,
     )
     tb_callback = make_tb_callback(out)
-    callbacks = [c for c in (*([tb_callback] if tb_callback else []), *callbacks) if c]
+    # el recorder va siempre (con --early-stopping 0 solo confirma que no pare);
+    # on_control_checkpoint se invoca al cerrar cada paso, con la bandera que
+    # dejaron los demas callbacks, asi que su posicion en la lista no importa
+    stop_cb, stop_state = make_stop_recorder()
+    callbacks = [
+        c for c in (*([tb_callback] if tb_callback else []), *callbacks, stop_cb) if c
+    ]
     trainer = SFTTrainer(
         model=model,
         args=cfg,
@@ -393,6 +436,34 @@ def main():
     )
     trainer.train()
     trainer.save_model(str(out))
+
+    # evidencia de la politica de parada: donde estaba el mejor dev y si la parada
+    # se disparo. best_model_checkpoint es None si load_best_model_at_end esta
+    # desactivado (--early-stopping 0), y entonces el adapter guardado son los
+    # pesos del ultimo paso
+    best_info = {
+        "patience": args.early_stopping or None,
+        "metric": "eval_loss" if cfg.metric_for_best_model else None,
+        # en transformers 5.x el campo se llama best_global_step (best_step es de
+        # la serie 4.x): si se lee el nombre viejo, el recibo revienta al final de
+        # una corrida de 49 minutos
+        "best_step": trainer.state.best_global_step,
+        "best_metric": trainer.state.best_metric,
+        "best_checkpoint": str(trainer.state.best_model_checkpoint)
+        if trainer.state.best_model_checkpoint
+        else None,
+        # del recorder, NO de trainer.control.should_training_stop: ese vale True
+        # tambien al agotar max_steps, y daria "parada: SI" en toda corrida buena
+        "stopped_early": bool(stop_state["fired"]),
+        "last_step": trainer.state.global_step,
+    }
+    if best_info["best_step"] is not None:
+        print(
+            f"parada anticipada: {'SI' if best_info['stopped_early'] else 'NO'} | mejor paso "
+            f"{best_info['best_step']} (eval_loss {best_info['best_metric']:.5f}) "
+            f"de {best_info['last_step']} corrida",
+            flush=True,
+        )
 
     n_train = sum(p.numel() for p in trainer.model.parameters() if p.requires_grad)
     (out / "train_receipt.json").write_text(
@@ -413,6 +484,7 @@ def main():
                 "tensorboard_dir": str(out / "runs") if tb_callback else None,
                 "n_examples": len(ds),
                 "validation": val_info,
+                "best": best_info,
                 "epochs": args.epochs,
                 "max_steps": cfg.max_steps,
                 "lr": args.lr,

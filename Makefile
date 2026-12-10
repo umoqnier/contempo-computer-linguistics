@@ -34,9 +34,11 @@
 #   SEEDS="0 1 2"          seeds a entrenar (plan: 3; plan B: "0")
 #   STEPS=30               tope de pasos por seed (probar tuberia barato)
 #   LIMIT=3                max frases por archivo en 04 (probar la cadena entera)
-#   EARLY_STOP=3           evals sin mejora de eval_loss para parar (vacio = los
-#                          3 epochs completos, que es la corrida canonica: para
-#                          juzgar el gap train/dev hace falta ver la curva entera)
+#   EARLY_STOP=3           politica de parada: evaluaciones sin mejora de eval_loss
+#                          antes de parar (por defecto 3 = 24 % de una epoca con
+#                          eval cada 100 pasos). Activa guarda el mejor por dev y
+#                          carga ese al final. EARLY_STOP=0 la apaga (pesos del
+#                          ultimo paso, los 3 epochs completos)
 #   HF_HOME=/ruta          hub store de pesos y kernels
 #
 # Limpieza:
@@ -52,7 +54,7 @@ UV := uv run --frozen --no-sync
 SEEDS ?= 0 1 2
 STEPS ?=
 LIMIT ?=
-EARLY_STOP ?=
+EARLY_STOP ?= 3
 HF_HOME ?= /mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
 export HF_HOME
 
@@ -88,6 +90,7 @@ check: | _root
 	cd $(PIPE) && $(UV) python test_parse.py
 	cd $(PIPE) && $(UV) python test_leak.py
 	cd $(PIPE) && $(UV) python test_val_split.py
+	cd $(PIPE) && $(UV) python test_stop_policy.py
 	cd $(PIPE) && $(UV) python 05_score.py --check-teacher
 
 # ------------------------------------------------- datos (CPU, deterministas)
@@ -104,7 +107,7 @@ _data: data
 # Order-only (|): un adapter ya entrenado NO se re-entrena porque 01/02 se
 # acaben de regenerar; su mtime no debe invalidar un seed de 49 minutos.
 $(OUT)/adapters/seed%/train_receipt.json: | _root _gpu _lock _data
-	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* $(if $(STEPS),--max-steps $(STEPS),) $(if $(EARLY_STOP),--early-stopping $(EARLY_STOP),)
+	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* --early-stopping $(EARLY_STOP) $(if $(STEPS),--max-steps $(STEPS),)
 
 train: $(TRAIN_STAMPS)
 
@@ -176,6 +179,7 @@ status: | _root
 		tr '\r' '\n' < $(LOG) | grep -aE "validación:|guardado en|GENERACIÓN COMPLETA|AUDITORÍA|FIDELIDAD|GATE|Traceback|Error|FASE 5" | tail -8; \
 		echo "--- ultimos puntos de train/eval:"; \
 		tr '\r' '\n' < $(LOG) | grep -aoE "\{'loss'[^}]*\}|\{'eval_loss'[^}]*\}" | tail -3; \
+		tr '\r' '\n' < $(LOG) | grep -aoE "parada anticipada[^\"]*" | tail -1; \
 		tr '\r' '\n' < $(LOG) | grep -a "%|" | tail -1; \
 		echo "adapters:   $$(ls $(OUT)/adapters/seed*/adapter_model.safetensors 2>/dev/null | wc -l) de $(words $(SEEDS))"; \
 		echo "recibos:    $$(ls $(OUT)/adapters/seed*/train_receipt.json 2>/dev/null | wc -l) de $(words $(SEEDS)) (curvas train+dev)"; \
