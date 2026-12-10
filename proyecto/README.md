@@ -440,9 +440,11 @@ trabajo a la vez en la 3090.
 
 **Criterios de aceptación** (en `run.log` / `out/scores.tsv`):
 
-- cada seed termina con `adapter guardado en …/seed<S>` y receipt con loss
-  final ≈ 0, `"validation": {…}` poblada y filas `eval_*` en el `log_history`
-  (§5c); debe existir `out/dev_seed<S>.tsv`;
+- cada seed termina con `adapter guardado en …/seed<S>`, la línea `parada
+  anticipada: … | mejor paso <S> (eval_loss …) de <n> corrida`, receipt con loss
+  final ≈ 0, `"validation": {…}` poblada, `"best"` con `best_step`/
+  `best_checkpoint` y filas `eval_*` en el `log_history` (§5c); debe existir
+  `out/dev_seed<S>.tsv`;
 - `GENERACIÓN COMPLETA` y 40/40 TSV;
 - la tabla: los 5 WER completion de cada seed **por debajo de las filas `base`
   del mismo experimento** (comparación principal); expected value cerca del
@@ -501,7 +503,7 @@ sobre overfitting: la curva de dev es parte del experimento.
 ```sh
 make run                         # la cadena canónica ya incluye la validación
 make tb                          # curvas en vivo, o out/figures/learning-curves.png
-make run EARLY_STOP=3            # parar tras 3 evals sin mejora de eval_loss
+make run EARLY_STOP=0            # sin parada: los 3 epochs con los pesos finales
 ```
 
 El recibo guarda en `"validation": {…}` el corte exacto (`n_train`, `n_dev`,
@@ -511,10 +513,34 @@ usaron para medir. Es auditable fila por fila y el train se reconstruye
 restando esas filas a `out/train_set.tsv`; como el corte es una función pura de
 (semilla, `text_index`), el archivo se reproduce sin re-entrenar.
 
-Con `EARLY_STOP=N` el entrenamiento se para tras `N` evaluaciones sin mejora,
-guarda los 3 mejores checkpoints (~41 MB) y carga el mejor al final
-(`load_best_model_at_end`). La corrida canónica **no** lo usa: para juzgar el gap
-train/dev hace falta ver los 3 epochs completos.
+### Política de parada
+
+`03` se para tras `--early-stopping` evaluaciones **consecutivas** sin mejora de
+`eval_loss` —**3 por defecto**, o sea 300 pasos, un 24 % de una época. El Makefile
+pasa el valor siempre explícito (`EARLY_STOP=3`, y `EARLY_STOP=0` la apaga), así
+que no depende del default del script.
+
+Activada arrastra dos cosas que hacen el trabajo real: `save_total_limit=3`
+(~41 MB por checkpoint) y `load_best_model_at_end`, que es la razón de ser de la
+política — **el adapter que se guarda y se publica es el del mejor `eval_loss`,
+no el del último paso**. La parada en sí es una red de seguridad: en la curva
+medida el dev baja de forma monótona, así que casi nunca se dispara; lo que se
+cobra siempre es el modelo del mejor punto.
+
+El recibo deja la evidencia en `"best"`:
+
+| campo | qué dice |
+|---|---|
+| `best_step` / `best_metric` | el paso con menor `eval_loss` y su valor |
+| `best_checkpoint` | de dónde se recargaron los pesos (`None` con `EARLY_STOP=0`) |
+| `stopped_early` | si la parada se disparó de verdad |
+| `last_step` | pasos que se corrieron (contra los 3,723 del plan) |
+
+`make status` imprime la línea `parada anticipada: SI/NO | mejor paso …` de cada
+seed terminado. Con `EARLY_STOP=0` no hay checkpoints, `best_checkpoint` es
+`null` y el adapter son los pesos del paso final: es la opción para ver la curva
+entera sin red de seguridad, y entonces el recibo **no** es un modelo publicable
+por este criterio.
 
 **El dev sale del corpus de entrenamiento**, no del test publicado: es un
 subconjunto de `train_set.tsv` (que `01` ya filtró contra el test; el dev pasa el
@@ -540,7 +566,10 @@ un adapter entrenado sin dev, sin curva de overfitting, y mezclado en la tabla d
 ## 6. Selección del mejor seed y colección
 
 Criterio pre-registrado (docs/PLAN.md §5b): **menor WER medio en modo
-completion sobre las 5 direcciones**:
+completion sobre las 5 direcciones**. Con la política de parada activa (§5c) el
+adapter de cada semilla ya es el de menor `eval_loss` en su propio dev, que es un
+corte distinto por semilla: el criterio entre semillas sigue siendo el WER del
+test, no el `eval_loss`.
 
 ```sh
 uv run --frozen --no-sync python - <<'PY'
