@@ -50,57 +50,79 @@ curve_rows = []
 for receipt in sorted(ADAPTERS.glob("seed*/train_receipt.json")):
     seed = receipt.parent.name.removeprefix("seed")
     for entry in json.loads(receipt.read_text()).get("log_history", []):
-        # no hay filas de eval (eval_strategy="no") y la fila final train_runtime
-        # no trae métricas: se descarta todo lo que no tenga paso y pérdida
-        if entry.get("step") is None or "loss" not in entry:
+        if entry.get("step") is None:
             continue
-        curve_rows.append({"seed": seed, **entry})
+        # el recibo trae filas de train (loss, mean_token_accuracy, ...) y, si se
+        # corrio con --val-frac, filas de eval (eval_loss, eval_mean_token_...).
+        # Se vuelcan a formato largo: (semilla, paso, split, metrica, valor).
+        for k, v in entry.items():
+            if k in ("step", "num_tokens") or not isinstance(v, (int, float)):
+                continue
+            split, metric = ("dev", k[5:]) if k.startswith("eval_") else ("train", k)
+            curve_rows.append(
+                {
+                    "seed": seed,
+                    "step": entry["step"],
+                    "split": split,
+                    "metric": metric,
+                    "value": v,
+                }
+            )
 
 if curve_rows:
     cdf = pd.DataFrame(curve_rows)
     seeds = sorted(cdf["seed"].unique())
+    splits_present = [s for s in ("train", "dev") if s in set(cdf["split"])]
     panels = []
     for i, (key, title, scale_type) in enumerate(CURVES):
-        if key not in cdf.columns:
+        sub = cdf[cdf["metric"] == key]
+        if sub.empty:
             continue
-        if scale_type == "log" and cdf[key].dropna().min() <= 0:
+        if scale_type == "log" and sub["value"].min() <= 0:
             scale_type = None  # la escala log no admite ceros
-        panels.append(
-            alt.Chart(alt.Data(values=cdf.to_dict("records")))
-            .mark_line(point=True, strokeWidth=1.5)
-            .encode(
-                x=alt.X("step:Q", title="paso de optimización" if i == 0 else None),
-                y=alt.Y(
-                    f"{key}:Q",
-                    title=title,
-                    scale=alt.Scale(type=scale_type) if scale_type else None,
-                ),
-                color=alt.Color(
-                    "seed:N",
-                    title="semilla",
-                    legend=alt.Legend(orient="top", titleOrient="top")
-                    if i == 0
-                    else None,
-                    scale=alt.Scale(
-                        domain=seeds, range=["#1f77b4", "#d62728", "#2ca02c"]
-                    ),
-                ),
-                tooltip=["step:Q", "seed:N"]
-                + [f"{k}:Q" for k, _, _ in CURVES if k in cdf.columns],
+        base = alt.Chart(alt.Data(values=sub.to_dict("records"))).encode(
+            x=alt.X("step:Q", title="paso de optimización" if i == 0 else None),
+            y=alt.Y(
+                "value:Q",
+                title=title,
+                scale=alt.Scale(type=scale_type) if scale_type else None,
+            ),
+            color=alt.Color(
+                "seed:N",
+                title="semilla",
+                legend=alt.Legend(orient="top", titleOrient="top") if i == 0 else None,
+                scale=alt.Scale(domain=seeds, range=["#1f77b4", "#d62728", "#2ca02c"]),
+            ),
+            tooltip=["step:Q", "seed:N", "split:N", "value:Q"],
+        )
+        # train en continuo; dev (si existe) en discontinuo: el gap entre las dos
+        # curvas ES el overfitting, y es lo que esta figura tiene que dejar ver
+        panel = None
+        for s in splits_present:
+            sub_s = sub[sub["split"] == s]
+            kwargs = {"point": len(sub_s) < 200, "strokeWidth": 1.5}
+            if s != "train":
+                kwargs["strokeDash"] = [5, 3]
+            layer = base.mark_line(**kwargs).transform_filter(
+                alt.FieldEqualPredicate(field="split", equal=s)
             )
-            .properties(
+            panel = layer if panel is None else panel + layer
+        panels.append(
+            panel.properties(
                 title=alt.TitleParams(title, anchor="start", fontSize=12),
                 width=230,
                 height=190,
             )
         )
     curves_png = FIGS / "learning-curves.png"
+    n_dev = int((cdf["split"] == "dev").sum())
     (
         alt.concat(*panels)
         .resolve_scale(y="independent", color="shared")
         .properties(
             title=f"Curvas de aprendizaje del LoRA: {len(seeds)} semilla(s), "
-            f"{len(cdf)} registros de log",
+            f"{len(cdf)} registros de log"
+            + (" (continuo=train, discontinuo=validación)" if n_dev else ""),
             usermeta={"seeds": seeds, "metrics": [k for k, _, _ in CURVES]},
         )
         .configure(view={"stroke": None})
@@ -108,7 +130,8 @@ if curve_rows:
         .save(curves_png, ppi=150)
     )
     print(
-        f"escrita {curves_png.relative_to(HERE)} ({len(cdf)} registros, seeds {seeds})"
+        f"escrita {curves_png.relative_to(HERE)} ({len(cdf)} registros, seeds {seeds}, "
+        f"{n_dev} de validación)"
     )
 else:
     print(

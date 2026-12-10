@@ -18,9 +18,19 @@ Forma (diseño acordado en el estudio, rev 0):
  - La pérdida cubre SOLO el completion (completion_only_loss en 03).
 
 Salida: out/train_set.tsv (gitignored): direction, prompt, completion,
-is_identity. Esperado con los datos pinneados y la regla de contención del
-§2a de proyecto/README.md: 20,251 ejemplos (19,415 no-identity + 836
-identity).
+is_identity, text_index. Esperado con los datos pinneados y la regla de
+contención del §2a de proyecto/README.md: 20,251 ejemplos (19,415 no-identity +
+836 identity).
+
+text_index es el número de TEXTO FUENTE del corpus del que viene cada ejemplo
+(01 emite 6 filas por texto: 4 direcciones simples + 2 de la mixta OTS/OTQ, que
+comparten texto pero no forma de entrada). 02 lo deriva de su posición de
+entrada — el bloque de 6 es un invariante de `01`, se comprueba aquí — y NO lo
+escribe 01: pares.tsv queda byte a byte igual. Sirve para una sola cosa: que 03
+pueda partir train/dev POR TEXTO y no por ejemplo. Dividir por ejemplo deja los
+hermanos del mismo texto en los dos lados y la curva de validación miente; en
+este set son ~4.9 ejemplos por texto, así que la fuga por ejemplo es del 95 %.
+No participa en el entrenamiento: 03 lo ignora salvo con --val-frac > 0.
 
 Uso (cwd = proyecto/pipeline/):
     uv run --frozen --no-sync python 02_build_training_set.py
@@ -51,9 +61,19 @@ def main():
     if not PAIRS.exists():
         sys.exit(f"no existe {PAIRS}: corre primero 01_build_pairs.py")
     rows = list(csv.DictReader(PAIRS.open(encoding="utf-8"), delimiter="\t"))
+    # 01 emite los pares en bloques de 6 por texto fuente (ver el docstring del
+    # paso 3 en 01_build_pairs.py: 4 direcciones simples + 2 de la mixta). El
+    # invariante se comprueba: si alguien cambia DIRECTIONS, esto para aqui en vez
+    # de repartir textos a medias y silenciar una fuga de validacion.
+    assert len(rows) % 6 == 0, f"{len(rows)} filas: no son bloques de 6 por texto"
+    cycle = tuple(r["direction"] for r in rows[:6])
+    assert all(
+        tuple(r["direction"] for r in rows[i : i + 6]) == cycle
+        for i in range(0, len(rows), 6)
+    ), "el ciclo de direcciones por bloque de 6 no es constante"
     out, n_id, n_id_kept = [], 0, 0
     per_dir = {}
-    for r in rows:
+    for pair_i, r in enumerate(rows):
         src, tgt = r["direction"].split("->")
         key = (src.lower(), tgt.lower())
         is_id = r["source_form"] == r["target_form"]
@@ -70,6 +90,8 @@ def main():
                 # el espacio inicial: ver docstring (frontera de token)
                 "completion": " " + r["target_form"],
                 "is_identity": int(is_id),
+                # nº de texto fuente (bloque de 6 filas de pairs.tsv) — ver docstring
+                "text_index": pair_i // 6,
             }
         )
         per_dir[r["direction"]] = per_dir.get(r["direction"], 0) + 1
@@ -78,7 +100,13 @@ def main():
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(
             f,
-            fieldnames=["direction", "prompt", "completion", "is_identity"],
+            fieldnames=[
+                "direction",
+                "prompt",
+                "completion",
+                "is_identity",
+                "text_index",
+            ],
             delimiter="\t",
         )
         w.writeheader()

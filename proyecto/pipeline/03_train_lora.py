@@ -25,6 +25,7 @@ Uso (cwd = proyecto/pipeline/):
 
 import argparse
 import datetime
+import hashlib
 import importlib.metadata as md
 import importlib.util
 import json
@@ -57,6 +58,61 @@ TARGET_MODULES = [
     "up_proj",
     "down_proj",  # MLP (24)
 ]
+
+
+def val_split(df, ds, frac: float, seed: int, min_dev: int = 256):
+    """Divis (train, dev) SIN FUGA por TEXTO FUENTE, no por ejemplo.
+
+    La unidad es `text_index`, la columna que 02 escribe para decir de qué texto
+    del corpus sale cada ejemplo. Hace falta: de un mismo texto fuente 02 produce
+    HASTA 6 ejemplos (uno por dirección, y la mixta aporta dos con formas de
+    entrada distintas que comparten texto y target). Dividir ejemplo a ejemplo
+    deja ~95 % de los ejemplos de dev con su TEXTO en train (medido: 384 de 409
+    con 2 %), y la curva de validación es optimista hasta no servir: el modelo ya
+    vio ese texto. Agrupar por texto garantiza que los 6 hermanos caigan siempre
+    del mismo lado. NO se puede sustituir por la forma de entrada: en la dirección
+    mixta los dos hermanos tienen OTS y OTQ distintos, y agrupar por esa cadena
+    vuelve a separarlos (mismo 95 % medido).
+
+    Determinista y sin RNG: los grupos se ordenan por el md5 de (semilla, nº de
+    texto) y la cabecera se toma como dev, así que el corte no depende del orden
+    de las filas ni de PYTHONHASHSEED. `frac` es un objetivo: la unidad es el
+    grupo, así que el tamaño logrado es el más cercano, con un mínimo de `min_dev`
+    ejemplos para que la curva no sea ruido.
+    """
+    import collections
+
+    if "text_index" not in df.columns:
+        sys.exit(
+            "--val-frac necesita la columna text_index de out/train_set.tsv: "
+            "regenera el set con 02_build_training_set.py"
+        )
+    groups = collections.defaultdict(list)
+    for i, text_index in enumerate(df["text_index"]):
+        h = hashlib.md5(f"{seed}\x00{text_index}".encode()).hexdigest()
+        groups[(h, int(text_index))].append(i)
+    ordered = sorted(groups)
+    target = max(1, round(frac * len(ordered)))
+    dev: list[int] = []
+    n_take = 0
+    # toma grupos por cabecera del orden barajado: al menos `target` (el objetivo
+    # de --val-frac) y al menos los ejemplos suficientes para `min_dev`
+    while n_take < len(ordered) and (n_take < target or len(dev) < min_dev):
+        dev.extend(groups[ordered[n_take]])
+        n_take += 1
+    dev_set = set(dev)
+    dev_idx = sorted(dev_set)
+    tr_idx = [i for i in range(len(df)) if i not in dev_set]
+    return ds.select(tr_idx), ds.select(dev_idx), len(ordered), n_take
+
+
+def as_dataset(df):
+    return Dataset.from_dict(
+        {
+            "prompt": df.prompt.astype(str).tolist(),
+            "completion": df.completion.astype(str).tolist(),
+        }
+    )
 
 
 def resolve_report_to() -> list[str]:
@@ -123,6 +179,27 @@ def main():
         action="store_true",
         help="prueba rápida: 5 pasos sobre 512 ejemplos deterministas",
     )
+    ap.add_argument(
+        "--val-frac",
+        type=float,
+        default=0.0,
+        help="fracción del set de entrenamiento a dejar como validación (0 = sin "
+        "validación, que es la corrida canónica). La división es por TEXTO FUENTE "
+        "(ver val_split): necesita la columna text_index de 02.",
+    )
+    ap.add_argument(
+        "--eval-steps",
+        type=int,
+        default=100,
+        help="cada cuántos pasos evaluar en dev (solo con --val-frac > 0)",
+    )
+    ap.add_argument(
+        "--early-stopping",
+        type=int,
+        default=0,
+        help="evaluaciones sin mejora de eval_loss para parar (0 = sin early "
+        "stopping). Implica guardar los 3 mejores checkpoints",
+    )
     args = ap.parse_args()
 
     if args.device == "auto":
@@ -156,12 +233,32 @@ def main():
     if args.smoke:
         # submuestra determinista estratificada simple: paso 40 (no RNG)
         df = df.iloc[::40].head(512)
-    ds = Dataset.from_dict(
-        {
-            "prompt": df.prompt.astype(str).tolist(),
-            "completion": df.completion.astype(str).tolist(),
+
+    # Validación OPCIONAL. Con --val-frac 0 (la corrida canónica) no se toca nada:
+    # el set de entrenamiento es idéntico byte a byte a los seeds ya entrenados.
+    val_info = None
+    ds_val = None
+    ds = as_dataset(df)
+    if args.val_frac > 0:
+        ds_tr, ds_dev, n_groups, n_dev_groups = val_split(
+            df, ds, args.val_frac, args.seed, min_dev=32 if args.smoke else 256
+        )
+        val_info = {
+            "val_frac_target": args.val_frac,
+            "n_groups": n_groups,
+            "n_dev_groups": n_dev_groups,
+            "n_train": len(ds_tr),
+            "n_dev": len(ds_dev),
+            "val_unit": "text_index: los hasta 6 ejemplos del mismo texto fuente "
+            "caen siempre del mismo lado",
         }
-    )
+        ds = ds_tr
+        ds_val = ds_dev
+        print(
+            f"validación: {len(ds_tr)} train / {len(ds_dev)} dev "
+            f"({n_dev_groups} de {n_groups} grupos)",
+            flush=True,
+        )
 
     lora = LoraConfig(
         r=args.rank,
@@ -172,6 +269,41 @@ def main():
         target_modules=TARGET_MODULES,
     )
     out = ADAPTERS / f"seed{args.seed}"
+    # Args extra del SFTConfig en UN solo dict: save_strategy no puede aparecer
+    # tambien como keyword literal (TypeError por argumento duplicado) y en
+    # transformers 5.x su defecto es "steps", que en la corrida canonica dejaria
+    # checkpoints cada 500 pasos. Con "no" fixed, 03 es identico a los seeds ya
+    # entrenados cuando --val-frac vale 0.
+    extra_cfg = {"save_strategy": "no"}
+    callbacks = []
+    if ds_val is not None:
+        # EarlyStoppingCallback exige metric_for_best_model y depende de
+        # load_best_model_at_end, que a su vez exige save_strategy != "no": por
+        # eso el early stopping arrastra checkpoints (limitados, ~41 MB cada uno).
+        stopping = args.early_stopping > 0
+        extra_cfg |= {
+            "eval_strategy": "steps",
+            # en el smoke solo hay 5 pasos: con eval_steps=100 no se veria mas que
+            # el punto inicial, y el smoke existe para ejercitar la tuberia
+            "eval_steps": 1 if (on_cpu or args.smoke) else args.eval_steps,
+            "per_device_eval_batch_size": 1 if (on_cpu or args.smoke) else 16,
+            # un punto antes de entrenar: donde esta el modelo base en dev
+            "eval_on_start": True,
+        }
+        if stopping:
+            extra_cfg |= {
+                "save_strategy": "steps",
+                "save_steps": args.eval_steps,
+                "save_total_limit": 3,
+                "load_best_model_at_end": True,
+                "metric_for_best_model": "eval_loss",
+                "greater_is_better": False,
+            }
+            from transformers import EarlyStoppingCallback
+
+            callbacks.append(
+                EarlyStoppingCallback(early_stopping_patience=args.early_stopping)
+            )
     cfg = SFTConfig(
         output_dir=str(out),
         run_name=f"seed{args.seed}",
@@ -187,7 +319,6 @@ def main():
         seed=args.seed,
         data_seed=args.seed,
         logging_steps=1 if (on_cpu or args.smoke) else 10,
-        save_strategy="no",
         gradient_checkpointing=not on_cpu,
         # el tracking va por callback explícito (ver make_tb_callback): en
         # transformers 5.x ya no existe logging_dir, así que el writer se crea aquí
@@ -195,15 +326,18 @@ def main():
         completion_only_loss=True,
         max_length=768,
         use_cpu=on_cpu,
+        **extra_cfg,
     )
     tb_callback = make_tb_callback(out)
+    callbacks = [c for c in (*([tb_callback] if tb_callback else []), *callbacks) if c]
     trainer = SFTTrainer(
         model=model,
         args=cfg,
         train_dataset=ds,
+        eval_dataset=ds_val,
         peft_config=lora,
         processing_class=tok,
-        callbacks=[tb_callback] if tb_callback else None,
+        callbacks=callbacks or None,
     )
     trainer.train()
     trainer.save_model(str(out))
@@ -226,6 +360,7 @@ def main():
                 # de las curvas está en log_history, que es el registro canónico
                 "tensorboard_dir": str(out / "runs") if tb_callback else None,
                 "n_examples": len(ds),
+                "validation": val_info,
                 "epochs": args.epochs,
                 "max_steps": cfg.max_steps,
                 "lr": args.lr,

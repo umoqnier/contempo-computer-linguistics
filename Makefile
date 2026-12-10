@@ -30,6 +30,10 @@
 #   SEEDS="0 1 2"          seeds a entrenar (plan: 3; plan B: "0")
 #   STEPS=30               tope de pasos por seed (probar tuberia barato)
 #   LIMIT=3                max frases por archivo en 04 (probar la cadena entera)
+#   VAL=0.02               fracción de validación en 03 (vacio = sin validacion, la
+#                          corrida canonica; ver README §5c). OJO: el stamp de train
+#                          es el recibo, asi que cambiar VAL no re-entrena un seed ya
+#                          entrenado; borralo antes (make clean-probe / clean).
 #   HF_HOME=/ruta          hub store de pesos y kernels
 #
 # Limpieza:
@@ -45,6 +49,7 @@ UV := uv run --frozen --no-sync
 SEEDS ?= 0 1 2
 STEPS ?=
 LIMIT ?=
+VAL ?=
 HF_HOME ?= /mnt/7ea6676a-0ff8-4bd5-9d9a-b8bbb20671cf/models/.cache/huggingface
 export HF_HOME
 
@@ -79,6 +84,7 @@ check: | _root
 	cd $(PIPE) && $(UV) python check_evaluator.py
 	cd $(PIPE) && $(UV) python test_parse.py
 	cd $(PIPE) && $(UV) python test_leak.py
+	cd $(PIPE) && $(UV) python test_val_split.py
 	cd $(PIPE) && $(UV) python 05_score.py --check-teacher
 
 # ------------------------------------------------- datos (CPU, deterministas)
@@ -95,7 +101,7 @@ _data: data
 # Order-only (|): un adapter ya entrenado NO se re-entrena porque 01/02 se
 # acaben de regenerar; su mtime no debe invalidar un seed de 49 minutos.
 $(OUT)/adapters/seed%/train_receipt.json: | _root _gpu _lock _data
-	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* $(if $(STEPS),--max-steps $(STEPS),)
+	cd $(PIPE) && $(UV) python 03_train_lora.py --seed $* $(if $(STEPS),--max-steps $(STEPS),) $(if $(VAL),--val-frac $(VAL),)
 
 train: $(TRAIN_STAMPS)
 
@@ -197,11 +203,15 @@ kill: | _root
 	else echo "no hay corrida activa"; fi
 
 # clean-probe: borra los restos de las corridas PARCIALES, que son el caso
-# peligroso, y solo eso. Dos trampas concretas:
+# peligroso, y solo eso. Tres trampas concretas:
 #   - un recibo con "smoke": true o "max_steps": <n> es un adapter de prueba, y
 #     como es el stamp de `train`, hace que `make train` NO vuelva a entrenar ese
 #     seed: la corrida real generaria desde un adapter de 30 pasos; se detecta
 #     leyendo el recibo (el canonico tiene "smoke": false y "max_steps": -1);
+#   - un recibo con "validation": { ... } se entreno con --val-frac, o sea con el
+#     98% del set: es un adapter legitimo pero NO comparable con los canonicos
+#     (entrena con menos datos y ademas reserva el 2% por semilla), asi que
+#     mezclarlos en una tabla de 3 seeds es un error silencioso;
 #   - un seed kill a mitad deja out/adapters/seed<S>/ con solo runs/ (event
 #     files), sin adapter ni recibo: es basura que ademas confunde a `status`;
 #   - 04 salta los TSV que EXISTEN (04_generate.py:176), asi que un TSV truncado
@@ -213,6 +223,9 @@ clean-probe: | _root _no_run
 		[ -e "$$r" ] || continue; \
 		if grep -qE '"smoke": true|"max_steps": [0-9]' "$$r"; then \
 			echo "  adapter de prueba  $$(dirname "$$r")  (smoke o --max-steps)"; \
+			rm -rf "$$(dirname "$$r")"; found=1; \
+		elif grep -q '"validation": {' "$$r"; then \
+			echo "  adapter con validacion  $$(dirname "$$r")  (--val-frac: entrena con el 98%, no es canonico)"; \
 			rm -rf "$$(dirname "$$r")"; found=1; \
 		fi; \
 	done; \
