@@ -460,8 +460,10 @@ distintos:
 
 El **registro canónico es el JSON**: es texto, entra en git, y de él sale
 `out/figures/learning-curves.png` (altair, 4 paneles, 3 semillas), que es la
-figura que va a la memoria y al notebook. TensorBoard es opcional y solo sirve
-para vigilar la corrida en curso:
+figura que va a la memoria y al notebook. Si el seed se entrenó con validación
+(§5c), la figura añade la curva de dev en discontinuo en cada panel: el gap
+train/dev **es** el overfitting, y es lo que esa figura tiene que dejar ver.
+TensorBoard es opcional y solo sirve para vigilar la corrida en curso:
 
 ```sh
 # en izta (el paquete tensorboard está en pyproject; sin él, 03 hace report_to=[]
@@ -479,6 +481,44 @@ cd proyecto/pipeline && uv run --frozen --no-sync python make_figures.py
 `make_figures.py` lee primero los recibos y solo después `out/scores.tsv`: si
 aún no hay scores, emite las curvas y sale con código 0 (aviso a stderr), de
 modo que se puede correr a mitad de la fase 5.
+
+## 5c. ¿Sobreentrenamiento? Validación opcional (`VAL=0.02`)
+
+**La corrida canónica no tiene validación.** `03` corre con `eval_strategy="no"`,
+así que el recibo solo registra pérdida de *entrenamiento*: no se puede
+afirmar nada sobre overfitting mirando `learning-curves.png` de la corrida de
+referencia. Lo que sí se puede decir de ella, y es lo que la defiende: el
+criterio de éxito es el **WER sobre el test set publicado** (`out/scores.tsv`,
+fase 5, gate de §5), que es 100 % texto nunca visto, y el LoRA es el
+regularizador (10.8 M de 752 M parámetros, `dropout 0.05`, coseno a 0).
+
+Para ver la curva de validación, `03` acepta `--val-frac` (y el Makefile, `VAL`):
+
+```sh
+make train SEEDS=0 VAL=0.02     # ~19,855 train / ~400 dev, eval cada 100 pasos
+make tb                          # o la figura: train continuo, dev discontinuo
+```
+
+Añade al recibo filas `eval_loss` / `eval_mean_token_accuracy` (y
+`"validation": {…}` con el corte exacto). Con `--early-stopping N` se para tras
+`N` evaluaciones sin mejora de `eval_loss`, y entonces guarda los 3 mejores
+checkpoints y carga el mejor al final (`load_best_model_at_end`).
+
+**La división es por TEXTO FUENTE, no por ejemplo.** De un mismo texto del corpus
+`02` produce hasta 6 ejemplos (uno por dirección; la mixta aporta dos, con formas
+de entrada distintas que comparten texto y target). Dividir ejemplo a ejemplo deja
+el 95 % de los ejemplos de dev con su texto en train —medido: 384 de 409 con un
+corte del 2 %— y la curva de validación es tan optimista que no sirve: el modelo ya
+vio ese texto. Agrupar por texto da un corte de 4,158 textos con **intersección
+cero** entre train y dev (verificado para las 3 semillas). La columna
+`text_index` de `out/train_set.tsv` es lo que lo hace posible: `02` la deriva de su
+posición de entrada (el bloque de 6 por texto es invariante de `01` y se
+comprueba), así que `out/pairs/pairs.tsv` queda byte a byte igual.
+
+**Un seed entrenado con `VAL` no es canónico**: entrena con el 98 % del set y
+reserva un corte distinto por semilla, así que no es comparable con los de la
+tabla de referencia. `make clean-probe` lo detecta por `"validation": {` en el
+recibo y lo borra, para que no acabe mezclado en la tabla de 3 semillas.
 
 ## 6. Selección del mejor seed y colección
 
@@ -563,8 +603,9 @@ proyecto/pipeline/
 ├── test_parse.py            # casos del parseo de salidas
 ├── leak_lib.py              # REGLA DE LEAK (contención) — fuente única, la usan 01 y el auditor
 ├── test_leak.py             # casos de la regla de leak (búsqueda, llave, patrones)
+├── test_val_split.py        # casos de la división train/dev (--val-frac): sin fuga por texto
 ├── 01_build_pairs.py        # → out/pairs/{pairs,audit,sample_diffs}.tsv (exclusión 2 niveles, contención)
-├── 02_build_training_set.py # → out/train_set.tsv
+├── 02_build_training_set.py # → out/train_set.tsv (text_index: nº de texto fuente, para --val-frac)
 ├── leak_audit.py            # → out/leak_audit.tsv (0 hits: prompt_full, prompt_source, targets)
 ├── 03_train_lora.py         # → out/adapters/seed{S}/ (+train_receipt.json; +runs/ si hay tensorboard)
 ├── 04_generate.py           # → out/predictions/<mode>__<sys>__<dir>.tsv (raw/parsed/mode) + gen_meta.json
