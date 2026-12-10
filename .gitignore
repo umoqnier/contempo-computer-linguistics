@@ -20,8 +20,16 @@ proyecto/pipeline/out/adapters/*
 !proyecto/pipeline/out/adapters/seed*/
 proyecto/pipeline/out/adapters/seed*/*
 # el recibo de train es el registro scalar a scalar de las curvas de aprendizaje
-# (loss, token-accuracy, entropy, lr) de cada semilla: ~120 KB, commiteable
+# (loss, token-accuracy, entropy, lr, y las filas eval_* de la validación) de cada
+# semilla: ~120 KB, commiteable
 !proyecto/pipeline/out/adapters/seed*/train_receipt.json
+# dev_seed<S>.tsv: el conjunto de validación de esa semilla, fila por fila. Es la
+# definición del corte (función pura de semilla y text_index), así que se puede
+# auditar a mano y el train se reconstruye restando esas filas a train_set.tsv
+!proyecto/pipeline/out/dev_seed*.tsv
+!proyecto/pipeline/out-val/figures/
+proyecto/pipeline/out-val/figures/*
+!proyecto/pipeline/out-val/figures/*.png
 !proyecto/pipeline/out/predictions/
 proyecto/pipeline/out/predictions/*
 !proyecto/pipeline/out/predictions/gen_meta.json

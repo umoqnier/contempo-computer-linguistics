@@ -18,17 +18,12 @@ Uso (cwd = proyecto/pipeline/):
     uv run --frozen --no-sync python make_figures.py
 """
 
-import argparse
 import json
 import pathlib
 import sys
 
 import altair as alt
 import pandas as pd
-
-argparse.ArgumentParser(
-    description="Figuras altair (curvas de train y out/scores.tsv)"
-).parse_args()
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCORES = HERE / "out" / "scores.tsv"

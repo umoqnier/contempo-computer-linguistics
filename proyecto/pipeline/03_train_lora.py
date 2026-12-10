@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """Paso 03 — Entrenamiento LoRA (PEFT) de un adapter de dirección mixta.
 
-Diseño (estudio, rev 0): LoRA r=16, alpha=32, dropout 0.05 sobre TODOS los
+Diseño (estudio, rev 1): LoRA r=16, alpha=32, dropout 0.05 sobre TODOS los
 módulos lineales de los bloques del transformer (el modelo es híbrido: 6
 capas de atención completa q/k/v/o_proj + 18 capas de atención lineal
 in_proj_*/out_proj + MLP gate/up/down_proj; lm_head congelado). Ejemplos
 prompt-completion con pérdida solo en el completion. LR 2e-4 coseno, 5 pasos
 de warmup, 3 épocas, batch 16. Seeds 0/1/2 -> out/adapters/seed<S>/.
+
+VALIDACIÓN OBLIGATORIA (rev 1): cada seed entrena con el (100 - --val-frac)%
+del set y evalúa el resto cada --eval-steps pasos (y en el paso 0, que es el
+modelo base). Sin dev el recibo solo registra pérdida de entrenamiento, y de
+ahí no se puede AFIRMAR nada sobre sobreentrenamiento: la curva de dev en
+textos nunca vistos es parte del experimento, no un extra. La división es por
+TEXTO FUENTE (columna text_index de 02, ver val_split) y el dev se vuelca a
+disco (out/dev_seed<S>.tsv) para que sea auditable.
 
 Dispositivo: --device auto (cuda si hay, si no cpu). GPU: bf16 (como el
 registro). CPU: fp32 (bf16 en CPU no está soportado de forma fiable para
@@ -18,9 +26,13 @@ compartido (la red se deja activa para que huggingface_hub traiga lo que falte;
 los kernels de hub de la atención lineal se cachean la primera vez):
     export HF_HOME=/mnt/.../models/.cache/huggingface
 
+Salida: out/adapters/seed<S>/ (adapter + train_receipt.json con el log_history
+completo, filas train y eval + runs/ si hay TensorBoard) y out/dev_seed<S>.tsv.
+
 Uso (cwd = proyecto/pipeline/):
     uv run --frozen --no-sync python 03_train_lora.py --seed 0
     uv run --frozen --no-sync python 03_train_lora.py --seed 0 --smoke   # CPU
+    uv run --frozen --no-sync python 03_train_lora.py --seed 0 --early-stopping 3
 """
 
 import argparse
@@ -42,7 +54,12 @@ from trl import SFTConfig, SFTTrainer
 HERE = pathlib.Path(__file__).resolve().parent
 TRAIN_SET = HERE / "out" / "train_set.tsv"
 ADAPTERS = HERE / "out" / "adapters"
+OUT_DIR = HERE / "out"
 MODEL = "unsloth/Qwen3.5-0.8B"
+# fracción del set dejada como validación y frecuencia de evaluación: son el
+# diseño de la corrida, no un extra opcional (ver el docstring del módulo)
+VAL_FRAC = 0.02
+EVAL_STEPS = 100
 
 TARGET_MODULES = [
     "q_proj",
@@ -79,6 +96,10 @@ def val_split(df, ds, frac: float, seed: int, min_dev: int = 256):
     de las filas ni de PYTHONHASHSEED. `frac` es un objetivo: la unidad es el
     grupo, así que el tamaño logrado es el más cercano, con un mínimo de `min_dev`
     ejemplos para que la curva no sea ruido.
+
+    Devuelve también los índices de dev sobre `df`: son la definición del corte, y
+    03 los vuelca a disco (dev_seed<S>.tsv) para que el conjunto de validación sea
+    auditable y el train sea reconstruible restando esas filas a train_set.tsv.
     """
     import collections
 
@@ -103,7 +124,26 @@ def val_split(df, ds, frac: float, seed: int, min_dev: int = 256):
     dev_set = set(dev)
     dev_idx = sorted(dev_set)
     tr_idx = [i for i in range(len(df)) if i not in dev_set]
-    return ds.select(tr_idx), ds.select(dev_idx), len(ordered), n_take
+    return ds.select(tr_idx), ds.select(dev_idx), len(ordered), n_take, dev_idx
+
+
+def write_dev_set(df, dev_idx, path):
+    """Vuelca el dev a TSV: el conjunto de validación queda en disco, auditable.
+
+    Escribe las filas de train_set.tsv que cayeron en dev, con text_index y
+    direction delante para que se pueda leer a mano y cruzar contra 01 (el texto
+    fuente de la fila i es pairs.tsv[i*6]). No hay columnas que 03 no lea: es el
+    mismo subconjunto, no un set nuevo. Con el dev en disco, train = train_set.tsv
+    menos estas filas, así que el corte queda reproducible sin volver a entrenar.
+
+    OJO: el dev sale del CORPUS DE ENTRENAMIENTO (textos que 01 ya filtró contra
+    el test publicado). Es un subconjunto de train, no un segundo test: sirve para
+    vigilar el overfitting, y el número del proyecto sigue siendo el WER del test.
+    """
+    cols = ["text_index", "direction", "prompt", "completion", "is_identity"]
+    sub = df.iloc[list(dev_idx)][cols]
+    sub.to_csv(path, sep="\t", index=False)
+    return len(sub)
 
 
 def as_dataset(df):
@@ -182,25 +222,33 @@ def main():
     ap.add_argument(
         "--val-frac",
         type=float,
-        default=0.0,
-        help="fracción del set de entrenamiento a dejar como validación (0 = sin "
-        "validación, que es la corrida canónica). La división es por TEXTO FUENTE "
-        "(ver val_split): necesita la columna text_index de 02.",
+        default=VAL_FRAC,
+        help="fracción del set de entrenamiento dejada como validación (por "
+        "defecto %(default)s, y no puede ser 0: ver val_split). La división es por "
+        "TEXTO FUENTE (columna text_index de 02).",
     )
     ap.add_argument(
         "--eval-steps",
         type=int,
-        default=100,
-        help="cada cuántos pasos evaluar en dev (solo con --val-frac > 0)",
+        default=EVAL_STEPS,
+        help="cada cuántos pasos evaluar en dev",
     )
     ap.add_argument(
         "--early-stopping",
         type=int,
         default=0,
         help="evaluaciones sin mejora de eval_loss para parar (0 = sin early "
-        "stopping). Implica guardar los 3 mejores checkpoints",
+        "stopping, la corrida canónica: se quieren ver los 3 epochs completos "
+        "para juzgar el gap train/dev). Implica guardar los 3 mejores checkpoints",
     )
     args = ap.parse_args()
+
+    if not 0 < args.val_frac < 0.5:
+        sys.exit(
+            f"--val-frac={args.val_frac}: la validación es obligatoria y tiene que "
+            "estar entre 0 y 0.5. Un entrenamiento sin dev no deja medir "
+            "sobreentrenamiento (README §5c)."
+        )
 
     if args.device == "auto":
         device = "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -234,31 +282,40 @@ def main():
         # submuestra determinista estratificada simple: paso 40 (no RNG)
         df = df.iloc[::40].head(512)
 
-    # Validación OPCIONAL. Con --val-frac 0 (la corrida canónica) no se toca nada:
-    # el set de entrenamiento es idéntico byte a byte a los seeds ya entrenados.
-    val_info = None
-    ds_val = None
+    # Validación OBLIGATORIA: se parte por TEXTO FUENTE, se entrena con el resto y
+    # el dev se escribe a disco para que se pueda auditar fila por fila.
     ds = as_dataset(df)
-    if args.val_frac > 0:
-        ds_tr, ds_dev, n_groups, n_dev_groups = val_split(
-            df, ds, args.val_frac, args.seed, min_dev=32 if args.smoke else 256
-        )
-        val_info = {
-            "val_frac_target": args.val_frac,
-            "n_groups": n_groups,
-            "n_dev_groups": n_dev_groups,
-            "n_train": len(ds_tr),
-            "n_dev": len(ds_dev),
-            "val_unit": "text_index: los hasta 6 ejemplos del mismo texto fuente "
-            "caen siempre del mismo lado",
-        }
-        ds = ds_tr
-        ds_val = ds_dev
-        print(
-            f"validación: {len(ds_tr)} train / {len(ds_dev)} dev "
-            f"({n_dev_groups} de {n_groups} grupos)",
-            flush=True,
-        )
+    ds_tr, ds_dev, n_groups, n_dev_groups, dev_idx = val_split(
+        df, ds, args.val_frac, args.seed, min_dev=32 if args.smoke else 256
+    )
+    # el dev se escribe ANTES de entrenar: se puede inspeccionar durante la
+    # corrida, y el corte es función pura de (semilla, text_index), así que el
+    # archivo se reproduce sin re-entrenar
+    dev_file = OUT_DIR / f"dev_seed{args.seed}.tsv"
+    n_dev_written = write_dev_set(df, dev_idx, dev_file)
+    # en el smoke solo hay 5 pasos: con eval_steps=100 no se vería más que el
+    # punto inicial, y el smoke existe para ejercitar la tuberia de evaluación
+    eval_steps_eff = 1 if (on_cpu or args.smoke) else args.eval_steps
+    val_info = {
+        "val_frac_target": args.val_frac,
+        "n_groups": n_groups,
+        "n_dev_groups": n_dev_groups,
+        "n_train": len(ds_tr),
+        "n_dev": len(ds_dev),
+        "dev_file": str(dev_file),
+        "n_dev_written": n_dev_written,
+        "eval_steps": eval_steps_eff,
+        "early_stopping_patience": args.early_stopping or None,
+        "val_unit": "text_index: los hasta 6 ejemplos del mismo texto fuente "
+        "caen siempre del mismo lado",
+    }
+    ds = ds_tr
+    ds_val = ds_dev
+    print(
+        f"validación: {len(ds_tr)} train / {len(ds_dev)} dev "
+        f"({n_dev_groups} de {n_groups} grupos) -> {dev_file.name}",
+        flush=True,
+    )
 
     lora = LoraConfig(
         r=args.rank,
@@ -271,39 +328,34 @@ def main():
     out = ADAPTERS / f"seed{args.seed}"
     # Args extra del SFTConfig en UN solo dict: save_strategy no puede aparecer
     # tambien como keyword literal (TypeError por argumento duplicado) y en
-    # transformers 5.x su defecto es "steps", que en la corrida canonica dejaria
-    # checkpoints cada 500 pasos. Con "no" fixed, 03 es identico a los seeds ya
-    # entrenados cuando --val-frac vale 0.
-    extra_cfg = {"save_strategy": "no"}
+    # transformers 5.x su defecto es "steps", que dejaria checkpoints cada 500
+    # pasos si no se fija.
+    extra_cfg = {
+        "save_strategy": "no",
+        "eval_strategy": "steps",
+        "eval_steps": eval_steps_eff,
+        "per_device_eval_batch_size": 1 if (on_cpu or args.smoke) else 16,
+        # un punto antes de entrenar: donde esta el modelo base en dev
+        "eval_on_start": True,
+    }
     callbacks = []
-    if ds_val is not None:
+    if args.early_stopping > 0:
         # EarlyStoppingCallback exige metric_for_best_model y depende de
         # load_best_model_at_end, que a su vez exige save_strategy != "no": por
         # eso el early stopping arrastra checkpoints (limitados, ~41 MB cada uno).
-        stopping = args.early_stopping > 0
         extra_cfg |= {
-            "eval_strategy": "steps",
-            # en el smoke solo hay 5 pasos: con eval_steps=100 no se veria mas que
-            # el punto inicial, y el smoke existe para ejercitar la tuberia
-            "eval_steps": 1 if (on_cpu or args.smoke) else args.eval_steps,
-            "per_device_eval_batch_size": 1 if (on_cpu or args.smoke) else 16,
-            # un punto antes de entrenar: donde esta el modelo base en dev
-            "eval_on_start": True,
+            "save_strategy": "steps",
+            "save_steps": eval_steps_eff,
+            "save_total_limit": 3,
+            "load_best_model_at_end": True,
+            "metric_for_best_model": "eval_loss",
+            "greater_is_better": False,
         }
-        if stopping:
-            extra_cfg |= {
-                "save_strategy": "steps",
-                "save_steps": args.eval_steps,
-                "save_total_limit": 3,
-                "load_best_model_at_end": True,
-                "metric_for_best_model": "eval_loss",
-                "greater_is_better": False,
-            }
-            from transformers import EarlyStoppingCallback
+        from transformers import EarlyStoppingCallback
 
-            callbacks.append(
-                EarlyStoppingCallback(early_stopping_patience=args.early_stopping)
-            )
+        callbacks.append(
+            EarlyStoppingCallback(early_stopping_patience=args.early_stopping)
+        )
     cfg = SFTConfig(
         output_dir=str(out),
         run_name=f"seed{args.seed}",

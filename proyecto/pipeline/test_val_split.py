@@ -88,7 +88,7 @@ def case_no_text_leak():
     """Ningún texto fuente en los dos lados, para varios tamaños de corte."""
     df = toy_df()
     for frac in (0.02, 0.1, 0.25):
-        tr, dev, _, _ = split(df, frac, 0, min_dev=6)
+        tr, dev, _, _, _ = split(df, frac, 0, min_dev=6)
         overlap = set(tr["text_index"]) & set(dev["text_index"])
         if overlap:
             return f"frac={frac}: {len(overlap)} textos en train Y en dev"
@@ -98,7 +98,7 @@ def case_no_text_leak():
 def case_no_io_leak():
     """Forma observable de la fuga en el set juguete: ni la ENTRADA ni el TARGET
     de un ejemplo de dev pueden aparecer en train."""
-    tr, dev, _, _ = split(toy_df(), 0.15, 0, min_dev=6)
+    tr, dev, _, _, _ = split(toy_df(), 0.15, 0, min_dev=6)
     leak_in = set(tr["prompt"]) & set(dev["prompt"])
     if leak_in:
         return f"entradas de dev presentes en train: {len(leak_in)}"
@@ -109,7 +109,7 @@ def case_no_io_leak():
 def case_partition_complete():
     """train ∪ dev = todo el set, sin duplicados."""
     df = toy_df()
-    tr, dev, _, _ = split(df, 0.1, 0, min_dev=6)
+    tr, dev, _, _, _ = split(df, 0.1, 0, min_dev=6)
     texts = sorted(list(tr["text_index"]) + list(dev["text_index"]))
     return _ok(
         len(tr) + len(dev) == len(df) and texts == sorted(df.text_index.tolist()),
@@ -137,7 +137,7 @@ def case_size_target():
     """--val-frac se respeta (la unidad es el grupo: ~1 grupo de tolerancia)."""
     df = toy_df(n_texts=200)
     for frac in (0.05, 0.1, 0.2):
-        _, _, n_groups, n_dev = split(df, frac, 0, min_dev=1)
+        _, _, n_groups, n_dev, _ = split(df, frac, 0, min_dev=1)
         got = n_dev / n_groups
         if abs(got - frac) > 1.5 / n_groups:
             return f"frac={frac}: logrado {got:.4f} ({n_dev}/{n_groups} grupos)"
@@ -146,7 +146,7 @@ def case_size_target():
 
 def case_min_dev():
     """Con --val-frac mínimo se aplica el suelo de ejemplos de dev."""
-    _, dev, _, _ = split(toy_df(n_texts=200), 0.001, 0, min_dev=40)
+    _, dev, _, _, _ = split(toy_df(n_texts=200), 0.001, 0, min_dev=40)
     return _ok(len(dev) >= 40, f"min_dev no aplicado: dev={len(dev)}")
 
 
@@ -171,7 +171,7 @@ def case_real_split_clean():
     ds = as_dataset(df)
     mod = _load("03_train_lora")
     for seed in (0, 1, 2):
-        tr, dev, _, _ = mod.val_split(df, ds, 0.02, seed)
+        tr, dev, _, _, _ = mod.val_split(df, ds, 0.02, seed)
         overlap = set(tr["text_index"]) & set(dev["text_index"])
         if overlap:
             return f"seed{seed}: {len(overlap)} textos fuente en train y dev"
@@ -203,6 +203,46 @@ def case_real_text_index_is_the_true_identity():
     )
 
 
+def case_dev_file_is_the_dev():
+    """El dev que 03 escribe a disco es EXACTAMENTE el dev que entrena.
+
+    Es el contrato del artefacto: si el TSV se desvia de lo que val_split devolvio,
+    el conjunto que uno audita a mano no es el que se usó para medir la curva, y el
+    overfitting que se lee en la figura no es el de ese dev. Se corrobora sobre el
+    set real (el corte de la semilla 0) y ademas que el train entrenado sea
+    exactamente train_set.tsv menos esas filas.
+    """
+    if not TRAIN_SET.exists():
+        return None
+    import tempfile
+
+    df = pd.read_csv(TRAIN_SET, sep="\t")
+    mod = _load("03_train_lora")
+    tr, dev, _, _, dev_idx = mod.val_split(df, as_dataset(df), 0.02, 0)
+    # el Dataset que entrena solo trae prompt/completion (as_dataset recorta), así
+    # que la comparación contra el corte se hace con las filas de df en dev_idx
+    expected = df.iloc[list(dev_idx)]
+    with tempfile.TemporaryDirectory() as td:
+        path = pathlib.Path(td) / "dev_seed0.tsv"
+        n_written = mod.write_dev_set(df, dev_idx, path)
+        back = pd.read_csv(path, sep="\t")
+        if n_written != len(dev) or len(back) != len(dev):
+            return (
+                f"escritas {n_written}/{len(back)}/{len(dev)} filas (deben coincidir)"
+            )
+        if back.text_index.tolist() != expected.text_index.tolist():
+            return "el TSV no trae los mismos text_index que el dev entrenado"
+        if back.completion.tolist() != expected.completion.tolist():
+            return "el TSV y el dev entrenado difieren en el completion"
+        # el train que se entreno = train_set.tsv menos el dev escrito
+        rest = df[~df.index.isin(dev_idx)]
+        if set(rest.text_index) & set(back.text_index):
+            return "el dev escrito comparte textos con el train que se entreno"
+        if len(rest) != len(tr):
+            return f"train reconstruible: {len(rest)} filas vs {len(tr)} entrenadas"
+    return None
+
+
 CASES = [
     ("división: ningún texto fuente en ambos lados", case_no_text_leak),
     ("división: sin fuga de entrada ni de target", case_no_io_leak),
@@ -212,6 +252,7 @@ CASES = [
     ("división: respeta --val-frac", case_size_target),
     ("división: aplica el mínimo de ejemplos de dev", case_min_dev),
     ("división: se niega sin la columna text_index", case_requires_text_index),
+    ("dev a disco: es el mismo dev que se entrena", case_dev_file_is_the_dev),
     ("regresión: corte real de las 3 semillas sin fuga", case_real_split_clean),
     (
         "regresión: text_index es la identidad real de 01",
