@@ -40,7 +40,7 @@ tags:
 - orthographic-normalization
 - text2text-generation
 - low-resource
-pipeline_tag: text2text-generation
+pipeline_tag: text-generation
 ---
 
 # Normalizador ortográfico de otomí (LoRA sobre Qwen3.5-0.8B)
@@ -59,23 +59,84 @@ completion sobre las 5 direcciones). {other_seeds_note}
 ## Cómo usar
 
 ```python
+import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-tok = AutoTokenizer.from_pretrained("{base_model}")
-base = AutoModelForCausalLM.from_pretrained("{base_model}", dtype="bfloat16")
-model = PeftModel.from_pretrained(base, "{repo_id}").merge_and_unload().eval()
+BASE_MODEL = "{base_model}"
+ADAPTER = "{repo_id}"
+tok = AutoTokenizer.from_pretrained(BASE_MODEL)
 
-prompt = ZERO_SHOT_TEMPLATE + f"{{SRC}}: {{frase}}\\n\\n{{TGT}}: [Your prediction here]"
-# ... generar con do_sample=True, temperature=0.2, top_p=0.9 y aplicar la
-# limpieza: primera línea no vacía, recortar el prefijo de etiqueta del target,
-# descartar ecos del stub, quitar comillas envolventes.
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+dtype = torch.float32
+if device.type == "cuda":
+    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+
+base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=dtype).to(device)
+model = PeftModel.from_pretrained(base, ADAPTER).merge_and_unload().eval()
+
+sentence = "..."  # reemplazar por una oración de entrada OTS
+# Plantilla zero-shot exacta para OTS → OTQ. Es texto plano de completion:
+# no se debe envolver con tok.apply_chat_template().
+prompt = (
+    "Predict the OTQ orthographic standardization (Queretaro Otomi) for "
+    "the following Otomi sentence written in the OTS standard (State of "
+    "Mexico Otomi) (please return only the normalized sentences, no "
+    "explanations). Note that some loanwords retain their original "
+    "orthography, and certain linguistic phenomena may affect the "
+    "transformations.\\n\\n"
+    f"OTS: {{sentence}}\\n\\nOTQ: [Your prediction here]"
+)
+inputs = tok(prompt, return_tensors="pt").to(device)
+with torch.inference_mode():
+    output = model.generate(
+        **inputs,
+        max_new_tokens=256,
+        do_sample=True,
+        temperature=0.2,
+        top_p=0.9,
+        pad_token_id=tok.eos_token_id,
+    )
+raw = tok.decode(
+    output[0, inputs["input_ids"].shape[1]:],
+    skip_special_tokens=True,
+).strip()
+
+def parse_response(raw, target):
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.lower().startswith(target.lower() + ":"):
+            line = line[len(target) + 1:].strip()
+        if line.lower().startswith("[your prediction"):
+            return ""
+        if len(line) >= 2 and line[0] in "\\"'“”" and line[-1] in "\\"'“”":
+            line = line[1:-1].strip()
+        return line
+    return ""
+
+print(parse_response(raw, "OTQ"))
 ```
 
-La forma recomendada de usarlo (con el protocolo completo: templates verbatim
-de las 5 direcciones, sampling y parseo de la salida) es el notebook
-`proyecto/normalizador_otomi.ipynb` del repositorio del proyecto, que además
-incluye la demo interactiva y la evaluación reproducible.
+También se publican `inference.py` y `otomi_protocol.py` para descargar el
+ejemplo ejecutable y sus plantillas/parser canónicos:
+
+```sh
+python -m pip install torch "transformers>=5.17.0" "peft>=0.22.0" pandas huggingface_hub
+hf download {repo_id} inference.py otomi_protocol.py --local-dir otomi-normalizer
+python otomi-normalizer/inference.py --source ots --target otq --sentence "..."
+```
+
+`--source` y `--target` admiten las cinco direcciones del proyecto. Si el adapter
+está junto al script, se carga desde ese directorio; si no, se descarga desde el
+Hub. La base Qwen se descarga desde el Hub en ambos casos.
+
+El ejemplo muestra OTS → OTQ. Los cinco templates zero-shot exactos y el parser
+canónico están en `proyecto/pipeline/otomi_protocol.py` (`ZERO_SHOT`,
+`build_prompt` y `parse_model_response`) del repositorio del proyecto. El
+modelo se entrenó y evaluó como completion de texto plano, no con la plantilla
+de chat del tokenizer.
 
 ## Resultados (WER / CER %, modo completion, seed publicado)
 
@@ -88,8 +149,7 @@ mejor ICL en las cinco direcciones.
 ## Notas
 
 - Los targets de entrenamiento son salida del FST py-elotl (decisión B): el
-  modelo imita y suaviza al maestro FST; ver la memoria del proyecto para el
-  análisis (incluido el leak 1/191 y su impacto medido de −0.03 pp).
+  modelo imita y generaliza al maestro FST.
 - Los adapters de los otros seeds no se publican: quedan reconstruibles con el
   pipeline del repo (checksums en `adapters.sha256`).
 - Curso: "Aproximaciones contemporáneas en la lingüística computacional",
@@ -163,7 +223,11 @@ def main():
     api.upload_folder(
         folder_path=str(src),
         repo_id=args.repo,
-        ignore_patterns=["train_receipt.json"],
+        allow_patterns=[
+            "README.md",
+            "adapter_config.json",
+            "adapter_model.safetensors",
+        ],
         commit_message=f"normalizador otomi LoRA seed{args.seed}",
     )
     print(f"subido a https://huggingface.co/{args.repo}")

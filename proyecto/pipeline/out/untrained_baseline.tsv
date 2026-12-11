@@ -1,0 +1,11 @@
+setting	direction	n_seeds	wer_mean	wer_variance
+zero-shot	ots→inali	3	44.61	1.725
+zero-shot	ots+otq→inali	3	52.32	7.615
+zero-shot	ots→otq	3	100.59	0.381
+zero-shot	inali→ots	3	83.65	59.468
+zero-shot	otq→ots	3	91.84	8.746
+few-shot	ots→inali	3	25.99	0.005
+few-shot	ots+otq→inali	3	12.25	0.084
+few-shot	ots→otq	3	24.55	0.052
+few-shot	inali→ots	3	28.76	5.283
+few-shot	otq→ots	3	27.40	0.048

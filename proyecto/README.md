@@ -466,13 +466,11 @@ distintos:
 | `out/adapters/seed{S}/runs/events.out.tfevents.*` | lo mismo, para el dashboard en vivo | gitignored (binario) |
 
 El **registro canónico es el JSON**: es texto, entra en git, y de él sale
-`out/figures/learning-curves.png` (altair, 4 paneles, 3 semillas), que es la
-figura que va a la memoria y al notebook. Cada panel lleva **dos curvas**: train
-en continuo y dev en discontinuo (§5c). El gap entre las dos **es** el
-overfitting, y es lo que esa figura tiene que dejar ver. El `log_history` del
-recibo trae las dos: filas de train (`loss`, `mean_token_accuracy`, …) y filas
-eval (`eval_loss`, `eval_mean_token_accuracy`, `eval_entropy`). TensorBoard es
-opcional y solo sirve para vigilar la corrida en curso:
+`out/figures/learning-curves.png` (una gráfica, tres semillas), que es la figura
+que va a la memoria y al notebook. Muestra solo la pérdida: train en línea
+continua y validación en discontinua, con un color por semilla (§5c). El gap
+entre las dos **es** el overfitting. TensorBoard es opcional y solo sirve para
+vigilar la corrida en curso:
 
 ```sh
 # en izta (el paquete tensorboard está en pyproject; sin él, 03 hace report_to=[]
@@ -615,16 +613,56 @@ uv run --frozen --no-sync python publish_hub.py --seed S --dry-run  # previsuali
 uv run --frozen --no-sync python publish_hub.py --seed S
 ```
 
-Verificación post-subida (prueba de que la investigadora carga con una línea,
-sin nada local; el base se resuelve desde el Hub):
+El publicador envía solo la tarjeta, la configuración PEFT y los pesos del
+adapter; excluye checkpoints y estados intermedios del entrenamiento.
+
+Verificación post-subida: este bloque carga el adapter. Para inferir, se debe
+construir el prompt de completion publicado; el modelo **no** usa la plantilla
+de chat del tokenizer. La fuente canónica de los cinco templates y del parser
+de salida es `pipeline/otomi_protocol.py` (`build_prompt` y
+`parse_model_response`). Ejemplo mínimo OTS → OTQ:
 
 ```python
 # uv run --frozen --no-sync python -
+import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
-tok = AutoTokenizer.from_pretrained("unsloth/Qwen3.5-0.8B")
-base = AutoModelForCausalLM.from_pretrained("unsloth/Qwen3.5-0.8B", dtype="bfloat16")
-model = PeftModel.from_pretrained(base, "ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b").merge_and_unload().eval()
+
+base_id = "unsloth/Qwen3.5-0.8B"
+adapter_id = "ElotlMX/otomi-normalizer-lora-qwen3.5-0.8b"
+tok = AutoTokenizer.from_pretrained(base_id)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+dtype = torch.float32
+if device.type == "cuda":
+    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+base = AutoModelForCausalLM.from_pretrained(base_id, dtype=dtype).to(device)
+model = PeftModel.from_pretrained(base, adapter_id).merge_and_unload().eval()
+
+sentence = "gít'íhi pa hín datsu̱ik'i"  # reemplazar por una oración de entrada OTS
+prompt = (
+    "Predict the OTQ orthographic standardization (Queretaro Otomi) for "
+    "the following Otomi sentence written in the OTS standard (State of "
+    "Mexico Otomi) (please return only the normalized sentences, no "
+    "explanations). Note that some loanwords retain their original "
+    "orthography, and certain linguistic phenomena may affect the "
+    "transformations.\n\n"
+    f"OTS: {sentence}\n\nOTQ: [Your prediction here]"
+)
+inputs = tok(prompt, return_tensors="pt").to(device)
+with torch.inference_mode():
+    output = model.generate(
+        **inputs,
+        max_new_tokens=256,
+        do_sample=True,
+        temperature=0.2,
+        top_p=0.9,
+        pad_token_id=tok.eos_token_id,
+    )
+raw = tok.decode(
+    output[0, inputs["input_ids"].shape[1]:],
+    skip_special_tokens=True,
+).strip()
+print(raw)
 ```
 
 (En la laptop del agente, `~/.cache/huggingface` es de solo lectura por el
@@ -657,6 +695,7 @@ proyecto/pipeline/
 │                            #   y out/dev_seed{S}.tsv (validación obligatoria, §5c)
 ├── 04_generate.py           # → out/predictions/<mode>__<sys>__<dir>.tsv (raw/parsed/mode) + gen_meta.json
 ├── 05_score.py              # → out/{scores,scores_long,parse_modes}.tsv; --check-teacher → fst_teacher_check.tsv
+├── out/untrained_baseline.tsv # WER Qwen sin fine-tuning, 0-shot/10-shot, 3 semillas
 ├── make_figures.py          # → out/figures/{learning-curves,wer-by-direction,mode-gap}.png
 └── publish_hub.py           # adapter + model card → HF Hub
 ```
@@ -666,6 +705,14 @@ Ignorados (regenerables/pesados): `train_set.tsv`, `adapters/`,
 `out/`, **incluido `pairs/pairs.tsv`** y los `dev_seed{S}.tsv` de la §5c (ver
 `.gitignore` raíz, que lista las excepciones). El `run.log` de la §5 se escribe
 en `proyecto/pipeline/`, que NO está ignorado: sí es commiteable si pesa < 5 MB.
+
+`out/untrained_baseline.tsv` conserva los resultados WER del baseline no
+entrenado de
+`.science/oto-norm-slm-baseline/_promotion_untrained-baseline_2026-11-30/promoted/01-untrained-baseline/scores.tsv`.
+Resume 3 semillas del Qwen3.5-0.8B en 0-shot y 10-shot (plantilla chat y
+prompts publicados). `wer_variance` es varianza poblacional; las figuras muestran
+media ±1 desviación estándar. No es una comparación de prompt idéntico con LoRA:
+el baseline usa prompts publicados con ejemplos ICL.
 
 ## 10. Números de referencia (registro del estudio, nov 2026)
 

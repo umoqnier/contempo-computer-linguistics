@@ -38,6 +38,7 @@ proyecto/pipeline/out/figures/*
 !proyecto/pipeline/out/figures/*.png
 !proyecto/pipeline/out/scores.tsv
 !proyecto/pipeline/out/scores_long.tsv
+!proyecto/pipeline/out/untrained_baseline.tsv
 !proyecto/pipeline/out/parse_modes.tsv
 !proyecto/pipeline/out/adapters.sha256
 !proyecto/pipeline/out/evaluator_check.tsv
