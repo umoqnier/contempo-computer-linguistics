@@ -42,7 +42,7 @@
 
 # %%
 # %cd /content
-# !git clone --branch feature/final-project https://github.com/umoqnier/contempo-computer-linguistics
+# !git clone https://github.com/umoqnier/contempo-computer-linguistics
 # %cd /content/contempo-computer-linguistics
 # !git clone https://github.com/MCL-Lab-mx/fstvsicl
 
