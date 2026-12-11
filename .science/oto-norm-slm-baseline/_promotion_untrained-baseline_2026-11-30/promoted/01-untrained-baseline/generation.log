@@ -1,0 +1,48 @@
+{
+  "model": "unsloth/Qwen3.5-0.8B",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.20.2",
+  "cuda": "13.0",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "temperature": 0.2,
+  "max_new_tokens": 256,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "chat_template": true
+}
+model loaded in 0.5s; 10 prompt files x 3 seeds, 0 files already done
+predictions/0__few-shot__inali2ots.tsv: 191 sentences in 143s (0.75s/sentence); 1/30 files done, ETA 69 min
+predictions/0__few-shot__otq2ots.tsv: 191 sentences in 140s (0.73s/sentence); 2/30 files done, ETA 65 min
+predictions/0__few-shot__ots+otq2inali.tsv: 191 sentences in 151s (0.79s/sentence); 3/30 files done, ETA 68 min
+predictions/0__few-shot__ots2inali.tsv: 191 sentences in 142s (0.74s/sentence); 4/30 files done, ETA 62 min
+predictions/0__few-shot__ots2otq.tsv: 191 sentences in 143s (0.75s/sentence); 5/30 files done, ETA 60 min
+predictions/0__zero-shot__inali2ots.tsv: 191 sentences in 108s (0.56s/sentence); 6/30 files done, ETA 43 min
+predictions/0__zero-shot__otq2ots.tsv: 191 sentences in 111s (0.58s/sentence); 7/30 files done, ETA 42 min
+predictions/0__zero-shot__ots+otq2inali.tsv: 191 sentences in 130s (0.68s/sentence); 8/30 files done, ETA 48 min
+predictions/0__zero-shot__ots2inali.tsv: 191 sentences in 121s (0.64s/sentence); 9/30 files done, ETA 42 min
+predictions/0__zero-shot__ots2otq.tsv: 191 sentences in 79s (0.41s/sentence); 10/30 files done, ETA 26 min
+predictions/1__few-shot__inali2ots.tsv: 191 sentences in 142s (0.75s/sentence); 11/30 files done, ETA 45 min
+predictions/1__few-shot__otq2ots.tsv: 191 sentences in 137s (0.72s/sentence); 12/30 files done, ETA 41 min
+predictions/1__few-shot__ots+otq2inali.tsv: 191 sentences in 150s (0.78s/sentence); 13/30 files done, ETA 42 min
+predictions/1__few-shot__ots2inali.tsv: 191 sentences in 141s (0.74s/sentence); 14/30 files done, ETA 38 min
+predictions/1__few-shot__ots2otq.tsv: 191 sentences in 142s (0.74s/sentence); 15/30 files done, ETA 36 min
+predictions/1__zero-shot__inali2ots.tsv: 191 sentences in 119s (0.62s/sentence); 16/30 files done, ETA 28 min
+predictions/1__zero-shot__otq2ots.tsv: 191 sentences in 112s (0.58s/sentence); 17/30 files done, ETA 24 min
+predictions/1__zero-shot__ots+otq2inali.tsv: 191 sentences in 142s (0.74s/sentence); 18/30 files done, ETA 28 min
+predictions/1__zero-shot__ots2inali.tsv: 191 sentences in 119s (0.62s/sentence); 19/30 files done, ETA 22 min
+predictions/1__zero-shot__ots2otq.tsv: 191 sentences in 89s (0.47s/sentence); 20/30 files done, ETA 15 min
+predictions/2__few-shot__inali2ots.tsv: 191 sentences in 139s (0.73s/sentence); 21/30 files done, ETA 21 min
+predictions/2__few-shot__otq2ots.tsv: 191 sentences in 139s (0.73s/sentence); 22/30 files done, ETA 19 min
+predictions/2__few-shot__ots+otq2inali.tsv: 191 sentences in 151s (0.79s/sentence); 23/30 files done, ETA 18 min
+predictions/2__few-shot__ots2inali.tsv: 191 sentences in 141s (0.74s/sentence); 24/30 files done, ETA 14 min
+predictions/2__few-shot__ots2otq.tsv: 191 sentences in 144s (0.75s/sentence); 25/30 files done, ETA 12 min
+predictions/2__zero-shot__inali2ots.tsv: 191 sentences in 113s (0.59s/sentence); 26/30 files done, ETA 8 min
+predictions/2__zero-shot__otq2ots.tsv: 191 sentences in 113s (0.59s/sentence); 27/30 files done, ETA 6 min
+predictions/2__zero-shot__ots+otq2inali.tsv: 191 sentences in 138s (0.72s/sentence); 28/30 files done, ETA 5 min
+predictions/2__zero-shot__ots2inali.tsv: 191 sentences in 118s (0.62s/sentence); 29/30 files done, ETA 2 min
+predictions/2__zero-shot__ots2otq.tsv: 191 sentences in 86s (0.45s/sentence); 30/30 files done, ETA 0 min
+GENERATION COMPLETE 2026-11-24T21:51:58-06:00
